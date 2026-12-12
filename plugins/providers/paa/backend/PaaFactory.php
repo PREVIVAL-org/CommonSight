@@ -17,7 +17,6 @@ use CommonSight\Sdk\Source\SourceExpectations;
 use CommonSight\Sdk\Source\SourceParts;
 use CommonSight\Sdk\Source\StandardSourcePlugin;
 use CommonSight\Sdk\Station\DoseRateReadingMapper;
-use CommonSight\Sdk\Text\NumberParser;
 use CommonSight\Sdk\Text\UtcTimeParser;
 
 /** Border zone, Poland: dose rate of the monitoring network of the Państwowa Agencja Atomistyki. */
@@ -41,7 +40,7 @@ final class PaaFactory implements SourcePluginFactory
     {
         return new StandardSourcePlugin(new RequestParseMap($environment->http, new SourceParts(
             new PaaRequest(),
-            new PaaParser(new JsonBody(), new NumberParser(), new UtcTimeParser(), new \DateTimeZone('Europe/Warsaw')),
+            new PaaParser(new JsonBody(), new UtcTimeParser()),
             new DoseRateReadingMapper(),
         )));
     }

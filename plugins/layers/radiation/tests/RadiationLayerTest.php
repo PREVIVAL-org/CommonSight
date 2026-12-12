@@ -16,8 +16,10 @@ final class RadiationLayerTest extends TestCase
 {
     /** Shortly after the recordings of the sources (tests/responses of each source plugin). */
     private const MEASURED_NOW = '2026-09-28T14:30:00Z';
-    /** Recordings of the border zone's gauges and probes and of the Austrian radiation early warning system. */
+    /** Recordings of the Austrian radiation early warning system. */
     private const BORDER_NOW = '2026-10-02T15:30:00Z';
+    /** Recording of the PAA, whose request names the time (the last 24 hours); the South Tyrolean one has no time in it. */
+    private const PROBES_NOW = '2026-12-12T10:53:32Z';
 
     /** @return iterable<string, array{Scope, string}> */
     public static function scopes(): iterable
@@ -25,7 +27,7 @@ final class RadiationLayerTest extends TestCase
         yield 'DE' => [Scope::DE, self::MEASURED_NOW];
         yield 'AT' => [Scope::AT, self::BORDER_NOW];
         yield 'CH' => [Scope::CH, self::MEASURED_NOW];
-        yield 'border' => [Scope::Border, self::BORDER_NOW];
+        yield 'border' => [Scope::Border, self::PROBES_NOW];
     }
 
     /** The recordings of the sources give valid snapshots; they become the examples of the frontend tests (contract/fixtures). */
@@ -38,7 +40,7 @@ final class RadiationLayerTest extends TestCase
     /** Border zone: probes of the neighbouring countries (ADR 0038). */
     public function testBorderZoneProbes(): void
     {
-        $radiation = (new LayerHarness())->snapshot(LayerId::from('radiation'), Scope::Border, self::BORDER_NOW);
+        $radiation = (new LayerHarness())->snapshot(LayerId::from('radiation'), Scope::Border, self::PROBES_NOW);
         $countries = array_unique(array_map(static fn($i): ?string => $i->common()->country, $radiation->items));
         sort($countries);
         self::assertSame(['IT', 'PL'], $countries, 'PAA and South Tyrol Agency for Environment');

@@ -1,10 +1,12 @@
 {
-    "recordedAt": "2026-10-02T15:30:00Z",
+    "recordedAt": "2026-12-12T10:53:32Z",
     "requests": [
         {
-            "signature": "GET https://monitoring.paa.gov.pl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=paa%3Akcad_siec_pms_moc_dawki_mapa&outputFormat=application%2Fjson&srsName=EPSG%3A4326",
+            "signature": "GET https://monitoring.paa.gov.pl/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=paa%3Akcad_siec_pms_moc_dawki_eksport&outputFormat=application%2Fjson&srsName=EPSG%3A4326&cql_filter=d_kon_pom%20%3E%20%272026-12-11T10%3A53%3A32Z%27",
             "status": 200,
-            "headers": {},
+            "headers": {
+                "contentType": "application/json;charset=utf-8"
+            },
             "file": "001.json"
         }
     ]
