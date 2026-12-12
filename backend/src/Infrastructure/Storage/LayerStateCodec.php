@@ -38,6 +38,7 @@ final class LayerStateCodec
             $this->instant($data->get('backoffUntil')),
             $data->get('intervalSec')->int(),
             $this->instant($data->get('staleAfter')),
+            $this->instant($data->get('outdatedAfter')),
         );
     }
 

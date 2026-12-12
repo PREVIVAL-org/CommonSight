@@ -12,7 +12,8 @@ use CommonSight\Model\Value\UtcInstant;
 /**
  * Staleness of layers (A-02, Architecture 6.3; concept: sources as plugins, V1): a layer is stale when one of its active
  * sources has not succeeded for staleFactor × its interval; sources in backoff count. The assembly stores that time in
- * the layer state (staleAfter); a layer without any assembly is stale. The most stale layer is reloaded first.
+ * the layer state (staleAfter); a layer without any assembly is stale. The most stale layer is reloaded first. A layer
+ * is outdated when every one of its active sources is that late (outdatedAfter): then nothing in it is current.
  */
 final class StalenessPolicy
 {
@@ -21,6 +22,18 @@ final class StalenessPolicy
     public function isStale(?LayerState $state, UtcInstant $now): bool
     {
         return $this->overdueSec($state, $now) > 0;
+    }
+
+    /** No active source of the layer is current any more; a layer without any assembly is outdated. */
+    public function isOutdated(?LayerState $state, UtcInstant $now): bool
+    {
+        if ($state?->checkedAt === null) {
+            return true;
+        }
+        // A state written by an older release has no outdatedAfter: as strict as stale until the next assembly.
+        $after = $state->outdatedAfter ?? $state->staleAfter;
+
+        return $after !== null && $now->secondsSince($after) > 0;
     }
 
     /**
@@ -63,12 +76,35 @@ final class StalenessPolicy
     {
         $earliest = null;
         foreach ($sources as [$health, $intervalSec]) {
-            $lastSuccess = $health?->lastSuccessAt;
-            $at = $lastSuccess === null ? $now : $lastSuccess->plusSeconds((int) ceil($this->staleFactor * $intervalSec));
+            $at = $this->lateFrom($health, $intervalSec, $now);
             $earliest = $earliest === null || $at->isBefore($earliest) ? $at : $earliest;
         }
 
         return $earliest;
+    }
+
+    /**
+     * From when a layer is outdated: the time at which the last of its active sources has gone without success for
+     * staleFactor × its interval.
+     *
+     * @param list<array{?SourceHealth, int}> $sources health and interval of each active source
+     */
+    public function outdatedAfter(array $sources, UtcInstant $now): ?UtcInstant
+    {
+        $latest = null;
+        foreach ($sources as [$health, $intervalSec]) {
+            $at = $this->lateFrom($health, $intervalSec, $now);
+            $latest = $latest === null || $latest->isBefore($at) ? $at : $latest;
+        }
+
+        return $latest;
+    }
+
+    private function lateFrom(?SourceHealth $health, int $intervalSec, UtcInstant $now): UtcInstant
+    {
+        $lastSuccess = $health?->lastSuccessAt;
+
+        return $lastSuccess === null ? $now : $lastSuccess->plusSeconds((int) ceil($this->staleFactor * $intervalSec));
     }
 
     /** Seconds the layer is past its staleness; infinite without any assembly, 0 when not stale or never stale. */

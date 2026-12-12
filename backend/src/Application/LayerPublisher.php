@@ -66,19 +66,19 @@ final class LayerPublisher
     private function publishLocked(LayerTarget $target, array $plans, UtcInstant $now): RunOutcome
     {
         $previous = $this->states->read($target->layer, $target->scope);
-        [$intervalSec, $staleAfter] = $this->schedule->of($plans, $now);
+        $rhythm = $this->schedule->of($plans, $now);
         try {
             $assembly = $this->composer->compose($target, $plans, $now);
         } catch (\Throwable $e) {
             // A programming error must not endanger the last good state: the layer counts as failed.
             $this->log->log('critical', 'layer.exception', ['layer' => $target->layer->value, 'scope' => $target->scope->value, 'error' => $e::class . ': ' . $e->getMessage(), 'at' => $e->getFile() . ':' . $e->getLine()]);
 
-            return $this->recorder->recordFailure($target, new Msg('error.internal'), $previous, $now, $intervalSec, $staleAfter);
+            return $this->recorder->recordFailure($target, new Msg('error.internal'), $previous, $now, $rhythm);
         }
         if ($assembly->snapshot === null) {
-            return $this->recorder->recordFailure($target, $assembly->failure ?? new Msg('error.allSourcesFailed'), $previous, $now, $intervalSec, $staleAfter);
+            return $this->recorder->recordFailure($target, $assembly->failure ?? new Msg('error.allSourcesFailed'), $previous, $now, $rhythm);
         }
 
-        return $this->recorder->recordSuccess($target, $assembly->snapshot, $previous, $now, $intervalSec, $staleAfter);
+        return $this->recorder->recordSuccess($target, $assembly->snapshot, $previous, $now, $rhythm);
     }
 }

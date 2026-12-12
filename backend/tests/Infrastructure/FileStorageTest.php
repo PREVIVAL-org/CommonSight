@@ -62,7 +62,7 @@ final class FileStorageTest extends TestCase
 
     public function testStateFileRoundTripAndBrokenFile(): void
     {
-        $state = new LayerState(LayerId::from('water'), Scope::CH, 'abcdef12', 'CH/water.abcdef12.json', FeedStatus::Partial, UtcInstant::fromIso('2026-09-28T10:00:00Z'), UtcInstant::fromIso('2026-09-28T10:05:00Z'), null, 7, [new Msg('issue.missingGeometry', ['count' => 2])], new LastError(UtcInstant::fromIso('2026-09-28T10:10:00Z'), new Msg('error.allSourcesFailed')), 1, null, 600, UtcInstant::fromIso('2026-09-28T10:30:00Z'));
+        $state = new LayerState(LayerId::from('water'), Scope::CH, 'abcdef12', 'CH/water.abcdef12.json', FeedStatus::Partial, UtcInstant::fromIso('2026-09-28T10:00:00Z'), UtcInstant::fromIso('2026-09-28T10:05:00Z'), null, 7, [new Msg('issue.missingGeometry', ['count' => 2])], new LastError(UtcInstant::fromIso('2026-09-28T10:10:00Z'), new Msg('error.allSourcesFailed')), 1, null, 600, UtcInstant::fromIso('2026-09-28T10:30:00Z'), UtcInstant::fromIso('2026-09-28T11:00:00Z'));
         (new StateFileWriter($this->dir, new AtomicFile(), new LayerStateCodec()))->write($state);
         $reader = new StateFileReader($this->dir, new AtomicFile(), new LayerStateCodec());
 

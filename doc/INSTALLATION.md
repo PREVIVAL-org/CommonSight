@@ -189,7 +189,7 @@ A box in the sidebar of a forum can show per country the situation level from 1 
 
    Then choose the pages that show it and save.
 
-The box looks like the forum's own sidebar lists; each country links to the map on that country (`?country=DE`, ARCHITECTURE 9.9). A country whose warnings cannot be read or are outdated shows "Lage unbekannt", never level 1. The forum must not forbid the script by a Content-Security-Policy of its own (WoltLab sets none by default). Checking the data: `curl -H 'Origin: https://previval.org' -i https://lagezentrum.previval.org/api/situation.php` names the origin in `Access-Control-Allow-Origin`.
+The box looks like the forum's own sidebar lists; each country links to the map on that country (`?country=DE`, ARCHITECTURE 9.9). A country whose warnings cannot be read or are outdated shows "Lage unbekannt", never level 1; while only one of several warning sources is late, the level from the others stays with the note "unvollständig". A box of your own reads the same: `level: null` is unknown, `incomplete: true` a level that may be too low. The forum must not forbid the script by a Content-Security-Policy of its own (WoltLab sets none by default). Checking the data: `curl -H 'Origin: https://previval.org' -i https://lagezentrum.previval.org/api/situation.php` names the origin in `Access-Control-Allow-Origin`.
 
 ## Colours and logo
 

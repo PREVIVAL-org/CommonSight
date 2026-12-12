@@ -13,7 +13,9 @@ use CommonSight\Model\Value\UtcInstant;
 /**
  * Assembles the response of the situation endpoint: per country the situation level from the key figures of its layer
  * of official warnings (concept: situation level, L-D4). Without a current level, the level is null ("unknown"), never
- * 1: a layer that failed, is stale or has no snapshot yet is no all-clear.
+ * 1: a layer that failed, is outdated or has no snapshot yet is no all-clear. A layer of which only some sources are
+ * late keeps its level, marked incomplete: it rests on the sources that are current, the warnings of the late ones
+ * are old or missing.
  */
 final class SituationView
 {
@@ -27,13 +29,15 @@ final class SituationView
     {
         $stale = $this->staleness->isStale($state, $now);
         $status = $state !== null && $state->hasSnapshot() ? $state->status : null;
-        $current = !$stale && ($status === FeedStatus::Ok || $status === FeedStatus::Partial) ? $situation : null;
+        $current = !$this->staleness->isOutdated($state, $now) && ($status === FeedStatus::Ok || $status === FeedStatus::Partial) ? $situation : null;
         $level = $current?->get('level')->int();
 
         return [
             'level' => $level,
             'status' => $status->value ?? 'pending',
             'stale' => $stale,
+            // A source is missing or late, or warnings are: the level rests on the rest and may be too low.
+            'incomplete' => $level !== null && ($stale || $status === FeedStatus::Partial),
             'generatedAt' => $state?->generatedAt?->toIso(),
             'checkedAt' => $state?->checkedAt?->toIso(),
             'regionCount' => $level === null ? null : $current?->get('regionCount')->int(),

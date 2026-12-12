@@ -64,6 +64,21 @@ final class SchedulePoliciesTest extends TestCase
         self::assertFalse($policy->isStale($this->state(null), $now), 'no sources: never stale');
     }
 
+    public function testALayerIsOutdatedWhenNoneOfItsSourcesIsCurrent(): void
+    {
+        $policy = new StalenessPolicy(2.5);
+        $now = $this->at('12:00:00');
+
+        self::assertSame('2026-09-28T12:36:30Z', $policy->outdatedAfter([[$this->health('11:57:00'), 120], [$this->health('11:59:00'), 900]], $now)?->toIso(), 'the latest: 11:59 + 2.5 × 900 s');
+        self::assertSame('2026-09-28T12:00:00Z', $policy->outdatedAfter([[null, 120]], $now)?->toIso(), 'a source that never succeeded');
+        self::assertNull($policy->outdatedAfter([], $now), 'no active source');
+        self::assertFalse($policy->isOutdated($this->state('11:50:00', '12:05:00'), $now), 'stale, but a source is still current');
+        self::assertTrue($policy->isOutdated($this->state('11:50:00', '11:59:59'), $now));
+        self::assertTrue($policy->isOutdated($this->state('11:50:00'), $now), 'state of an older release: as strict as stale');
+        self::assertTrue($policy->isOutdated(null, $now), 'never assembled');
+        self::assertFalse($policy->isOutdated($this->state(null), $now), 'no sources: never outdated');
+    }
+
     public function testTheMostStaleLayerFirst(): void
     {
         $policy = new StalenessPolicy(2.5);
@@ -82,11 +97,11 @@ final class SchedulePoliciesTest extends TestCase
         return new SourceHealth('demo', Scope::AT, $this->at($lastAttempt), $this->at($lastAttempt), $failures, $backoffUntil === null ? null : $this->at($backoffUntil), null, 1, null, 'r1');
     }
 
-    private function state(?string $staleAfter): LayerState
+    private function state(?string $staleAfter, ?string $outdatedAfter = null): LayerState
     {
         $checked = $this->at('11:00:00');
 
-        return new LayerState(LayerId::from('warnings'), Scope::AT, 'abcdef12', 'AT/warnings.abcdef12.json', FeedStatus::Ok, $checked, $checked, null, 1, [], null, 0, null, 120, $staleAfter === null ? null : $this->at($staleAfter));
+        return new LayerState(LayerId::from('warnings'), Scope::AT, 'abcdef12', 'AT/warnings.abcdef12.json', FeedStatus::Ok, $checked, $checked, null, 1, [], null, 0, null, 120, $staleAfter === null ? null : $this->at($staleAfter), $outdatedAfter === null ? null : $this->at($outdatedAfter));
     }
 
     private function at(string $time): UtcInstant

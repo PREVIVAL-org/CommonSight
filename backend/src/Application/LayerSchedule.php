@@ -7,12 +7,13 @@ namespace CommonSight\Application;
 use CommonSight\Domain\Schedule\SourcePlan;
 use CommonSight\Domain\Schedule\StalenessPolicy;
 use CommonSight\Domain\Source\SourceSelection;
+use CommonSight\Model\State\LayerRhythm;
 use CommonSight\Model\Value\UtcInstant;
 
 /**
  * What the status of a layer says about its rhythm, from its active sources (concept: sources as plugins, V1): the
- * shortest interval, and from when the layer is stale. Switched-off sources and sources without their secrets (not set up)
- * do not count: they never succeed, so they would keep the layer stale for good.
+ * shortest interval, and from when the layer is stale and outdated. Switched-off sources and sources without their
+ * secrets (not set up) do not count: they never succeed, so they would keep the layer stale for good.
  */
 final class LayerSchedule
 {
@@ -24,19 +25,20 @@ final class LayerSchedule
         private readonly array $laneCadences = [],
     ) {}
 
-    /**
-     * @param list<SourcePlan> $plans
-     * @return array{?int, ?UtcInstant} shortest interval and stale-after time; nulls without active sources
-     */
-    public function of(array $plans, UtcInstant $now): array
+    /** @param list<SourcePlan> $plans */
+    public function of(array $plans, UtcInstant $now): LayerRhythm
     {
         $active = array_values(array_filter($plans, fn(SourcePlan $p): bool => $this->selection->isEnabled($p->id()) && $p->source->missingSecrets === []));
         if ($active === []) {
-            return [null, null];
+            return new LayerRhythm();
         }
         // Stale only when a source missed its run: not before its lane came around (a 60 s source in a lane every 5 min).
         $sources = array_map(fn(SourcePlan $p): array => [$this->health->read($p), max($p->intervalSec, $this->laneCadences[$p->lane] ?? 0)], $active);
 
-        return [min(array_map(static fn(SourcePlan $p): int => $p->intervalSec, $active)), $this->staleness->staleAfter($sources, $now)];
+        return new LayerRhythm(
+            min(array_map(static fn(SourcePlan $p): int => $p->intervalSec, $active)),
+            $this->staleness->staleAfter($sources, $now),
+            $this->staleness->outdatedAfter($sources, $now),
+        );
     }
 }

@@ -25,11 +25,15 @@
       "type": "object",
       "properties": {
         "level": {
-          "description": "1 nothing to 5 massive situation; null = unknown (no snapshot yet, layer failed or stale): no all-clear",
+          "description": "1 nothing to 5 massive situation; null = unknown (no snapshot yet, layer failed, or none of its sources is current): no all-clear",
           "oneOf": [{ "type": "integer", "minimum": 1, "maximum": 5 }, { "type": "null" }]
         },
         "status": { "type": "string", "enum": ["ok", "partial", "error", "setup", "pending"] },
-        "stale": { "type": "boolean" },
+        "stale": { "description": "one of the sources of the layer has not succeeded for long", "type": "boolean" },
+        "incomplete": {
+          "description": "the level rests on a part of the sources and may be too low: one is missing or late (status partial, or stale with a level); false with an unknown level",
+          "type": "boolean"
+        },
         "generatedAt": { "oneOf": [{ "$ref": "common.schema.json#/$defs/utcInstant" }, { "type": "null" }] },
         "checkedAt": { "oneOf": [{ "$ref": "common.schema.json#/$defs/utcInstant" }, { "type": "null" }] },
         "regionCount": { "oneOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
@@ -38,7 +42,7 @@
           "oneOf": [{ "type": "object" }, { "type": "null" }]
         }
       },
-      "required": ["level", "status", "stale", "generatedAt", "checkedAt", "regionCount", "grades"],
+      "required": ["level", "status", "stale", "incomplete", "generatedAt", "checkedAt", "regionCount", "grades"],
       "additionalProperties": false
     }
   }

@@ -63,14 +63,31 @@ final class SituationQueryTest extends TestCase
         self::assertSame([2, null], [$now['DE']['level'], $now['AT']['level']]);
         self::assertSame('pending', $now['AT']['status']);
         $late = json_decode($this->query->answer($this->at('14:00:00'), null)->body, true)['countries'];
-        self::assertSame([null, true], [$late['DE']['level'], $late['DE']['stale']], 'no success since long');
+        self::assertSame([null, true, false], [$late['DE']['level'], $late['DE']['stale'], $late['DE']['incomplete']], 'no success since long');
     }
 
-    private function store(Scope $scope, FeedStatus $status, string $json): void
+    /** One of two sources is late: the level of the other stays, marked incomplete. */
+    public function testALayerWithALateSourceKeepsItsLevelMarkedIncomplete(): void
+    {
+        $this->store(Scope::CH, FeedStatus::Ok, '{"stats":{"situation":{"level":2,"regionCount":26,"grades":{"orange":{"warnings":4,"regions":3}}}}}', outdatedAfterSec: 7200);
+        $this->store(Scope::DE, FeedStatus::Partial, '{"stats":{"situation":{"level":1,"regionCount":16,"grades":{}}}}');
+        $this->store(Scope::AT, FeedStatus::Ok, '{"stats":{"situation":{"level":1,"regionCount":9,"grades":{}}}}');
+
+        $fresh = json_decode($this->query->answer($this->at('12:01:00'), null)->body, true)['countries'];
+        self::assertSame([false, true, false], [$fresh['CH']['incomplete'], $fresh['DE']['incomplete'], $fresh['AT']['incomplete']], 'partial counts as incomplete');
+        $answer = $this->query->answer($this->at('12:30:00'), null);
+        SnapshotContract::assertJsonValid($answer->body, 'situation.schema.json');
+        $late = json_decode($answer->body, true)['countries']['CH'];
+        self::assertSame([2, true, true, 4], [$late['level'], $late['stale'], $late['incomplete'], $late['grades']['orange']['warnings']], 'stale, not outdated');
+        $outdated = json_decode($this->query->answer($this->at('14:00:01'), null)->body, true)['countries']['CH'];
+        self::assertSame([null, null, false], [$outdated['level'], $outdated['grades'], $outdated['incomplete']], 'no source is current any more');
+    }
+
+    private function store(Scope $scope, FeedStatus $status, string $json, int $outdatedAfterSec = 600): void
     {
         $file = $this->snapshots->write(LayerId::from('warnings'), $scope, 'a1b2c3d4', $json);
         $at = $this->at('12:00:00');
-        $this->states->write(new LayerState(LayerId::from('warnings'), $scope, 'a1b2c3d4', $file, $status, $at, $at, $at, 1, [], null, 0, null, 60, $at->plusSeconds(600)));
+        $this->states->write(new LayerState(LayerId::from('warnings'), $scope, 'a1b2c3d4', $file, $status, $at, $at, $at, 1, [], null, 0, null, 60, $at->plusSeconds(600), $at->plusSeconds($outdatedAfterSec)));
     }
 
     private function at(string $time): UtcInstant

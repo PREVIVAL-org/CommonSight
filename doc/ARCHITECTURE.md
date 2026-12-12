@@ -553,11 +553,12 @@ Path `state/<scope>/<layer>.json` (not public), written after every assembly of 
   "consecutiveFailures": 0,
   "backoffUntil": null,
   "intervalSec": 60,
-  "staleAfter": "2026-09-28T10:16:30Z"
+  "staleAfter": "2026-09-28T10:16:30Z",
+  "outdatedAfter": "2026-09-28T10:46:30Z"
 }
 ```
 
-- `intervalSec` is the shortest interval of the active sources of the layer, `staleAfter` the time from which the layer counts as stale: the earliest time at which one of its active sources has gone without success for `staleFactor` × the longer of its interval and the cadence of its lane (`everySec`, 5.1; V1). Switched-off sources and sources without their secrets do not count. Both are computed at the assembly; the status endpoint therefore needs no plugin.
+- `intervalSec` is the shortest interval of the active sources of the layer, `staleAfter` the time from which the layer counts as stale: the earliest time at which one of its active sources has gone without success for `staleFactor` × the longer of its interval and the cadence of its lane (`everySec`, 5.1; V1). `outdatedAfter` is the time at which the last of them is that late: from then on nothing in the layer is current (6.7). Switched-off sources and sources without their secrets do not count. All three are computed at the assembly; the status endpoint therefore needs no plugin.
 - `backoffUntil` of the layer stays empty: backoff belongs to the sources since they are scheduled one by one (V21).
 
 Per source and scope (not public):
@@ -806,7 +807,7 @@ Problems with the map often depend on the visitor's browser or system (WebGL swi
 
 ### 6.7 Situation level for other sites
 
-Concept and decisions: `internal/SITUATION-LEVEL.md`. The warnings layer computes as key figure the situation level of its country (`stats.situation`, 1 to 5, with the warnings and regions per grade): each warning on one scale yellow/orange/red/violet (`WarningGrade`: the colour of the source where it names one, otherwise the CAP severity as the DWD reads it), orange 2, red 3, violet 4, one more from a quarter of the regions (`SituationStatsBuilder`). `public/situation.php` (webroot `api/situation.php`) → `SituationEndpoint` → `SituationQuery` reads the state of the layer in DE, AT and CH and, unless the ETag matches, the situation from the current snapshot (`SnapshotReader`); `SituationView` answers `level: null` for a layer without snapshot, failed or stale (schema `situation.schema.json`). `Cache-Control: public, max-age=60`; `Access-Control-Allow-Origin` only for the origins in `situation.allowOrigins`. No fallback. The box script `box/situation.js` (from `frontend/public/box/`, a classic script, packaged at a fixed address beside `app/`) shows it in a WoltLab sidebar box (INSTALLATION.md).
+Concept and decisions: `internal/SITUATION-LEVEL.md`. The warnings layer computes as key figure the situation level of its country (`stats.situation`, 1 to 5, with the warnings and regions per grade): each warning on one scale yellow/orange/red/violet (`WarningGrade`: the colour of the source where it names one, otherwise the CAP severity as the DWD reads it), orange 2, red 3, violet 4, one more from a quarter of the regions (`SituationStatsBuilder`). `public/situation.php` (webroot `api/situation.php`) → `SituationEndpoint` → `SituationQuery` reads the state of the layer in DE, AT and CH and, unless the ETag matches, the situation from the current snapshot (`SnapshotReader`); `SituationView` answers `level: null` for a layer without snapshot, failed or outdated, that is when none of its active sources has succeeded for staleFactor × its interval (`outdatedAfter` in the layer state, `StalenessPolicy`); a layer of which only some sources are late (`stale`) keeps its level from the others with `incomplete: true`, as with status `partial`: the level then rests on the current sources and may be too low (schema `situation.schema.json`). `Cache-Control: public, max-age=60`; `Access-Control-Allow-Origin` only for the origins in `situation.allowOrigins`. No fallback. The box script `box/situation.js` (from `frontend/public/box/`, a classic script, packaged at a fixed address beside `app/`) shows it in a WoltLab sidebar box (INSTALLATION.md).
 
 ---
 

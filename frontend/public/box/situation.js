@@ -48,8 +48,9 @@
         ? 'Daten werden abgerufen …'
         : 'Warnquelle derzeit nicht erreichbar';
     }
-    // Partial: a source or some warnings are missing, like "unvollständig" on the map (U-23).
-    var suffix = situation.status === 'partial' ? ' · unvollständig' : '';
+    // Incomplete: a source is missing or late, or some warnings are, like "unvollständig" on the map (U-23); the
+    // level rests on the rest and may be too low.
+    var suffix = situation.incomplete ? ' · unvollständig' : '';
     for (var i = 0; i < GRADES.length; i++) {
       var grade = situation.grades && situation.grades[GRADES[i].key];
       if (grade && grade.warnings > 0) {

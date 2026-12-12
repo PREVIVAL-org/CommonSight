@@ -9,6 +9,7 @@ use CommonSight\Model\Layer\LayerTarget;
 use CommonSight\Model\Msg;
 use CommonSight\Model\Snapshot;
 use CommonSight\Model\State\LastError;
+use CommonSight\Model\State\LayerRhythm;
 use CommonSight\Model\State\LayerState;
 use CommonSight\Model\Value\UtcInstant;
 use CommonSight\Port\SnapshotWriter;
@@ -27,7 +28,7 @@ final class ResultRecorder
         private readonly StateWriter $states,
     ) {}
 
-    public function recordSuccess(LayerTarget $target, Snapshot $snapshot, ?LayerState $previous, UtcInstant $now, ?int $intervalSec, ?UtcInstant $staleAfter): RunOutcome
+    public function recordSuccess(LayerTarget $target, Snapshot $snapshot, ?LayerState $previous, UtcInstant $now, LayerRhythm $rhythm): RunOutcome
     {
         $version = $this->hash->version($snapshot);
         // Unchanged only if the snapshot is still there: a layer reinstalled after housekeeping removed its files is written again.
@@ -47,14 +48,15 @@ final class ResultRecorder
             null,
             0,
             null,
-            $intervalSec,
-            $staleAfter,
+            $rhythm->intervalSec,
+            $rhythm->staleAfter,
+            $rhythm->outdatedAfter,
         ));
 
         return $unchanged ? RunOutcome::Unchanged : RunOutcome::Updated;
     }
 
-    public function recordFailure(LayerTarget $target, Msg $failure, ?LayerState $previous, UtcInstant $now, ?int $intervalSec, ?UtcInstant $staleAfter): RunOutcome
+    public function recordFailure(LayerTarget $target, Msg $failure, ?LayerState $previous, UtcInstant $now, LayerRhythm $rhythm): RunOutcome
     {
         $state = $previous ?? LayerState::pending($target->layer, $target->scope);
         $this->states->write(new LayerState(
@@ -71,8 +73,9 @@ final class ResultRecorder
             new LastError($now, $failure),
             $state->consecutiveFailures + 1,
             null,
-            $intervalSec,
-            $staleAfter,
+            $rhythm->intervalSec,
+            $rhythm->staleAfter,
+            $rhythm->outdatedAfter,
         ));
 
         return RunOutcome::Failed;

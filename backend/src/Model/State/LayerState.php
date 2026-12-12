@@ -12,7 +12,7 @@ use CommonSight\Model\Value\UtcInstant;
 
 /**
  * Operational state of a layer: current version, last assembly, errors, and from its sources the shortest interval and
- * the time from which it counts as stale (Architecture 4.7; concept: sources as plugins, V1).
+ * the times from which it counts as stale and as outdated (Architecture 4.7; concept: sources as plugins, V1).
  */
 final readonly class LayerState implements \JsonSerializable
 {
@@ -35,6 +35,8 @@ final readonly class LayerState implements \JsonSerializable
         public ?int $intervalSec = null,
         /** stale from this time on: an active source has not succeeded for staleFactor × its interval; null = never */
         public ?UtcInstant $staleAfter = null,
+        /** outdated from this time on: no active source has succeeded for staleFactor × its interval; null = not known */
+        public ?UtcInstant $outdatedAfter = null,
     ) {}
 
     /** State of a layer for which there is no snapshot yet (A-04). */
@@ -67,6 +69,7 @@ final readonly class LayerState implements \JsonSerializable
             'backoffUntil' => $this->backoffUntil,
             'intervalSec' => $this->intervalSec,
             'staleAfter' => $this->staleAfter,
+            'outdatedAfter' => $this->outdatedAfter,
         ];
     }
 }
