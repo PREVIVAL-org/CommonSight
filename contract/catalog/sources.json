@@ -101,16 +101,16 @@
     }
   },
   {
-    "id": "eurdep",
-    "name": "EURDEP",
+    "id": "naz-nadam",
+    "name": "NADAM",
     "layer": "radiation",
     "scopes": [
       "CH"
     ],
     "order": 10,
     "attribution": {
-      "text": "Strahlung: EURDEP (Schweiz) über BfS",
-      "url": "https://www.imis.bfs.de/"
+      "text": "Strahlung: Nationale Alarmzentrale NAZ (NADAM)",
+      "url": "https://www.naz.ch/"
     }
   },
   {

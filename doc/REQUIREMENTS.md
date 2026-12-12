@@ -56,7 +56,7 @@ Guiding principles (**MUST**):
 | `air` | "Luftqualität" (air quality) | Open-Meteo/CAMS | Open-Meteo/CAMS | Open-Meteo/CAMS |
 | `pollen` | "Pollenflug" (pollen) | Open-Meteo/CAMS | Open-Meteo/CAMS | Open-Meteo/CAMS |
 | `water` | "Wasserpegel" (water gauges) | PEGELONLINE (WSV) | eHYD | BAFU via LINDAS (SPARQL) |
-| `radiation` | "Strahlung" (radiation) | BfS ODL (IMIS) | Strahlenfrühwarnsystem (BMLUK/Umweltbundesamt, since 2026-10-02) | EURDEP via BfS/IMIS |
+| `radiation` | "Strahlung" (radiation) | BfS ODL (IMIS) | Strahlenfrühwarnsystem (BMLUK/Umweltbundesamt, since 2026-10-02) | NADAM of the NAZ (since 2026-12-12; before: EURDEP via BfS/IMIS) |
 | `space` | "Weltraumwetter" (space weather) | NOAA SWPC (country-independent) | <- | <- |
 | `nature` | "Naturgefahren (Erdbeben)" (natural hazards (earthquakes)) | USGS | USGS | USGS |
 | `traffic` | "Verkehr" (traffic) | Autobahn GmbH | ÖAMTC (GeoRSS) | **no data**, status "Zugang benötigt" (access required) |
@@ -232,12 +232,12 @@ For all layers:
 
 | ID | Requirement | Prio |
 |---|---|---|
-| Q-RA-01 | BfS/IMIS WFS `https://www.imis.bfs.de/ogc/opendata/ows`: DE `opendata:odlinfo_odl_1h_latest`, CH `opendata:eurdep_latestValue` filtered on station ID with country prefix and `analyzed_range_in_h=6`; AT from the Strahlenfrühwarnsystem (BMLUK/Umweltbundesamt, since 2026-10-02, see 1.1) | MUST |
+| Q-RA-01 | BfS/IMIS WFS `https://www.imis.bfs.de/ogc/opendata/ows`: DE `opendata:odlinfo_odl_1h_latest`; AT from the Strahlenfrühwarnsystem (BMLUK/Umweltbundesamt, since 2026-10-02, see 1.1); CH from the NADAM probes of the Nationale Alarmzentrale: the hourly means of each probe, `https://www.naz.ch/shared/HOUR/<station>_de.html`, the newest hour with a value (`time` = end of that hour), nSv/h converted to µSv/h, positions from the station lists of MeteoSwiss *(changed 2026-12-12: the BfS removed `opendata:eurdep_latestValue`, the EURDEP feed used before, on 2026-11-18; the probes around the nuclear power plants, MADUK, are no longer included)* | MUST |
 | Q-RA-02 | Only stations with `site_status = 1`, a valid, non-negative value and coordinates | MUST |
 | Q-RA-03 | Item: `id`, `title` = station name, `value` + `unit`, `time` = `end_measure`, kind `measurement`, measured quantity ODL, reference = averaging period (`duration`), `url` = country-specific info page (Appendix A), assessment according to B-13 | MUST |
 | Q-RA-04 | Notice (once per layer): gamma ambient dose rate; natural radiation depends on location and weather; colors are **display thresholds, not official alarm levels**; rain and local peculiarities can cause elevated values; gray = no current assessment | MUST |
 | Q-RA-05 | `stats` contains the color scale: threshold "elevated", threshold "high", unit µSv/h, maximum age 12 h, origin `display` | MUST |
-| Q-RA-06 | Source: DE "BfS · ODL", AT "Umweltbundesamt · Strahlenfrühwarnsystem", CH "EURDEP · BfS/IMIS" | MUST |
+| Q-RA-06 | Source: DE "BfS · ODL", AT "Umweltbundesamt · Strahlenfrühwarnsystem", CH "NAZ · NADAM" | MUST |
 
 ### 3.6 `space` - space weather
 
@@ -554,7 +554,7 @@ Apply to backend and frontend. The concrete rules and how they are checked are i
 | Warning source (display) | BBK / NINA · Deutscher Wetterdienst | GeoSphere Austria · AT-Alert | MeteoSchweiz · MeteoAlarm · Alertswiss |
 | Warnings (link) | https://warnung.bund.de/ | https://warnungen.zamg.at/ | https://www.naturgefahren.ch/ |
 | Gauges (link) | https://www.pegelonline.wsv.de/ | https://ehyd.gv.at/ | https://www.hydrodaten.admin.ch/ |
-| Radiation (link) | https://odlinfo.bfs.de/ | https://mb.strahlenschutz.gv.at/ | https://www.naz.ch/de/aktuell/tagesmittelwerte |
+| Radiation (link) | https://odlinfo.bfs.de/ | https://mb.strahlenschutz.gv.at/ | https://www.naz.ch/aktuell/tagesmittelwerte |
 | Traffic (link) | https://www.autobahn.de/unterwegs | https://www.oeamtc.at/verkehrsservice/ | https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/ |
 | News on failure | https://www.tagesschau.de/ | https://orf.at/ | https://www.srf.ch/news |
 

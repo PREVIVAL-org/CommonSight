@@ -1,0 +1,755 @@
+{
+    "recordedAt": "2026-12-12T11:17:16Z",
+    "requests": [
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/ABO_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1687-6626b348ddc5e\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "001.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/AIG_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1681-6626b348ddc5e\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "002.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/ALT_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1685-6626b348ddc5e\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "003.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/BAS_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1698-6626b348ddc5e\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "004.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/BER_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1689-6626b348ddc5e\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "005.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/BEZ_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1667-6626b348ddc5e\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "006.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/BIE_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1661-6626b348ddc5e\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "007.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/BUS_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1673-6626b348ddc5e\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "008.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/CDF_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1698-6626b348de42f\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "009.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/CGI_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1694-6626b348de817\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "010.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/CHA_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"167a-6626b348ddc5e\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "011.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/CHU_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"167e-6626b348ddc5e\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "012.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/CHZ_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"167e-6626b348ddc5e\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "013.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/CRM_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1656-6626b348de046\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "014.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/DAV_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1680-6626b348de046\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "015.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/DEM_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1686-6626b348de046\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "016.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/DIS_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1698-6626b348de046\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "017.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/DOL_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"166f-6626b348de42f\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "018.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/EGO_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"165c-6626b348de046\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "019.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/ENG_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1654-6626b348de046\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "020.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/FAH_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1694-6626b348de046\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "021.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/FRE_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"169a-6626b348ddc5e\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "022.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/GLA_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1663-6626b348de046\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "023.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/GOE_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"166a-6626b348de046\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "024.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/GRA_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"168d-6626b348de046\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "025.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/GRE_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1661-6626b348de046\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "026.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/GSB_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"16a4-6626b348de046\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "027.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/GUT_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1686-6626b348de42f\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "028.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/GVE_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"168a-6626b348de046\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "029.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/HLL_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1682-6626b348de42f\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "030.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/HOE_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1667-6626b348de42f\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "031.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/JUN_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"168f-6626b348de42f\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "032.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/KLO_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"167f-6626b348df3cf\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "033.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/KOP_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1686-6626b348de42f\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "034.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/LEI_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1668-6626b348de42f\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "035.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/LUG_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1683-6626b348de42f\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "036.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/LUZ_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"167a-6626b348de817\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "037.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/MAG_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"169e-6626b348de817\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "038.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/MER_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1688-6626b348de817\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "039.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/MLJ_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1676-6626b348de42f\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "040.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/MOA_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"165f-6626b348de817\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "041.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/MOE_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1682-6626b348de817\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "042.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/MUB_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1688-6626b348de817\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "043.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/NAP_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1663-6626b348de817\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "044.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/NEU_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"165c-6626b348de817\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "045.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/ORO_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"167d-6626b348de817\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "046.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/OTL_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1695-6626b348de42f\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "047.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/PAY_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1679-6626b348de817\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "048.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/PIO_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1682-6626b348debff\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "049.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/PLF_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1680-6626b348debff\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "050.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/PSI_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"166d-6626b348de817\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "051.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/PUY_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1680-6626b348debff\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "052.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/REH_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1681-6626b348df3cf\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "053.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/ROB_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"169a-6626b348debff\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "054.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/RUE_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"166c-6626b348debff\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "055.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/SAE_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1682-6626b348defe7\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "056.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/SAM_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1684-6626b348debff\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "057.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/SBE_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1692-6626b348debff\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "058.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/SBO_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1683-6626b348defe7\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "059.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/SCU_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1680-6626b348debff\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "060.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/SHA_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1671-6626b348debff\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "061.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/SIO_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"167e-6626b348defe7\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "062.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/SMA_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1698-6626b348df3cf\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "063.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/SMM_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"168c-6626b348debff\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "064.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/STG_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"167f-6626b348defe7\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "065.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/TAE_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"168a-6626b348ddc5e\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:42 GMT",
+                "contentType": "text/html"
+            },
+            "file": "066.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/THU_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1646-6626b348defe7\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "067.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/ULR_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1686-6626b348defe7\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "068.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/VAD_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"167b-6626b348defe7\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "069.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/VIO_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"168d-6626b348defe7\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "070.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/VIS_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"167e-6626b348defe7\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "071.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/VIT_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1698-6626b348defe7\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "072.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/WAE_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1688-6626b348df3cf\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "073.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/WYN_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1668-6626b348defe7\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "074.xml"
+        },
+        {
+            "signature": "GET https://www.naz.ch/shared/HOUR/ZER_de.html",
+            "status": 200,
+            "headers": {
+                "etag": "\"1684-6626b348df3cf\"",
+                "lastModified": "Sat, 12 Dec 2026 08:00:43 GMT",
+                "contentType": "text/html"
+            },
+            "file": "075.xml"
+        }
+    ]
+}

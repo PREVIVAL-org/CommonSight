@@ -20,9 +20,8 @@ The following uses need a permission or a confirmation from the data provider be
 
 | Provider | Country | Data | Status |
 | --- | --- | --- | --- |
-| Bundesamt für Strahlenschutz (BfS) | DE | EURDEP layer `opendata:eurdep_latestValue`, currently used for the dose rate in CH | **in use, licence unclear**: EURDEP data need the written agreement of the original providers |
 | Umweltbundesamt / BMLUK | AT | early warning system for radiation, `mb.strahlenschutz.gv.at/api/current` | **in use**, confirmation pending (non-commercial use with attribution appears to be allowed) |
-| Nationale Alarmzentrale (NAZ) | CH, LI | NADAM dose rate | written consent required |
+| Nationale Alarmzentrale (NAZ) | CH, LI | NADAM dose rate, hourly means from the pages of the NAZ (source `naz-nadam`, since 2026-12-12 in place of the EURDEP feed the BfS removed) | **written consent required**; no terms of use found on the site |
 | MeteoAlarm (EUMETNET) | EU | geometries of the warning areas (geocodes GeoJSON) for warnings of the neighbouring countries | licence of the geometry files not stated |
 | FANC / AFCN | BE | TELERAD dose rate (Doel, Tihange) | permission required (personal use only without it) |
 | ASNR | FR | Téléray dose rate (Cattenom, Bugey) | no public interface, request for an official feed |

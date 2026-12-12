@@ -1,7 +1,7 @@
 // Master data of measuring stations whose current values come without name, position or flood stages
 // (ADR 0038): the fetcher joins them by station ID. Fetched from the official catalogues of the providers.
 //
-//   node tools/stations/build.mjs            (Node 18 or newer, no dependencies)
+//   node tools/stations/build.mjs [<id> ...]  (Node 18 or newer, no dependencies; all sources without an id)
 //
 // Inputs:   map-assets/border-zone.geojson   DACH plus 300 km; stations outside are left out
 //           live catalogues (see the functions below)
@@ -105,6 +105,9 @@ async function chmi() {
  * Austria: probes of the radiation early warning system. The API delivers only screen positions; the station is
  * identified by its number in EURDEP and placed on the nearest site of the INSPIRE service of the Umweltbundesamt
  * (positions rounded to minutes). Without a site within 3 km the EURDEP position stays (rounded to 0.01°).
+ *
+ * Cannot be rebuilt at present: the BfS removed the EURDEP layer on 2026-11-18. The stations.json in the repository
+ * stays valid; a new probe needs another source for its EURDEP position.
  */
 async function umweltbundesamt() {
   const current = await json('https://mb.strahlenschutz.gv.at/api/current');
@@ -145,9 +148,44 @@ function appaBz() {
   ];
 }
 
-const builders = { 'appa-bz': appaBz, chmi, hubeau, rijkswaterstaat, umweltbundesamt };
+/**
+ * Switzerland: NADAM probes of the Nationale Alarmzentrale (NAZ). Its pages have the station codes and names but no
+ * positions; the probes stand at stations of MeteoSwiss with the same code, whose open-data station lists have them
+ * (automatic weather stations, and the precipitation stations for the rest).
+ */
+async function nazNadam() {
+  const script = await (await get('https://www.naz.ch/scripts/zeitverlaeufe.js', { headers: { Accept: '*/*' } })).text();
+  const titles = script.slice(script.indexOf('locationTitles'));
+  const names = new Map([...titles.matchAll(/^\s*([A-Z0-9]{2,5}):\s*"([^"]+)"/gm)].map((m) => [m[1], m[2]]));
+  const positions = new Map();
+  for (const list of ['ogd-smn-precip', 'ogd-smn']) {
+    const url = `https://data.geo.admin.ch/ch.meteoschweiz.${list}/${list}_meta_stations.csv`;
+    const csv = new TextDecoder('windows-1252').decode(await (await get(url, { headers: { Accept: 'text/csv' } })).arrayBuffer());
+    const [head, ...rows] = csv.trim().split(/\r?\n/).map((line) => line.split(';'));
+    const column = (name) => head.indexOf(name);
+    for (const row of rows) {
+      positions.set(row[column('station_abbr')], [Number(row[column('station_coordinates_wgs84_lat')]), Number(row[column('station_coordinates_wgs84_lon')])]);
+    }
+  }
+  const result = [];
+  for (const [code, name] of names) {
+    const position = positions.get(code);
+    if (position === undefined || !Number.isFinite(position[0]) || !Number.isFinite(position[1])) {
+      console.warn(`naz-nadam: no position for ${code} ${name}`);
+      continue;
+    }
+    result.push(station(code, name, position[0], position[1]));
+  }
+  return result;
+}
+
+const builders = { 'appa-bz': appaBz, chmi, hubeau, 'naz-nadam': nazNadam, rijkswaterstaat, umweltbundesamt };
+// Only the sources named on the command line, all without: `node tools/stations/build.mjs naz-nadam`.
+const wanted = process.argv.slice(2);
+const unknown = wanted.filter((id) => !(id in builders));
+if (unknown.length > 0) throw new Error(`Unknown source: ${unknown.join(', ')}`);
 const output = {};
-for (const [id, build] of Object.entries(builders)) {
+for (const [id, build] of Object.entries(builders).filter(([id]) => wanted.length === 0 || wanted.includes(id))) {
   output[id] = (await build()).sort((a, b) => a.id.localeCompare(b.id));
   console.log(`${id}: ${output[id].length} stations`);
 }

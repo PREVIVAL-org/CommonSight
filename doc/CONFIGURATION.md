@@ -214,7 +214,7 @@ Lane `fast` runs every 60 s, `heavy` every 5 min. "Border" means the areas beyon
 | `open-meteo-pollen` | CAMS · Open-Meteo | `pollen` | DE, AT, CH, border | heavy |
 | `bfs-odl` | BfS ODL | `radiation` | DE | heavy |
 | `umweltbundesamt` | Strahlenfrühwarnsystem | `radiation` | AT | heavy |
-| `eurdep` | EURDEP | `radiation` | CH | heavy |
+| `naz-nadam` | NADAM | `radiation` | CH | heavy |
 | `paa` | PAA | `radiation` | border | heavy |
 | `appa-bz` | Umweltagentur Südtirol | `radiation` | border | heavy |
 | `pegelonline` | PEGELONLINE | `water` | DE | heavy |
@@ -239,7 +239,7 @@ The list of a running installation, with lane, interval and health of each sourc
 
 - **Fetch less often**, e.g. to spare a slow provider: `'hubeau' => ['intervalSec' => 1800]`. A layer counts as stale after `staleFactor` × this interval.
 - **Move to another lane**, e.g. so a slow provider does not hold up the others: `'imgw' => ['lane' => 'slow']`. The lane must exist (`lanes`) and have its cron line.
-- **Change the rank** when two sources report the same thing (e.g. a station near the border): `'eurdep' => ['order' => 5]`; the smaller number wins.
+- **Change the rank** when two sources report the same thing (e.g. a station near the border): `'paa' => ['order' => 5]`; the smaller number wins.
 - Keys can be combined: `'chmi' => ['lane' => 'slow', 'intervalSec' => 3600]`.
 - Larger responses or more time for one source are set in `http` (`maxBytesBySource`, `requestTimeoutBySource`), not here.
 

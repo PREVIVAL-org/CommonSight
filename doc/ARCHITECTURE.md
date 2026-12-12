@@ -579,7 +579,7 @@ Measured on 2026-09-28, no response is larger than 0.9 MB. The largest case to e
 |---|---|
 | PEGELONLINE (0.75 MB) | per station take over only the time series `W` and the needed fields; free the decoded response right away |
 | DWD WFS | paging via `count`/`startIndex` (pages of 500) until `numberMatched` is reached (Q-W-DE-01); decode and process each page separately; round geometries to 5 decimal places |
-| EURDEP/ODL (up to 0.9 MB) | request only the needed attributes (`propertyName`) if the WFS supports it |
+| ODL (up to 0.9 MB) | request only the needed attributes (`propertyName`) if the WFS supports it |
 | LINDAS | phrase the SPARQL query so that only the latest observation per station is returned (Q-WA-CH-01) |
 
 - **Size limit per source** as protection against broken or unexpected responses (F-08): default 5 MB, DWD 20 MB per page.

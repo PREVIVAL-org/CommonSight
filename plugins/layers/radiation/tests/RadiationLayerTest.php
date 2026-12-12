@@ -18,6 +18,8 @@ final class RadiationLayerTest extends TestCase
     private const MEASURED_NOW = '2026-09-28T14:30:00Z';
     /** Recordings of the Austrian radiation early warning system. */
     private const BORDER_NOW = '2026-10-02T15:30:00Z';
+    /** Recording of the Swiss probes (NADAM of the NAZ). */
+    private const SWISS_NOW = '2026-12-12T11:17:16Z';
     /** Recording of the PAA, whose request names the time (the last 24 hours); the South Tyrolean one has no time in it. */
     private const PROBES_NOW = '2026-12-12T10:53:32Z';
 
@@ -26,7 +28,7 @@ final class RadiationLayerTest extends TestCase
     {
         yield 'DE' => [Scope::DE, self::MEASURED_NOW];
         yield 'AT' => [Scope::AT, self::BORDER_NOW];
-        yield 'CH' => [Scope::CH, self::MEASURED_NOW];
+        yield 'CH' => [Scope::CH, self::SWISS_NOW];
         yield 'border' => [Scope::Border, self::PROBES_NOW];
     }
 
