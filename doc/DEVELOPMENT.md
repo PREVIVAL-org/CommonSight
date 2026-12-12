@@ -42,7 +42,7 @@ Docker Desktop must be running whenever `dev.ps1` is used (whale icon in the tas
 
    Clones the main branch of CommonSight to a local folder on the user's machine.
 
-The short way: `./dev/start.sh` (optionally with a port) does steps 2 to 4 in one go and prints the address. On a later start it only brings the containers up; `--deploy` also installs the working tree as a new release, `--data` fetches all layers at once. The steps one by one:
+The short way: `./dev/start.sh` (optionally with a port) does steps 2 to 4 in one go and prints the address. Every start builds the working tree and installs it as a new release; `--data` also fetches all layers at once (done anyway on the first start). `./dev/dev.sh up` starts without building. The steps one by one:
 
 2. **Start the environment**
 
@@ -135,11 +135,11 @@ echo ".codex/" >> ~/.gitignore_global
 
 ## Afterwards
 
-On Windows `.\dev\dev.ps1` with the same command instead of `./dev/dev.sh`, and `.\dev\start.ps1 [port] [-Deploy] [-Data]` instead of `./dev/start.sh`.
+On Windows `.\dev\dev.ps1` with the same command instead of `./dev/dev.sh`, and `.\dev\start.ps1 [port] [-Data]` instead of `./dev/start.sh`.
 
 | Situation | Command |
 |---|---|
-| start working | `./dev/start.sh` (`--deploy` to install the current code as well) |
+| start working | `./dev/start.sh` (starts the environment and installs the current code) |
 | code changed | `./dev/dev.sh deploy` |
 | `dev/docker/`, `install/` or `dev/compose.yaml` changed | `./dev/dev.sh up` (rebuilds the images) |
 | check everything before a commit | `./dev/dev.sh test` |
@@ -150,7 +150,7 @@ On Windows `.\dev\dev.ps1` with the same command instead of `./dev/dev.sh`, and 
 
 | Command | Does |
 |---|---|
-| `./dev/start.sh [port] [--deploy] [--data]` | starts the environment in one step: `up`, then `deploy` and `update-data` on the first start or on request |
+| `./dev/start.sh [port] [--data]` | starts the environment in one step: `up` and `deploy`, then `update-data` on the first start or on request |
 | `./dev/dev.sh up [port]` | builds the images and starts web server, PHP and scheduler; optional port (default 8090), remembered in `dev/.env` |
 | `./dev/dev.sh down` | stops the environment; data and tiles stay in `dev/run/` |
 | `./dev/dev.sh build` | builds the installation package `build/commonsight-<release>.tar.gz` (doc/INSTALLATION.md) |

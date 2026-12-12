@@ -77,6 +77,24 @@ test('switches views and places, including "Alle Länder"', async ({ page }) => 
   await expect(place).toHaveText('Alle Länder');
 });
 
+test('opens the place and view of a link and keeps the address in step (Architecture 9.9)', async ({
+  page,
+}) => {
+  await page.goto('/index.html?country=at&region=AT-9&view=events');
+  await expect(page.getByText(/^Wien · \d+ regional zugeordnete/)).toBeVisible();
+  await expect(page.getByRole('tab', { name: /Warnungen & Ereignisse/ })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(page).toHaveURL(/\?country=AT&region=AT-9&view=events$/);
+  await page.getByRole('tab', { name: /Lagekarte/ }).click();
+  await expect(page).toHaveURL(/\?country=AT&region=AT-9$/);
+  // A reload opens the same place from the address alone: the saved selection is gone.
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await expect(page.getByRole('combobox', { name: 'Land / Region' })).toContainText('Wien');
+});
+
 test('opens the warnings from the map notice with "Anzeigen" (U-23)', async ({ page }) => {
   await page.goto('/index.html');
   await page.getByRole('button', { name: 'Warnungen anzeigen' }).click();
@@ -147,7 +165,8 @@ test('closes the detail sheet step by step with the browser back button', async 
   await expect(dialog.getByText('Datenquellen & Abdeckung')).toBeVisible();
   await page.goBack();
   await expect(dialog).toBeHidden();
-  await expect(page).toHaveURL(/\/index\.html$/);
+  // Still on the page, at its address with the route (Architecture 9.9).
+  await expect(page).toHaveURL(/\/index\.html\?country=AT$/);
 });
 
 test('keeps the map height independent of the window height', async ({ page }) => {

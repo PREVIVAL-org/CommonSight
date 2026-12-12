@@ -38,6 +38,8 @@ export interface ElementConfig {
   assetBaseUrl: string;
   /** Initial selection: a country or `ALL` (ADR 0037). */
   country: CountryChoice;
+  /** The element reads its selection from the address of the page and keeps it there (attribute `routing`). */
+  routing: boolean;
   lang: string;
   theme: ThemeMode | null;
   storageKey: string;

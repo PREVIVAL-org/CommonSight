@@ -83,7 +83,8 @@
     var text = el('div', 'sidebarItemTitle');
     var title = el('h3');
     var link = el('a', '', country.name + ': ' + look.label);
-    link.href = base;
+    // Opens the map on this country (route of the start page).
+    link.href = base + '?country=' + country.code;
     title.appendChild(link);
     text.appendChild(title);
     text.appendChild(el('small', '', detail(country, situation)));

@@ -62,6 +62,7 @@ function readConfig(element: HTMLElement): ElementConfig {
     baseUrl: withTrailingSlash(base),
     assetBaseUrl: ASSET_BASE_URL,
     country: parseCountry(element.getAttribute('country')) ?? 'DE',
+    routing: element.hasAttribute('routing'),
     lang: element.getAttribute('lang') ?? 'de',
     theme: parseThemeMode(element.getAttribute('theme')),
     storageKey: element.getAttribute('storage-key') || DEFAULT_STORAGE_KEY,

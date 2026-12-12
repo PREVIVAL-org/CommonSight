@@ -129,4 +129,30 @@ describe('initial state', () => {
       'water',
     ]);
   });
+
+  it('puts a country of the address before the saved selection, with its region or none (Architecture 9.9)', () => {
+    const base = {
+      country: 'AT' as const,
+      embedded: false,
+      themeAttribute: null,
+      themeChoice: null,
+      settings: { country: 'CH' as const, regionId: 'CH-ZH' },
+      environment: { online: true, visible: true, systemDark: false, nowMs: NOW },
+    };
+    const linked = { page: 'map' as const, country: 'DE' as const, regionId: null, view: 'events' as const };
+    expect(createInitialState({ ...base, route: linked }).selection).toMatchObject({
+      country: 'DE',
+      regionId: null,
+      view: 'events',
+    });
+    // The saved country again, but the link asks for all of it: the saved region does not apply.
+    expect(
+      createInitialState({ ...base, route: { ...linked, country: 'CH', view: 'overview' } }).selection,
+    ).toMatchObject({ country: 'CH', regionId: null });
+    const unnamed = { ...linked, country: null, view: 'overview' as const };
+    expect(createInitialState({ ...base, route: unnamed }).selection).toMatchObject({
+      country: 'CH',
+      regionId: 'CH-ZH',
+    });
+  });
 });

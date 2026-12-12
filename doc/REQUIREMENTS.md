@@ -371,7 +371,7 @@ Principle: these are **display categories, not an official cross-country warning
 
 | ID | Requirement | Prio |
 |---|---|---|
-| U-10 | Start country from the configuration of the host page, overridden by the saved selection (U-60) | MUST |
+| U-10 | Start country from the configuration of the host page, overridden by the saved selection (U-60), which is overridden by a country named in the address of the page (U-62) | MUST |
 | U-11 | A country switch resets region, detail sheet and map focus and zooms the map to the country | MUST |
 | U-12 | **Region selection** "Bundesland" or "Kanton" with "Ganz {Land}" (all of {country}) and alphabetically sorted regions; button "Ganzes Land" (whole country) when a region is selected. Implemented as a combined selection "Land / Region" with "Alle Länder" (all countries) as the first entry: DE, AT and CH together, without region, reference place of the key figures Germany | MUST |
 | U-13 | The selection **zooms the map** to the region, **draws the region border** (dashed) and **filters** all layers except `news` and `space` (these remain supra-regional, with a notice) | MUST |
@@ -471,6 +471,7 @@ Technology: MapLibre GL with PMTiles, map style from the theming variables.
 |---|---|---|
 | U-60 | Saved (only locally, `localStorage`): country, active layers, region, map notice hidden, switch "Grenzgebiet", map section (centre and zoom, restored only for the same country and region); separately the selected light/dark. Invalid saved values are discarded. Missing or blocked storage must not impair anything | MUST |
 | U-61 | The storage key can be set via the configuration of the host page (e.g. per user, so that users of one browser do not mix) | SHOULD |
+| U-62 | **Linkable selection** (2026-12-12): on the start page country, region and view are part of the address (`?country=DE&region=DE-BY&view=events`). A link opens exactly that selection, whatever was saved; the address follows the selection, so it can be copied and survives a reload. Values that are not allowed are ignored. Embedded in a page of another site the address is only used when that page switches it on | SHOULD |
 
 ---
 

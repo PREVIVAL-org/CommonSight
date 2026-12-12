@@ -1,11 +1,12 @@
 /**
- * Creates the initial state from the host page configuration, stored settings and environment values
- * (U-10, U-20, U-60).
+ * Creates the initial state from the address of the page (where the element routes, Architecture 9.9), the host
+ * page configuration, stored settings and environment values (U-10, U-20, U-60).
  */
 import { LAYER_IDS, layerMeta, layerRegistry } from '../contract/master-data';
 import type { LayerId } from '../contract/types';
 import type { CountryChoice } from '../domain/country-choice';
 import type { PersistedSettings } from '../domain/persisted-state';
+import type { Route } from '../domain/route';
 import type { ThemeMode } from '../theme/theme-mode';
 import type { AppState, EnvironmentState, SelectionState } from './app-state';
 
@@ -26,6 +27,8 @@ export interface EnvironmentSnapshot {
 
 export interface StartConfig {
   country: CountryChoice;
+  /** The route of the address the page was opened with; absent or null where the element does not route. */
+  route?: Route | null;
   embedded: boolean;
   themeAttribute: ThemeMode | null;
   themeChoice: ThemeMode | null;
@@ -37,13 +40,23 @@ export const LIST_PAGE_SIZE = 60;
 
 const DEFAULT_ACTIVE = layerRegistry.filter((layer) => layer.defaultActive).map((layer) => layer.id);
 
+/**
+ * Country and region at the start. A country in the address is what this visit asks for: it comes before the saved
+ * selection, and its region (or none) with it. Otherwise the saved selection, then the host page (U-10).
+ */
+function startPlace(config: StartConfig): Pick<SelectionState, 'country' | 'regionId'> {
+  const { settings } = config;
+  const route = config.route ?? null;
+  if (route !== null && route.country !== null) return { country: route.country, regionId: route.regionId };
+  const country = settings.country ?? config.country;
+  return { country, regionId: settings.country === country ? (settings.regionId ?? null) : null };
+}
+
 function initialSelection(config: StartConfig): SelectionState {
   const { settings } = config;
-  const country = settings.country ?? config.country;
   return {
-    country,
-    regionId: settings.country === country ? (settings.regionId ?? null) : null,
-    view: 'overview',
+    ...startPlace(config),
+    view: config.route?.view ?? 'overview',
     activeLayers: settings.activeLayers ?? DEFAULT_ACTIVE,
     listLayers: { measurements: firstLayerOf('measurements'), events: firstLayerOf('events') },
     query: '',

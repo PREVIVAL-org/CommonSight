@@ -1050,7 +1050,8 @@ flowchart TD
 | Attribute | Meaning | Default |
 |---|---|---|
 | `base-url` | root for `api/`, `data/`, `tiles/`, `map/` | path of the script |
-| `country` | start country if nothing is stored | `DE` |
+| `country` | start country if nothing is stored and the address names none (9.9) | `DE` |
+| `routing` | the element reads country, region and view from the address of the page and keeps them there (9.9) | off |
 | `lang` | language of the UI texts (catalogs) | `de` |
 | `theme` | `light` or `dark`; without attribute `prefers-color-scheme` | - |
 | `storage-key` | key for `localStorage` | `commonsight` |
@@ -1087,6 +1088,21 @@ Shared parts from which all cards are composed, so that no design is created twi
 The tooltip on the map is not React (MapLibre popup), but uses the same view model. So card, detail sheet and tooltip show the same information in the same wording (U-83).
 
 ---
+
+### 9.9 Routing (U-62)
+
+A route says which page of the element is shown and what that page shows. Today there is one page, the map with its lists; a later page (e.g. managing warning profiles) is a further route. All knowledge about addresses is in one pure module, `domain/route.ts`: nothing else reads or writes the address.
+
+- **Where the route lives:** in the query of the address, e.g. `?country=DE&region=DE-BY&view=events`, not in its path. The element runs under any path, behind the members' gate and inside pages of other sites; the path belongs to the host page. Parameters the router does not know are the host page's and are kept, as is a `page` that names none of the router's pages (e.g. the page of a thread list); a host page that uses `country`, `region` or `view` itself should not switch routing on.
+- **Route table:** `PAGES` in `domain/route.ts` holds one entry per page with two pure functions: `parse` (query -> route) and `params` (route -> parameters, defaults left out). `parseRoute` picks the page from the parameter `page` (absent or unknown: the map); `writeRoute` replaces the router's parameters in a query. A new page is a new route type and a new entry, with its parameters added to `OWN_PARAMS`.
+- **Allowlist:** a value that is not allowed (unknown country, a region of another country, an unknown view or page) is ignored, never an error: a broken link still opens the page. The same rule as for the inputs of the status endpoint (6.1).
+- **Routes of the map:** `country` (`DE`, `AT`, `CH`, `ALL`), `region` (an id of the master data, only with its country), `view` (`measurements`, `events`; the map view is the default and left out). Layers, filters and the detail sheet are not part of the route.
+- **At the start** the route of the address goes into the initial state (`state/initial-state.ts`), so the element starts on the linked place without a visible switch. Order: the country of the address, then the saved selection, then the attribute `country` (U-10). A linked country brings its region or none; the saved region does not apply to it.
+- **Afterwards the state leads:** `application/route-sync.ts` writes the route of the current selection to the address whenever country, region or view change, through `infrastructure/browser-location.ts` with `history.replaceState`. No history entry is added: "back" leaves the page as before, and the entries of the detail sheets (`sheet-history`) keep working. When the browser moves to an older entry of the page, that entry gets the current address instead of bringing its selection back.
+- **Opt-in:** only an element with the attribute `routing` routes; the start page sets it. Embedded in a page of another site the address stays untouched unless that page asks for it. One routed element per page.
+- **Links from outside** use the same routes, e.g. the situation box of a forum links each country as `<base>?country=DE`.
+
+Not built yet, on purpose: history entries per route (needed once there is a second page, so that "back" returns from it), and routes for a single item or layer.
 
 ## 10. Theming interface
 

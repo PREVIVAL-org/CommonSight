@@ -16,9 +16,11 @@ import { startNewEntriesNotifier } from './application/new-entries-notifier';
 import { RefreshScheduler } from './application/refresh-scheduler';
 import { startRegionOutlineLoader } from './application/region-outline-loader';
 import { startRootAttributeSync } from './application/root-attribute-sync';
+import { startRouteSync } from './application/route-sync';
 import { loadStoredSettings, startSettingsSync } from './application/settings-sync';
 import { startSheetHistory } from './application/sheet-history';
 import { startToastExpiry } from './application/toast-expiry';
+import { parseRoute } from './domain/route';
 import type { Core, ElementConfig, ElementDom } from './entry-types';
 import { catalogsFor } from './i18n/catalogs';
 import { createFormats } from './i18n/formats';
@@ -30,6 +32,7 @@ import { HttpJsonFileApi } from './infrastructure/json-file-api';
 import { createPageEnvironment } from './infrastructure/page-visibility';
 import { createRootAttributes } from './infrastructure/root-attributes';
 import { createBrowserHistory } from './infrastructure/browser-history';
+import { createBrowserLocation } from './infrastructure/browser-location';
 import { readDiagnostics } from './infrastructure/browser-diagnostics';
 import { HttpReportApi } from './infrastructure/report-api';
 import { onScriptError } from './infrastructure/script-errors';
@@ -87,6 +90,7 @@ function createCore(
   const bundle = createAppStore(
     createInitialState({
       country: config.country,
+      route: config.routing ? parseRoute(win.location.search) : null,
       embedded: config.embedded,
       themeAttribute: config.theme,
       themeChoice: stored.themeChoice,
@@ -140,6 +144,7 @@ function startApplication(
     }),
     startChangeNotifier(store, emit),
     startSheetHistory(store, actions, createBrowserHistory(win, dom.host)),
+    ...(config.routing ? [startRouteSync(store, createBrowserLocation(win))] : []),
     onScriptError(win, config.assetBaseUrl, (error) => reporter.report({ kind: 'script-error', ...error })),
   ];
 }

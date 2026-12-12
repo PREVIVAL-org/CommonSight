@@ -44,7 +44,7 @@ export function MembersCard() {
       </ul>
       <MembersActions />
       <p className="members-foot muted">
-        {t.ui('members.reloadBefore')} <a href="./">{t.ui('members.reload')}</a>
+        {t.ui('members.reloadBefore')} <a href="">{t.ui('members.reload')}</a>
       </p>
     </section>
   );
