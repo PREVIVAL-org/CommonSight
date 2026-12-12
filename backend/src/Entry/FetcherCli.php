@@ -14,9 +14,10 @@ use CommonSight\Model\Layer\LayerTarget;
 use CommonSight\Model\Value\LayerId;
 use CommonSight\Model\Value\Scope;
 use CommonSight\Model\Value\UtcInstant;
+use CommonSight\Port\MailError;
 
 /**
- * Command-line entry point: run (lane, single layer or everything), check, status, sources, housekeeping
+ * Command-line entry point: run (lane, single layer or everything), check, status, sources, housekeeping, notify
  * (Architecture 4.12; concept: sources as plugins, 6.1).
  *
  * Exit codes: 0 = ran (also with partial failures), 1 = configuration error, 2 = at least one layer failed, 3 = lane lock busy,
@@ -49,6 +50,7 @@ final class FetcherCli
                 'status' => $this->status($config, $data),
                 'sources' => $this->sources($config, $data),
                 'housekeeping' => $this->housekeeping($config, $data),
+                'notify' => $this->notify($config, $data, isset($options['test'])),
                 default => $this->usage(),
             };
         } catch (ConfigError $e) {
@@ -197,9 +199,48 @@ final class FetcherCli
         return self::OK;
     }
 
+    /**
+     * Mail about sources that keep failing (Architecture 12.3); with --test a mail that only shows that sending works.
+     * Without the section notify nothing is sent and nothing is said: the cron line may stay in every installation.
+     */
+    private function notify(Config $config, GeneratedData $data, bool $test): int
+    {
+        $notify = $config->notify;
+        if ($notify === null) {
+            return $test ? $this->notifyTestFailed('not set up (section notify in config.php)') : self::OK;
+        }
+        $factory = new FetcherFactory($config, $data, 'notify', microtime(true));
+        $notifier = $factory->outageNotifier($notify);
+        $now = UtcInstant::fromTimestamp(time());
+        if ($test) {
+            try {
+                $notifier->sendTest($now);
+            } catch (MailError $e) {
+                return $this->notifyTestFailed($e->getMessage());
+            }
+            echo 'notify: test mail sent to ', implode(', ', $notify->to), "\n";
+
+            return self::OK;
+        }
+        $result = $notifier->run($factory->plans()->all(), $now);
+        // Only what is worth a line in cron.log: a mail, or sources that are failing.
+        if ($result['mailed'] || $result['failing'] > 0) {
+            printf("notify: %d failing, %d new, %d resolved, %s\n", $result['failing'], $result['new'], $result['resolved'], $result['mailed'] ? 'mail sent' : 'no mail');
+        }
+
+        return self::OK;
+    }
+
+    private function notifyTestFailed(string $reason): int
+    {
+        fwrite(STDERR, 'notify: test mail not sent: ' . $reason . "\n");
+
+        return self::CONFIG_ERROR;
+    }
+
     private function usage(): int
     {
-        fwrite(STDERR, "Usage: fetcher.php run --lane <lane> | run --layer <layer> --scope <DE|AT|CH|global|border> | run --all | check | status | sources | housekeeping [--config=<path>]\n");
+        fwrite(STDERR, "Usage: fetcher.php run --lane <lane> | run --layer <layer> --scope <DE|AT|CH|global|border> | run --all | check | status | sources | housekeeping | notify [--test] [--config=<path>]\n");
 
         return self::CONFIG_ERROR;
     }

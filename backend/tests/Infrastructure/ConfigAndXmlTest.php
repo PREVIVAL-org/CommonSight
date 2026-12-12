@@ -96,6 +96,21 @@ final class ConfigAndXmlTest extends TestCase
         self::assertSame(['https://forum.example.org', 'http://localhost:8080'], $withPort->allowOrigins, 'the browser leaves the default port out');
     }
 
+    public function testReadsTheNotifications(): void
+    {
+        self::assertNull(Config::fromArray(['paths' => self::PATHS])->notify, 'nobody is told without the section');
+        $notify = Config::fromArray(['paths' => self::PATHS, 'notify' => [
+            'to' => ['admin@example.org', 'ops@example.org'],
+            'from' => 'cs@example.org',
+            'smtp' => ['host' => 'mail.example.org', 'user' => 'cs@example.org', 'password' => 'secret'],
+            'transientAfterSec' => 7200,
+        ]])->notify;
+        self::assertNotNull($notify);
+        self::assertSame(['admin@example.org', 'ops@example.org'], $notify->to);
+        self::assertSame([587, 'starttls', 'CommonSight'], [$notify->smtp->port, $notify->smtp->encryption, $notify->label]);
+        self::assertSame([3600, 7200, 86400], [$notify->permanentAfterSec, $notify->transientAfterSec, $notify->reminderSec]);
+    }
+
     /** @return iterable<string, array{array<mixed>}> */
     public static function invalidConfigs(): iterable
     {
@@ -129,6 +144,14 @@ final class ConfigAndXmlTest extends TestCase
         yield 'origin with a path' => [['paths' => self::PATHS, 'situation' => ['allowOrigins' => ['https://forum.example.org/']]]];
         yield 'origin as a string' => [['paths' => self::PATHS, 'situation' => ['allowOrigins' => 'https://forum.example.org']]];
         yield 'origin as a number' => [['paths' => self::PATHS, 'situation' => ['allowOrigins' => [42]]]];
+        yield 'notify without recipients' => [['paths' => self::PATHS, 'notify' => ['to' => [], 'from' => 'cs@example.org', 'smtp' => ['host' => 'mail.example.org']]]];
+        yield 'notify with a recipient as a string' => [['paths' => self::PATHS, 'notify' => ['to' => 'admin@example.org', 'from' => 'cs@example.org', 'smtp' => ['host' => 'mail.example.org']]]];
+        yield 'notify with a broken address' => [['paths' => self::PATHS, 'notify' => ['to' => ['admin'], 'from' => 'cs@example.org', 'smtp' => ['host' => 'mail.example.org']]]];
+        yield 'notify without mail server' => [['paths' => self::PATHS, 'notify' => ['to' => ['admin@example.org'], 'from' => 'cs@example.org']]];
+        yield 'notify with user but no password' => [['paths' => self::PATHS, 'notify' => ['to' => ['admin@example.org'], 'from' => 'cs@example.org', 'smtp' => ['host' => 'mail.example.org', 'user' => 'cs']]]];
+        yield 'notify with a login but no encryption' => [['paths' => self::PATHS, 'notify' => ['to' => ['admin@example.org'], 'from' => 'cs@example.org', 'smtp' => ['host' => 'localhost', 'port' => 25, 'encryption' => 'none', 'user' => 'cs', 'password' => 'x']]]];
+        yield 'notify with unknown encryption' => [['paths' => self::PATHS, 'notify' => ['to' => ['admin@example.org'], 'from' => 'cs@example.org', 'smtp' => ['host' => 'mail.example.org', 'encryption' => 'tls']]]];
+        yield 'misspelled notify setting' => [['paths' => self::PATHS, 'notify' => ['to' => ['admin@example.org'], 'from' => 'cs@example.org', 'smtp' => ['host' => 'mail.example.org'], 'reminder' => 60]]];
         yield 'timeout as text' => [['paths' => self::PATHS, 'http' => ['requestTimeoutSec' => 'viel']]];
     }
 

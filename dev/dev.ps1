@@ -1,16 +1,17 @@
 <#
   Local environment of CommonSight on Windows (doc/DEVELOPMENT.md), the PowerShell counterpart of dev.sh. Needs Docker
-  Desktop and Git for Windows; the file steps run in the tool container "shell" (tools/dev/), the same scripts as dev.sh.
+  Desktop and Git for Windows; the file steps run in the tool container "shell" (dev/tools/), the same scripts as dev.sh.
+  dev\start.ps1 starts the environment in one step.
 
-    .\dev.ps1 up [port]      build and start the environment (port remembered in .env, default 8090)
-    .\dev.ps1 down           stop it
-    .\dev.ps1 build          build the installation package (build\commonsight-<release>.tar.gz)
-    .\dev.ps1 deploy         build the package and install it as a new release in the local environment
-    .\dev.ps1 update-data    fetch all layers now
-    .\dev.ps1 update-tiles   build the tile archive now
-    .\dev.ps1 status         state of all layers
-    .\dev.ps1 test           all checks and tests
-    .\dev.ps1 logs           follow the logs of the services
+    .\dev\dev.ps1 up [port]      build and start the environment (port remembered in .env, default 8090)
+    .\dev\dev.ps1 down           stop it
+    .\dev\dev.ps1 build          build the installation package (build\commonsight-<release>.tar.gz)
+    .\dev\dev.ps1 deploy         build the package and install it as a new release in the local environment
+    .\dev\dev.ps1 update-data    fetch all layers now
+    .\dev\dev.ps1 update-tiles   build the tile archive now
+    .\dev\dev.ps1 status         state of all layers
+    .\dev\dev.ps1 test           all checks and tests
+    .\dev\dev.ps1 logs           follow the logs of the services
 #>
 param(
     [Parameter(Position = 0)][string]$Command = '',
@@ -20,7 +21,9 @@ param(
 Set-StrictMode -Version 3
 $ErrorActionPreference = 'Stop'
 
-$Root = $PSScriptRoot
+# dev\ holds the environment (compose.yaml, images, run\, .env); the repository root is the source.
+$Dev = $PSScriptRoot
+$Root = Split-Path -Parent $Dev
 # Paths inside the containers.
 $HomeIn = '/home/commonsight'
 $Fetcher = "$HomeIn/commonsight/current/bin/fetcher.php"
@@ -38,7 +41,7 @@ function Stop-WithError([string]$Text) {
 
 # Port of the web server: from .env (written by "up <port>"), otherwise 8090.
 function Get-Port {
-    $file = Join-Path $Root '.env'
+    $file = Join-Path $Dev '.env'
     if (Test-Path $file) {
         foreach ($line in Get-Content $file) {
             if ($line -match '^CS_HTTP_PORT=(\d+)$') { return $Matches[1] }
@@ -52,18 +55,18 @@ function Get-Port {
 
 # docker compose; the caller checks $LASTEXITCODE.
 function Invoke-ComposeUnchecked {
-    & docker compose --project-directory $Root -f (Join-Path $Root 'compose.yaml') @args
+    & docker compose --project-directory $Dev -f (Join-Path $Dev 'compose.yaml') @args
 }
 
 # docker compose that stops the script when it fails.
 function Invoke-Compose {
-    & docker compose --project-directory $Root -f (Join-Path $Root 'compose.yaml') @args
+    & docker compose --project-directory $Dev -f (Join-Path $Dev 'compose.yaml') @args
     if ($LASTEXITCODE -ne 0) { Stop-WithError "docker compose $($args -join ' ') failed (exit code $LASTEXITCODE)" }
 }
 
 function Invoke-Tool { Invoke-Compose run --rm -T @args }
 
-# A script of tools/dev/ (or another Bash script of the repository) in the tool container.
+# A script of dev/tools/ (or another Bash script of the repository) in the tool container.
 function Invoke-Shell { Invoke-Tool shell @args }
 
 function Invoke-AsAccount { Invoke-Compose exec -T -u commonsight @args }
@@ -90,12 +93,12 @@ function Invoke-Up {
     if ($Argument -ne '') {
         if ($Argument -notmatch '^\d+$') { Stop-WithError "Port must be a number: $Argument" }
         # UTF-8 without BOM: Compose reads .env as it is.
-        [IO.File]::WriteAllText((Join-Path $Root '.env'), "CS_HTTP_PORT=$Argument`n")
+        [IO.File]::WriteAllText((Join-Path $Dev '.env'), "CS_HTTP_PORT=$Argument`n")
     }
     Invoke-Compose build shell
-    Invoke-Shell tools/dev/install.sh account
+    Invoke-Shell dev/tools/install.sh account
     Invoke-Compose up -d --build
-    Write-Step "Running: http://localhost:$(Get-Port)/ (deploy first: .\dev.ps1 deploy)"
+    Write-Step "Running: http://localhost:$(Get-Port)/ (deploy first: .\dev\dev.ps1 deploy)"
 }
 
 function Invoke-Down { Invoke-Compose down }
@@ -133,18 +136,18 @@ function Invoke-Build {
         Invoke-Shell tools/tiles/fetch-map-assets.sh
     }
     Write-Step "Assembling package $release"
-    Invoke-Shell tools/dev/package.sh assemble $release
+    Invoke-Shell dev/tools/package.sh assemble $release
     Invoke-Tool -w "/src/build/commonsight-$release/app" composer install --no-dev --optimize-autoloader --no-interaction --no-progress --quiet
-    Invoke-Shell tools/dev/package.sh seal $release
+    Invoke-Shell dev/tools/package.sh seal $release
     Write-Step "Package: build\commonsight-$release.tar.gz"
 }
 
 function Invoke-Deploy {
-    Invoke-Shell tools/dev/install.sh account
+    Invoke-Shell dev/tools/install.sh account
     Invoke-Build
 
     Write-Step "Installing $script:Release"
-    Invoke-Shell tools/dev/install.sh release $script:Release
+    Invoke-Shell dev/tools/install.sh release $script:Release
     Invoke-Compose exec -T php sh -c 'kill -USR2 1'
     Invoke-ComposeUnchecked exec -T -u commonsight scheduler php $Fetcher check
     if ($LASTEXITCODE -ne 0) { Stop-WithError 'check reports problems' }
@@ -164,7 +167,7 @@ function Invoke-Test {
 }
 
 function Show-Usage {
-    $lines = Get-Content $PSCommandPath -TotalCount 13 | Select-Object -Skip 4
+    $lines = Get-Content $PSCommandPath -TotalCount 14 | Select-Object -Skip 5
     $lines | ForEach-Object { Write-Host $_.Trim() }
     exit 1
 }

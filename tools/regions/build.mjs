@@ -1,7 +1,7 @@
 // Preparation of the region boundaries (Architecture 8.3), reproducible with mapshaper.
 //
-//   docker compose run --rm node --prefix /src/tools/regions install
-//   docker compose run --rm node --prefix /src/tools/regions run build
+//   docker compose -f dev/compose.yaml run --rm node --prefix /src/tools/regions install
+//   docker compose -f dev/compose.yaml run --rm node --prefix /src/tools/regions run build
 //
 // Inputs:   contract/regions/{DE,AT,CH}.geojson (Appendix C of the requirements, 5 decimal places)
 //           tools/regions/input/liechtenstein.geojson (Natural Earth 1:10m Admin 0, public domain; only clipping and mask)

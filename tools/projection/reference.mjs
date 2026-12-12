@@ -1,7 +1,7 @@
 // Reference points for AustriaLambertProjection (Architecture 4.10, Q-W-AT-04).
 //
-//   docker compose run --rm node --prefix /src/tools/projection install
-//   docker compose run --rm node --prefix /src/tools/projection run reference
+//   docker compose -f dev/compose.yaml run --rm node --prefix /src/tools/projection install
+//   docker compose -f dev/compose.yaml run --rm node --prefix /src/tools/projection run reference
 //
 // proj4js computes with the same definition as PROJ (EPSG:31287 with 7-parameter Helmert to WGS84).
 // The result is stored as a test case file in the backend; the tests allow 0.5 m deviation.

@@ -209,7 +209,7 @@ For all layers:
 
 | ID | Requirement | Prio |
 |---|---|---|
-| Q-WA-AT-01 | `https://ehyd.gv.at/services/PegelAktuell/json` (FeatureCollection) | MUST |
+| Q-WA-AT-01 | `https://ehyd.gv.at/services/PegelAktuell` (FeatureCollection) | MUST |
 | Q-WA-AT-02 | Item: `id` = `hzbnr`, `title` = measuring point · water body, `value` from `wert` (decimal comma), `unit` = `einheit`, `time` = `zp` in **Europe/Vienna** converted to UTC, `url` = `internet` (fallback eHYD), kind `measurement`, measured quantity discharge for parameter `Q`, otherwise water level (reference "über lokalem Pegelnullpunkt"); assessment according to B-11 from `gesamtcode` | MUST |
 | Q-WA-AT-03 | Notice: current, unchecked data; water level and discharge are different measured quantities; field `hd` (hydrographic service) per station | MUST |
 
@@ -334,6 +334,7 @@ Principle: these are **display categories, not an official cross-country warning
 | F-17 | Every **source can be switched off individually** via the configuration, without a deploy. A switched-off source, or one whose required access data (e.g. an API key) is not configured, appears in its layer as a cause (`issues`); the layer becomes `partial`, or `setup` if no other source is active | MUST |
 | F-18 | **Detect format drift:** every parser reports per run the number of valid and discarded records. If the share of discarded records rises above a configurable threshold (default 10 %) or the number of valid ones falls below an empirical value, the layer reports this as a separate cause and logs it separately | SHOULD |
 | F-19 | For every source there is a **source profile** (endpoint, format, license and attribution, terms of use, update rate of the source, known peculiarities). The profile lies in the package of the source. The fetch interval of a source is not shorter than its update rate or the minimum interval of its terms of use | MUST |
+| F-20 | **Notification about failing sources** (2026-12-12): the operator gets a mail when a source has been without success for long (default: an hour with an error that does not pass by itself such as HTTP 404 or an unreadable answer, six hours with timeouts or server errors), a mail when it is resolved, and a reminder every day while it goes on; never a mail per failed call. Recipients, mail server and thresholds are configured (`notify`); without them nothing is sent | SHOULD |
 
 ---
 

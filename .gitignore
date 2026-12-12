@@ -6,8 +6,8 @@ map-assets/glyphs/
 # status endpoint, status schema and fetcher entry points belong to the project.
 !*status*
 !bin/
-run/
+dev/run/
 build/
-.env
+dev/.env
 # Server of deploy.sh (host, port, socket); stays on the machine that deploys.
 deploy.local

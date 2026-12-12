@@ -164,7 +164,7 @@ An unknown source id or key is refused, so a typo cannot silently do nothing.
 Use this when a provider is down for a long time, changed its format (F-17) or should not be shown in your installation.
 
 1. Find the id in the list below or with `fetcher.php sources`.
-2. Open `config.php`: production `<APP>/config.php`, local development `run/commonsight/config.php`.
+2. Open `config.php`: production `<APP>/config.php`, local development `dev/run/commonsight/config.php`.
 3. Add the source to `sources`:
 
    ```php
@@ -365,6 +365,42 @@ cat <APP>/logs/client-*.log | jq -c '{time, kind, message, webgl: .env.webgl, re
 ```
 
 `fetcher.php check` reports whether they are on.
+
+## `notify` – mail about failing sources
+
+Without this section nobody is told when a source stops working; with it `fetcher.php notify` (a cron line, every 15 minutes) sends a mail to the operator (ARCHITECTURE 12.3). A failed call is no reason for a mail: a source counts as failing once it has been **without success for long** and failed at least twice in a row. The time counts from when the source was due again after its last success (one interval later), so a source fetched every few hours is not reported with its first retry. Once reported, an outage lasts until the source succeeds again, also when its error changes.
+
+| Key | Type, default | Meaning |
+|---|---|---|
+| `to` | list of addresses, required | who gets the mails |
+| `from` | address, required | sender; usually the mailbox of `smtp.user` |
+| `smtp.host` | string, required | mail server |
+| `smtp.port` | integer, `587` | its port |
+| `smtp.encryption` | `'starttls'`, `'ssl'` or `'none'`; `'starttls'` | `starttls` for port 587, `ssl` (TLS from the first byte) for port 465; `none` only for a server on the same machine, and never with a login |
+| `smtp.user`, `smtp.password` | strings, none | login of the mailbox that sends (`AUTH LOGIN`, or `PLAIN` where the server offers only that); both or neither, and only with encryption |
+| `label` | string, `'CommonSight'` | names the installation in the subject, e.g. `[CommonSight Lagezentrum] Source failing: ehyd-AT` |
+| `permanentAfterSec` | integer > 0, `3600` | without success for this long with an error that does not pass by itself: HTTP 4xx, an unreadable answer, a format change |
+| `transientAfterSec` | integer > 0, `21600` | without success for this long with an error that often passes by itself: timeout, network error, HTTP 5xx, rate limit |
+| `reminderSec` | integer > 0, `86400` | while sources keep failing, a reminder this long after the last mail |
+
+Mails: one when a source starts to count as failing (source and scope, layer, last success, failures in a row, last error), one when it is resolved (working again, switched off or removed), and the reminder with everything still failing. Several changes of one run share a mail. What was told is kept in `state/notify.json`; a mail the server did not accept is tried again with the next run (`notify.mailFailed` in `logs/fetcher.log`). A recipient the server refuses does not keep the mail from the others (`notify.recipientRefused`). A source that is switched off (`sources.<id>.enabled`) or not set up never counts as failing.
+
+```php
+'notify' => [
+    'to' => ['admin@example.org'],
+    'from' => 'commonsight@example.org',
+    'smtp' => ['host' => 'mail.example.org', 'user' => 'commonsight@example.org', 'password' => '...'],
+    'label' => 'CommonSight Example',
+],
+```
+
+Test the mail server after setting it up; the command sends one mail to `to` and names the answer of the server if it refuses:
+
+```sh
+php <APP>/current/bin/fetcher.php notify --test
+```
+
+`fetcher.php check` reports whether notifications are on and to whom. They come from the fetcher itself: if cron or the server stops, no mail can say so. For that, let a monitoring service outside the server read `api/status.php`.
 
 ## `situation` – the situation level for other sites
 

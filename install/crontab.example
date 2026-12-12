@@ -7,3 +7,4 @@
 */30 * * * *  @PHP@ -d memory_limit=256M @APP@/current/bin/fetcher.php run --lane slow  >> @APP@/logs/cron.log 2>&1
 17 3 5 * *    PHP=@PHP@ CS_APP=@APP@ CS_WEB=@WEBROOT@ @APP@/current/bin/update-tiles.sh >> @APP@/logs/tiles.log 2>&1
 */30 * * * *  @PHP@ @APP@/current/bin/fetcher.php housekeeping >> @APP@/logs/cron.log 2>&1
+*/15 * * * *  @PHP@ @APP@/current/bin/fetcher.php notify >> @APP@/logs/cron.log 2>&1

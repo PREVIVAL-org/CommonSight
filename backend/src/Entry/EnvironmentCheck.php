@@ -50,6 +50,7 @@ final class EnvironmentCheck
         array_push($results, ...$this->switchedOff($config));
         $results[] = $this->access($config, $data);
         $results[] = self::clientReports($config);
+        $results[] = self::notifications($config);
         foreach ($config->lanes->names() as $lane) {
             $results[] = $this->lane($lane, $config->lanes->budget($lane), $plans->inLane($lane), $health);
         }
@@ -213,6 +214,21 @@ final class EnvironmentCheck
         }
 
         return [true, sprintf('Start page: members only, provider %s (auth.provider)', $config->auth->provider)];
+    }
+
+    /**
+     * Who is told about failing sources (Architecture 12.3); whether the mail server accepts mail shows `notify --test`.
+     *
+     * @return array{bool, string}
+     */
+    private static function notifications(Config $config): array
+    {
+        $notify = $config->notify;
+        if ($notify === null) {
+            return [true, 'Notifications about failing sources: off (notify)'];
+        }
+
+        return [true, sprintf('Notifications about failing sources: to %s via %s:%d (%s); test with `fetcher.php notify --test`', implode(', ', $notify->to), $notify->smtp->host, $notify->smtp->port, $notify->smtp->encryption)];
     }
 
     /**

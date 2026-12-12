@@ -1,19 +1,21 @@
 #!/usr/bin/env bash
-# Local environment of CommonSight (doc/DEVELOPMENT.md).
+# Local environment of CommonSight (doc/DEVELOPMENT.md). dev/start.sh starts it in one step.
 #
-#   ./dev.sh up [port]      build and start the environment (port remembered in .env, default 8090)
-#   ./dev.sh down           stop it
-#   ./dev.sh build          build the installation package (build/commonsight-<release>.tar.gz)
-#   ./dev.sh deploy         build the package and install it as a new release in the local environment
-#   ./dev.sh update-data    fetch all layers now
-#   ./dev.sh update-tiles   build the tile archive now
-#   ./dev.sh status         state of all layers
-#   ./dev.sh test           all checks and tests
-#   ./dev.sh logs           follow the logs of the services
+#   ./dev/dev.sh up [port]      build and start the environment (port remembered in .env, default 8090)
+#   ./dev/dev.sh down           stop it
+#   ./dev/dev.sh build          build the installation package (build/commonsight-<release>.tar.gz)
+#   ./dev/dev.sh deploy         build the package and install it as a new release in the local environment
+#   ./dev/dev.sh update-data    fetch all layers now
+#   ./dev/dev.sh update-tiles   build the tile archive now
+#   ./dev/dev.sh status         state of all layers
+#   ./dev/dev.sh test           all checks and tests
+#   ./dev/dev.sh logs           follow the logs of the services
 
 set -euo pipefail
 
-readonly ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# dev/ holds the environment (compose.yaml, images, run/, .env); the repository root is the source.
+readonly DEV="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+readonly ROOT="$(dirname "$DEV")"
 # Paths inside the containers.
 readonly HOME_IN=/home/commonsight
 readonly FETCHER="$HOME_IN/commonsight/current/bin/fetcher.php"
@@ -21,23 +23,23 @@ readonly FETCHER="$HOME_IN/commonsight/current/bin/fetcher.php"
 export CS_UID="${CS_UID:-$(id -u)}" CS_GID="${CS_GID:-$(id -g)}"
 
 # Port of the web server: from .env (written by "up <port>"), otherwise 8090.
-port() { sed -n 's/^CS_HTTP_PORT=//p' "$ROOT/.env" 2>/dev/null | grep . || echo 8090; }
+port() { sed -n 's/^CS_HTTP_PORT=//p' "$DEV/.env" 2>/dev/null | grep . || echo 8090; }
 
 log() { printf '→ %s\n' "$*"; }
 fail() { printf '✗ %s\n' "$*" >&2; exit 1; }
 
-compose() { docker compose --project-directory "$ROOT" -f "$ROOT/compose.yaml" "$@"; }
+compose() { docker compose --project-directory "$DEV" -f "$DEV/compose.yaml" "$@"; }
 tool() { compose run --rm -T "$@"; }
 as_account() { compose exec -T -u commonsight "$@"; }
 
 cmd_up() {
     if [[ -n "${1:-}" ]]; then
         [[ "$1" =~ ^[0-9]+$ ]] || fail "Port must be a number: $1"
-        printf 'CS_HTTP_PORT=%s\n' "$1" > "$ROOT/.env"
+        printf 'CS_HTTP_PORT=%s\n' "$1" > "$DEV/.env"
     fi
-    "$ROOT/tools/dev/install.sh" account
+    "$DEV/tools/install.sh" account
     compose up -d --build
-    log "Running: http://localhost:$(port)/ (deploy first: ./dev.sh deploy)"
+    log "Running: http://localhost:$(port)/ (deploy first: ./dev/dev.sh deploy)"
 }
 
 cmd_down() { compose down; }
@@ -62,7 +64,7 @@ install_frontend_dependencies() {
 }
 
 # Installation package: app/ (to <APP>/releases/<release>/), web/ (to the webroot), templates for configuration and cron.
-# The file steps are in tools/dev/package.sh, shared with dev.ps1.
+# The file steps are in dev/tools/package.sh, shared with dev.ps1.
 cmd_build() {
     # The commit in the name only if the package is exactly that commit; with local changes it says so ("-dirty").
     local commit
@@ -74,18 +76,18 @@ cmd_build() {
     [[ -d "$ROOT/map-assets/glyphs" ]] || { log "Downloading the glyphs of the map"; "$ROOT/tools/tiles/fetch-map-assets.sh"; }
 
     log "Assembling package $RELEASE"
-    "$ROOT/tools/dev/package.sh" assemble "$RELEASE"
+    "$DEV/tools/package.sh" assemble "$RELEASE"
     tool -w "/src/build/commonsight-$RELEASE/app" composer install --no-dev --optimize-autoloader --no-interaction --no-progress --quiet
-    "$ROOT/tools/dev/package.sh" seal "$RELEASE"
+    "$DEV/tools/package.sh" seal "$RELEASE"
     log "Package: build/commonsight-$RELEASE.tar.gz"
 }
 
 cmd_deploy() {
-    "$ROOT/tools/dev/install.sh" account
+    "$DEV/tools/install.sh" account
     cmd_build
 
     log "Installing $RELEASE"
-    "$ROOT/tools/dev/install.sh" release "$RELEASE"
+    "$DEV/tools/install.sh" release "$RELEASE"
     compose exec -T php sh -c 'kill -USR2 1'
     as_account scheduler php "$FETCHER" check || fail "check reports problems"
     log "Done: http://localhost:$(port)/"

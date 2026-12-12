@@ -3,7 +3,7 @@
 | Section | Content |
 |---|---|
 | Provider | Hydrographischer Dienst Österreich, Bundesministerium für Land- und Forstwirtschaft, Regionen und Wasserwirtschaft (BML) |
-| Endpoint | `GET https://ehyd.gv.at/services/PegelAktuell/json` |
+| Endpoint | `GET https://ehyd.gv.at/services/PegelAktuell` |
 | Format | JSON (GeoJSON features); water levels in cm or "m ü.A" (above the Adriatic, i.e. sea level); local time Europe/Vienna |
 | Authentication | none |
 | License | to be checked |

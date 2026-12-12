@@ -2,8 +2,8 @@
 # File steps of the installation package (doc/DEVELOPMENT.md), shared by dev.sh and dev.ps1; dev.sh runs it on the
 # machine, dev.ps1 in the tool container "shell". Backend and frontend must be built before (composer, npm).
 #
-#   tools/dev/package.sh assemble <release>   copy code, bundle, map assets and entry points to build/commonsight-<release>/
-#   tools/dev/package.sh seal <release>       after "composer install --no-dev" in its app/: remove build files, pack the archive
+#   dev/tools/package.sh assemble <release>   copy code, bundle, map assets and entry points to build/commonsight-<release>/
+#   dev/tools/package.sh seal <release>       after "composer install --no-dev" in its app/: remove build files, pack the archive
 
 set -euo pipefail
 

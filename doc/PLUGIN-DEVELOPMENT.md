@@ -338,7 +338,7 @@ A quantity, warning category, news category or news feed the core does not know 
 Every scope of a source needs a recording of the real API in `tests/responses/<scope>/`. Record it with:
 
 ```sh
-docker compose run --rm composer php ../tools/record/record-plugin.php open-meteo-pollen --scope=AT --limit=25
+docker compose -f dev/compose.yaml run --rm composer php ../tools/record/record-plugin.php open-meteo-pollen --scope=AT --limit=25
 ```
 
 The tool runs the plugin against the real API, trims large responses to the first N items and writes `index.json` (request signature, status, content type, body file) plus the bodies. Secrets never reach the recording. Re-record when the provider changes its format.
@@ -640,19 +640,19 @@ Every layer package also passes the generic checks without an entry: `LayerContr
 ## 6. Build, check, run
 
 ```sh
-./dev.sh test                                   # everything: backend checks, frontend checks, end-to-end
+./dev/dev.sh test                                   # everything: backend checks, frontend checks, end-to-end
 
 # backend only (generates the contract first: catalog, layer registry, plugin registry, texts)
-docker compose run --rm -T composer composer check-all
-docker compose run --rm -T composer vendor/bin/phpunit --filter PollenLayerTest
+docker compose -f dev/compose.yaml run --rm -T composer composer check-all
+docker compose -f dev/compose.yaml run --rm -T composer vendor/bin/phpunit --filter PollenLayerTest
 
 # frontend only (generates types and the layer registries first)
-docker compose run --rm -T node npm run check
+docker compose -f dev/compose.yaml run --rm -T node npm run check
 
 # deploy to the local environment and run the new source
-./dev.sh deploy
-docker compose exec -T -u commonsight scheduler php /home/commonsight/commonsight/current/bin/fetcher.php run --layer pollen --scope AT
-docker compose exec -T -u commonsight scheduler php /home/commonsight/commonsight/current/bin/fetcher.php sources
+./dev/dev.sh deploy
+docker compose -f dev/compose.yaml exec -T -u commonsight scheduler php /home/commonsight/commonsight/current/bin/fetcher.php run --layer pollen --scope AT
+docker compose -f dev/compose.yaml exec -T -u commonsight scheduler php /home/commonsight/commonsight/current/bin/fetcher.php sources
 ```
 
 `bin/build-contract.php` (part of `check-all`) discovers the packages and fails for an id that differs from its folder, a source naming an unknown layer or a scope its layer does not have, a source package with a `frontend/` folder, a layer package without one, and a duplicate catalog term. The frontend generator fails for an unknown icon and for a layer on the map without `map.ts`.
@@ -681,7 +681,7 @@ docker compose exec -T -u commonsight scheduler php /home/commonsight/commonsigh
 
 **Both**
 
-- [ ] `./dev.sh test` passes
+- [ ] `./dev/dev.sh test` passes
 - [ ] `fetcher.php check` and a real run in the local environment look right
 
 ## 8. Authentication providers

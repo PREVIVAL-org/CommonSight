@@ -1,4 +1,5 @@
-# Local environment of CommonSight, set up as in operation. Use it via ./dev.sh (doc/DEVELOPMENT.md).
+# Local environment of CommonSight, set up as in operation. Use it via dev/start.sh or dev/dev.sh
+# (doc/DEVELOPMENT.md). Paths are relative to dev/, the project directory; the repository root is "..".
 # ./run/ is the home of the hosting account: commonsight/ (application) and public_html/ (webroot).
 
 name: commonsight
@@ -24,8 +25,8 @@ services:
   # PHP-FPM for the status endpoint, as the account user.
   php:
     build:
-      context: .
-      dockerfile: docker/php/Dockerfile
+      context: ..
+      dockerfile: dev/docker/php/Dockerfile
       target: fpm
       <<: *account
     volumes:
@@ -35,8 +36,8 @@ services:
   # Cron with PHP CLI: fetcher lanes, housekeeping and the monthly tile job.
   scheduler:
     build:
-      context: .
-      dockerfile: docker/php/Dockerfile
+      context: ..
+      dockerfile: dev/docker/php/Dockerfile
       target: scheduler
       <<: *account
     volumes:
@@ -54,14 +55,14 @@ services:
     environment:
       COMPOSER_HOME: /tmp/composer
     volumes:
-      - .:/src
+      - ..:/src
 
-  # Bash, coreutils, curl and tar for the file steps of tools/dev/ and the map assets, where the machine has no Bash
+  # Bash, coreutils, curl and tar for the file steps of dev/tools/ and the map assets, where the machine has no Bash
   # (dev.ps1 on Windows). The base stage of the PHP image: no image of its own to download.
   shell:
     build:
-      context: .
-      dockerfile: docker/php/Dockerfile
+      context: ..
+      dockerfile: dev/docker/php/Dockerfile
       target: base
       <<: *account
     profiles: [tools]
@@ -69,7 +70,7 @@ services:
     user: "${CS_UID:-1000}:${CS_GID:-1000}"
     entrypoint: ["bash"]
     volumes:
-      - .:/src
+      - ..:/src
 
   node:
     image: node:24-bookworm-slim
@@ -80,7 +81,7 @@ services:
       HOME: /tmp
       npm_config_cache: /tmp/npm
     volumes:
-      - .:/src
+      - ..:/src
 
   playwright:
     image: mcr.microsoft.com/playwright:v1.63.0-noble
@@ -91,4 +92,4 @@ services:
     environment:
       HOME: /tmp
     volumes:
-      - .:/src
+      - ..:/src

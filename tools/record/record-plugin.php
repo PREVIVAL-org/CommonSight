@@ -5,7 +5,7 @@ declare(strict_types=1);
 /**
  * Records the API responses of a plugin for its tests (concept: sources as plugins, P4; Architecture 12.4, F-15).
  *
- *   docker compose run --rm composer php ../tools/record/record-plugin.php <plugin-id> [--scope=AT] [--limit=25]
+ *   docker compose -f dev/compose.yaml run --rm composer php ../tools/record/record-plugin.php <plugin-id> [--scope=AT] [--limit=25]
  *
  * Runs the plugin against the real API with a recording HTTP client and writes per scope
  * plugins/<group>/<id>/tests/responses/<scope>/index.json plus the bodies (001.json, ...). Large responses are trimmed to the

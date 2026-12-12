@@ -91,4 +91,16 @@ return [
     // Situation level per country for a box of another site, e.g. the forum (doc/CONFIGURATION.md, situation): the
     // origins that may read api/situation.php in the browser. A subdomain is another origin too.
     // 'situation' => ['allowOrigins' => ['https://forum.example.org']],
+    // Mail about sources that keep failing (doc/CONFIGURATION.md, notify): one mail when a source has been without
+    // success for long (an hour with an error such as HTTP 404, six hours with timeouts), one when it is resolved, a
+    // reminder every day while it goes on. Test the mail server with `fetcher.php notify --test`.
+    // 'notify' => [
+    //     'to' => ['admin@example.org'],
+    //     'from' => 'commonsight@example.org',
+    //     // 587 with 'starttls' (default) or 465 with 'ssl'; user and password of the mailbox that sends.
+    //     'smtp' => ['host' => 'mail.example.org', 'port' => 587, 'encryption' => 'starttls', 'user' => 'commonsight@example.org', 'password' => '...'],
+    //     // Names the installation in the subject.
+    //     'label' => 'CommonSight',
+    //     'permanentAfterSec' => 3600, 'transientAfterSec' => 21600, 'reminderSec' => 86400,
+    // ],
 ];

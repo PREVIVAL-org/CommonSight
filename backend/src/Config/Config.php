@@ -14,7 +14,7 @@ final readonly class Config
     /** What config.php may set per source (sources.<id>). */
     private const SOURCE_KEYS = ['enabled', 'reason', 'lane', 'intervalSec', 'order', 'secrets'];
     /** The sections of config.php; the former ones (assessment, budgets, memberGate) are refused with a hint of their own. */
-    private const TOP_KEYS = ['paths', 'http', 'lanes', 'staleFactor', 'triggerMinIntervalSec', 'vicinityKm', 'layers', 'sources', 'drift', 'auth', 'clientReports', 'situation', 'assessment', 'budgets', 'memberGate'];
+    private const TOP_KEYS = ['paths', 'http', 'lanes', 'staleFactor', 'triggerMinIntervalSec', 'vicinityKm', 'layers', 'sources', 'drift', 'auth', 'clientReports', 'situation', 'notify', 'assessment', 'budgets', 'memberGate'];
     private const HTTP_KEYS = ['connectTimeoutSec', 'requestTimeoutSec', 'maxBytes', 'maxBytesBySource', 'requestTimeoutBySource', 'perHostConcurrency', 'totalConcurrency', 'caFile', 'contact'];
     private const LANE_KEYS = ['budgetSec', 'fallbackSec', 'everySec'];
 
@@ -38,6 +38,8 @@ final readonly class Config
         public float $vicinityKm = 200.0,
         public ClientReportSettings $clientReports = new ClientReportSettings(),
         public SituationSettings $situation = new SituationSettings(),
+        /** null: nobody is told about failing sources */
+        public ?NotifySettings $notify = null,
     ) {
         $this->sourceSwitches = array_map(static fn(SourceSettings $s): bool => $s->enabled, $sources);
     }
@@ -64,6 +66,7 @@ final readonly class Config
                 self::positiveFloat($data->get('vicinityKm'), 200.0, 'vicinityKm'),
                 self::clientReports($data->get('clientReports')),
                 self::situation($data->get('situation')),
+                self::notify($data->get('notify')),
             );
         } catch (\InvalidArgumentException $e) {
             throw new ConfigError($e->getMessage(), 0, $e);
@@ -208,6 +211,45 @@ final readonly class Config
         }
 
         return new SituationSettings($origins->strings());
+    }
+
+    /**
+     * Mail about failing sources: `['to' => [...], 'from' => ..., 'smtp' => ['host' => ..., 'user' => ..., 'password' => ...]]`;
+     * absent for none.
+     */
+    private static function notify(Decoded $section): ?NotifySettings
+    {
+        if ($section->isNull()) {
+            return null;
+        }
+        self::refuseUnknown($section, ['to', 'from', 'label', 'smtp', 'permanentAfterSec', 'transientAfterSec', 'reminderSec'], 'notify');
+        $to = $section->get('to');
+        if (!$to->isList() || count($to->strings()) !== count($to->list())) {
+            throw new ConfigError('notify.to must be a list of e-mail addresses, e.g. [\'admin@example.org\']');
+        }
+
+        return new NotifySettings(
+            $to->strings(),
+            $section->get('from')->string() ?? '',
+            self::smtp($section->get('smtp')),
+            self::typed($section->get('label'), $section->get('label')->string(), 'notify.label must be a string') ?? 'CommonSight',
+            self::positiveInt($section->get('permanentAfterSec'), 3600, 'notify.permanentAfterSec'),
+            self::positiveInt($section->get('transientAfterSec'), 21600, 'notify.transientAfterSec'),
+            self::positiveInt($section->get('reminderSec'), 86400, 'notify.reminderSec'),
+        );
+    }
+
+    private static function smtp(Decoded $smtp): SmtpSettings
+    {
+        self::refuseUnknown($smtp, ['host', 'port', 'encryption', 'user', 'password'], 'notify.smtp');
+
+        return new SmtpSettings(
+            $smtp->get('host')->string() ?? '',
+            self::positiveInt($smtp->get('port'), 587, 'notify.smtp.port'),
+            self::typed($smtp->get('encryption'), $smtp->get('encryption')->string(), 'notify.smtp.encryption must be a string') ?? 'starttls',
+            self::typed($smtp->get('user'), $smtp->get('user')->string(), 'notify.smtp.user must be a string'),
+            self::typed($smtp->get('password'), $smtp->get('password')->string(), 'notify.smtp.password must be a string'),
+        );
     }
 
     /** @param list<string> $known */

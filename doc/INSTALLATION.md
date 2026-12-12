@@ -44,7 +44,7 @@ Webroot and home may lie in different places (on the example host `public_html` 
 On a development machine with the repository:
 
 ```sh
-./dev.sh build
+./dev/dev.sh build
 ```
 
 The result is `build/commonsight-<release>.tar.gz` with:
@@ -79,7 +79,7 @@ The result is `build/commonsight-<release>.tar.gz` with:
    ```
 4. Configuration: copy `config.example.php` to `<APP>/config.php` and replace `@APP@` and `@WEBROOT@` with the absolute paths (every key: `CONFIGURATION.md`), and enter your contact address under `http.contact` (sent to the providers in the User-Agent). The comments in the file explain the other keys; a misspelled key is refused. It can hold secrets of sources (API keys): make it readable for the account only (`chmod 600 <APP>/config.php`).
 5. Tile program: download `pmtiles` for Linux (<https://github.com/protomaps/go-pmtiles/releases>) to `<APP>/bin/pmtiles` and make it executable (`chmod +x`).
-6. Cron jobs: replace `@PHP@`, `@APP@` and `@WEBROOT@` in `crontab.example` and enter the five lines with `crontab -e` (or in the cron job manager of the hoster): one per lane (`fast` every minute, `heavy` every 5 minutes, `slow` every 30 minutes), housekeeping and the tile job.
+6. Cron jobs: replace `@PHP@`, `@APP@` and `@WEBROOT@` in `crontab.example` and enter the six lines with `crontab -e` (or in the cron job manager of the hoster): one per lane (`fast` every minute, `heavy` every 5 minutes, `slow` every 30 minutes), housekeeping, the tile job and the notifications (they send nothing until `notify` is set in `config.php`: CONFIGURATION.md).
 7. Check and fill:
    ```sh
    <PHP> <APP>/current/bin/fetcher.php check
@@ -140,7 +140,7 @@ tail <APP>/logs/cron.log <APP>/logs/fetcher.log <APP>/logs/tiles.log
 
 ## Tiles without enough time or space on the server
 
-Build the archive elsewhere (e.g. `./dev.sh update-tiles` locally, the file is in `run/public_html/tiles/`), upload it and activate it on the server:
+Build the archive elsewhere (e.g. `./dev/dev.sh update-tiles` locally, the file is in `dev/run/public_html/tiles/`), upload it and activate it on the server:
 
 ```sh
 CS_APP=<APP> CS_WEB=<WEBROOT> <APP>/current/bin/update-tiles.sh --install <file>.pmtiles

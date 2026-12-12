@@ -16,6 +16,6 @@ final class EhydRequest implements SourceRequest
 
     public function requestsFor(Scope $scope, UtcInstant $now): array
     {
-        return [new HttpRequest('https://ehyd.gv.at/services/PegelAktuell/json', 'application/json', self::SOURCE_ID)];
+        return [new HttpRequest('https://ehyd.gv.at/services/PegelAktuell', 'application/json', self::SOURCE_ID)];
     }
 }

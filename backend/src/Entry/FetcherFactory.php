@@ -11,12 +11,16 @@ use CommonSight\Application\LaneRunner;
 use CommonSight\Application\LayerComposer;
 use CommonSight\Application\LayerPublisher;
 use CommonSight\Application\LayerSchedule;
+use CommonSight\Application\OutageNotifier;
 use CommonSight\Application\OutcomeArchive;
 use CommonSight\Application\PluginRunner;
 use CommonSight\Application\ResultRecorder;
 use CommonSight\Application\SourceBatch;
 use CommonSight\Application\SourceRefresh;
 use CommonSight\Config\Config;
+use CommonSight\Config\NotifySettings;
+use CommonSight\Domain\Notify\OutageMail;
+use CommonSight\Domain\Notify\OutagePolicy;
 use CommonSight\Domain\Schedule\BackoffPolicy;
 use CommonSight\Domain\Schedule\DueSourcePolicy;
 use CommonSight\Domain\Schedule\SourcePlans;
@@ -34,9 +38,11 @@ use CommonSight\Infrastructure\Http\CurlHttpClient;
 use CommonSight\Infrastructure\Lock\FileLockFactory;
 use CommonSight\Infrastructure\Lock\TriggerStampFile;
 use CommonSight\Infrastructure\Log\JsonLineLogger;
+use CommonSight\Infrastructure\Mail\SmtpMailer;
 use CommonSight\Infrastructure\Runtime\SystemMemory;
 use CommonSight\Infrastructure\Storage\AtomicFile;
 use CommonSight\Infrastructure\Storage\LayerStateCodec;
+use CommonSight\Infrastructure\Storage\NotifyStateFile;
 use CommonSight\Infrastructure\Storage\OutcomeFile;
 use CommonSight\Infrastructure\Storage\RunMarkerFile;
 use CommonSight\Infrastructure\Storage\SnapshotFileWriter;
@@ -106,6 +112,20 @@ final class FetcherFactory
     public function healthStore(): SourceHealthStore
     {
         return new SourceHealthFile($this->config->paths->state, new AtomicFile());
+    }
+
+    /** Tells the operator about failing sources, as set in the section notify. */
+    public function outageNotifier(NotifySettings $notify): OutageNotifier
+    {
+        return new OutageNotifier(
+            $this->healthStore(),
+            new NotifyStateFile($this->config->paths->state, new AtomicFile()),
+            new OutagePolicy($notify->permanentAfterSec, $notify->transientAfterSec),
+            new OutageMail($notify->label),
+            new SmtpMailer($notify, $this->logger()),
+            $this->logger(),
+            $notify->reminderSec,
+        );
     }
 
     public function logger(): Logger

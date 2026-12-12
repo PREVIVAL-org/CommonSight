@@ -32,7 +32,7 @@ remote() { ssh -S "$SOCKET" -p "$PORT" "$HOST" "$@"; }
 
 ssh -S "$SOCKET" -O check -p "$PORT" "$HOST" 2>/dev/null || fail "No shared SSH connection at $SOCKET; open it first (see the head of this script)"
 
-"$ROOT/dev.sh" build
+"$ROOT/dev/dev.sh" build
 PACKAGE="$(ls -1 "$ROOT"/build/commonsight-*.tar.gz | tail -n 1)"
 RELEASE="$(basename "$PACKAGE" .tar.gz)"
 RELEASE="${RELEASE#commonsight-}"

@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# File steps of the local environment in run/ (doc/DEVELOPMENT.md), shared by dev.sh and dev.ps1; dev.sh runs it on
+# File steps of the local environment in dev/run/ (doc/DEVELOPMENT.md), shared by dev.sh and dev.ps1; dev.sh runs it on
 # the machine, dev.ps1 in the tool container "shell".
 #
-#   tools/dev/install.sh account              directories of the account, config.php from the template (once)
-#   tools/dev/install.sh release <release>    install build/commonsight-<release>/ as the active release
+#   dev/tools/install.sh account              directories of the account, config.php from the template (once)
+#   dev/tools/install.sh release <release>    install build/commonsight-<release>/ as the active release
 
 set -euo pipefail
 
 readonly ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-readonly APP="$ROOT/run/commonsight"
-readonly WEB="$ROOT/run/public_html"
+readonly APP="$ROOT/dev/run/commonsight"
+readonly WEB="$ROOT/dev/run/public_html"
 readonly KEEP_RELEASES=5
 # Placeholders of the templates in install/ for the local environment: paths inside the containers.
 readonly HOME_IN=/home/commonsight
