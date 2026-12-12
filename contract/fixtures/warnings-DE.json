@@ -49,7 +49,7 @@
             "kind": "warning",
             "id": "katwarn:kat.0f1e2d3c4b5a69788796a5b4_public_topics",
             "title": "Großbrand in Industriegebiet – Fenster und Türen geschlossen halten",
-            "url": "https://warnung.bund.de/meldung/kat.0f1e2d3c4b5a69788796a5b4_public_topics",
+            "url": "https://warnung.bund.de/meldungen/kat.0f1e2d3c4b5a69788796a5b4_public_topics",
             "source": "BBK / NINA · KATWARN",
             "time": "2026-09-28T08:00:00Z",
             "geometry": {
@@ -133,7 +133,7 @@
             "kind": "warning",
             "id": "lhp:lhp.HOCHWASSERZENTRALEN.DE.NI",
             "title": "Hochwasserinformation für die Aller",
-            "url": "https://warnung.bund.de/meldung/lhp.HOCHWASSERZENTRALEN.DE.NI",
+            "url": "https://warnung.bund.de/meldungen/lhp.HOCHWASSERZENTRALEN.DE.NI",
             "source": "BBK / NINA · Hochwasserportal",
             "time": "2026-09-28T08:00:00Z",
             "geometry": {
@@ -250,7 +250,7 @@
             "kind": "warning",
             "id": "mowas:mow.DE-SL-SLS-W038-20260904-000",
             "title": "1. AKTUALISIERUNG: Bakteriologische Beeinträchtigung des Trinkwassers - Chlorung - Biringen, Fürweiler, Gerlfangen und Oberesch - Gde. ReSi",
-            "url": "https://warnung.bund.de/meldung/mow.DE-SL-SLS-W038-20260904-000",
+            "url": "https://warnung.bund.de/meldungen/mow.DE-SL-SLS-W038-20260904-000",
             "source": "BBK / NINA · MoWaS",
             "time": "2026-09-04T11:05:28Z",
             "geometry": {
@@ -302,7 +302,7 @@
             "kind": "warning",
             "id": "mowas:mow.DE-BW-LB-W026-20260921-000",
             "title": "Trinkwasserverunreinigung - Winzerhausen Holzweiler Hof",
-            "url": "https://warnung.bund.de/meldung/mow.DE-BW-LB-W026-20260921-000",
+            "url": "https://warnung.bund.de/meldungen/mow.DE-BW-LB-W026-20260921-000",
             "source": "BBK / NINA · MoWaS",
             "time": "2026-09-21T16:18:43Z",
             "geometry": {
@@ -354,7 +354,7 @@
             "kind": "warning",
             "id": "mowas:mow.DE-BW-KA-W138-20260925-000",
             "title": "Verunreinigung des Trink- / Leitungswassers - Hambrücken",
-            "url": "https://warnung.bund.de/meldung/mow.DE-BW-KA-W138-20260925-000",
+            "url": "https://warnung.bund.de/meldungen/mow.DE-BW-KA-W138-20260925-000",
             "source": "BBK / NINA · MoWaS",
             "time": "2026-09-25T07:01:07Z",
             "geometry": {
@@ -406,7 +406,7 @@
             "kind": "warning",
             "id": "mowas:mow.DE-ST-WB-W056-20260925-001",
             "title": "Abkochgebot für Trinkwasser nach Rohrbruch - Stadt Annaburg, Ortsteile Labrun und Prettin",
-            "url": "https://warnung.bund.de/meldung/mow.DE-ST-WB-W056-20260925-001",
+            "url": "https://warnung.bund.de/meldungen/mow.DE-ST-WB-W056-20260925-001",
             "source": "BBK / NINA · MoWaS",
             "time": "2026-09-25T11:46:47Z",
             "geometry": {
@@ -458,7 +458,7 @@
             "kind": "warning",
             "id": "mowas:mow.DE-BB-P-SE082-20260925-82-000",
             "title": "Kampfmittelfund bei Groß Glienicke - Potsdam - Groß Glienicke",
-            "url": "https://warnung.bund.de/meldung/mow.DE-BB-P-SE082-20260925-82-000",
+            "url": "https://warnung.bund.de/meldungen/mow.DE-BB-P-SE082-20260925-82-000",
             "source": "BBK / NINA · MoWaS",
             "time": "2026-09-25T12:44:49Z",
             "geometry": {
@@ -510,7 +510,7 @@
             "kind": "warning",
             "id": "mowas:mow.DE-TH-G-W109-20260926-000",
             "title": "Versorgungsunterbrechung Gas - Stadt Greiz",
-            "url": "https://warnung.bund.de/meldung/mow.DE-TH-G-W109-20260926-000",
+            "url": "https://warnung.bund.de/meldungen/mow.DE-TH-G-W109-20260926-000",
             "source": "BBK / NINA · MoWaS",
             "time": "2026-09-26T11:08:00Z",
             "geometry": {
@@ -562,7 +562,7 @@
             "kind": "warning",
             "id": "mowas:mow.DE-HE-WI-W097-20260926-000",
             "title": "Vorsorgliches Abkochgebot für Trinkwasser in Teilen Wiesbadens - Wiesbaden-Mitte (Teile), Wiesbaden-Nordost (Teile)",
-            "url": "https://warnung.bund.de/meldung/mow.DE-HE-WI-W097-20260926-000",
+            "url": "https://warnung.bund.de/meldungen/mow.DE-HE-WI-W097-20260926-000",
             "source": "BBK / NINA · MoWaS",
             "time": "2026-09-26T12:54:01Z",
             "geometry": {
@@ -614,7 +614,7 @@
             "kind": "warning",
             "id": "mowas:mow.DE-NW-HAM-SE085-20260928-85-001",
             "title": "Belästigung durch Rauchgase in der Stadt Hamm - Hamm- Innenstadt",
-            "url": "https://warnung.bund.de/meldung/mow.DE-NW-HAM-SE085-20260928-85-001",
+            "url": "https://warnung.bund.de/meldungen/mow.DE-NW-HAM-SE085-20260928-85-001",
             "source": "BBK / NINA · MoWaS",
             "time": "2026-09-28T12:17:54Z",
             "geometry": {
@@ -666,7 +666,7 @@
             "kind": "warning",
             "id": "mowas:mow.DE-BY-BA-W140-20260928-000",
             "title": "Trinkwasserverunreinigung - Abkochgebot für Gemeindeteil Geisfeld in Strullendorf - Geisfeld (Strullendorf)",
-            "url": "https://warnung.bund.de/meldung/mow.DE-BY-BA-W140-20260928-000",
+            "url": "https://warnung.bund.de/meldungen/mow.DE-BY-BA-W140-20260928-000",
             "source": "BBK / NINA · MoWaS",
             "time": "2026-09-28T12:46:06Z",
             "geometry": {
@@ -718,7 +718,7 @@
             "kind": "warning",
             "id": "mowas:mow.DE-BY-BA-W140-20260928-001",
             "title": "Trinkwasserverunreinigung - Abkochgebot für Zapfendorf und Unterleiterbach - Zapfendorf, Unterleiterbach",
-            "url": "https://warnung.bund.de/meldung/mow.DE-BY-BA-W140-20260928-001",
+            "url": "https://warnung.bund.de/meldungen/mow.DE-BY-BA-W140-20260928-001",
             "source": "BBK / NINA · MoWaS",
             "time": "2026-09-28T12:48:44Z",
             "geometry": {

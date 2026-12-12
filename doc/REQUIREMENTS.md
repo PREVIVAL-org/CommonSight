@@ -134,7 +134,7 @@ For all layers:
 | Q-W-DE-01 | **DWD weather warnings** via the WFS `dwd:Warnungen_Landkreise` (GeoJSON). Fetch **all** warnings completely (paging), otherwise `partial` | MUST |
 | Q-W-DE-02 | Mapping DWD to a warning (kind `warning`): `title` = `HEADLINE`, area (`area`) = `AREADESC`, sections description = `DESCRIPTION` and recommendations = `INSTRUCTION`, `url` = `WEB` (fallback `https://www.dwd.de/warnungen`), `time` = `SENT`, `onset` = `ONSET`, `expires` = `EXPIRES`, `severity` = `SEVERITY`, `geometry`, category "Unwetter" (severe weather) | MUST |
 | Q-W-DE-03 | **BBK/NINA** via `https://warnung.bund.de/api31/<feed>/mapData.json` for the feeds `mowas`, `katwarn`, `biwapp`, `police` and `lhp` (flood portals; the `dwd` feed of NINA is not read, Q-W-DE-01 covers it); police and flood notices get the categories "Polizei" and "Hochwasser"; warning area per notice via `.../api31/warnings/{id}.geojson` | MUST |
-| Q-W-DE-04 | Mapping BBK: `title` = `i18nTitle.de` (fallback "Warnmeldung"), `url` = `https://warnung.bund.de/meldung/{id}`, `time` = `startDate`, `expires` = `expiresDate`, `severity`, category "Bevölkerungsschutz" (civil protection), source "BBK / NINA · MoWaS" | MUST |
+| Q-W-DE-04 | Mapping BBK: `title` = `i18nTitle.de` (fallback "Warnmeldung"), `url` = `https://warnung.bund.de/meldungen/{id}`, `time` = `startDate`, `expires` = `expiresDate`, `severity`, category "Bevölkerungsschutz" (civil protection), source "BBK / NINA · MoWaS" | MUST |
 | Q-W-DE-05 | Warning areas for all active MoWaS notices, reloading **only changed** notices (cache per notice ID) | SHOULD |
 | Q-W-DE-06 | Notice: DWD and NINA notices are shown together; expired notices and all-clears are hidden | MUST |
 

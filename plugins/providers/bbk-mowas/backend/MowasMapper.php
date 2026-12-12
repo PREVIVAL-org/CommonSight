@@ -22,7 +22,9 @@ final class MowasMapper implements ItemMapper
         $common = new ItemCommon(
             id: $record->feed->idPrefix() . $record->id,
             title: $record->titleDe ?? 'Warnmeldung',
-            url: 'https://warnung.bund.de/meldung/' . rawurlencode($record->id),
+            // /meldungen/, not /meldung/: the site forwards the latter to an address without the dots and dashes of
+            // the id, where it does not find the warning (checked on 2026-12-12).
+            url: 'https://warnung.bund.de/meldungen/' . rawurlencode($record->id),
             source: $record->feed->label(),
             time: $record->startDate,
             geometry: $record->geometry,
