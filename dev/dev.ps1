@@ -89,6 +89,24 @@ function Get-Commit {
     }
 }
 
+# The version of what is built, from the tag of the repository (doc/DEVELOPMENT.md, Version): "0.1.39" exactly on the
+# tag v0.1.39, "0.1.39-3-g72bb46b" three commits later, "-dirty" at the end with local changes. Without a tag
+# "0.0.0-<commit>", without git "unknown".
+function Get-Version {
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $described = & git -C $Root describe --tags --match 'v[0-9]*' --dirty --always 2>$null
+        if ($LASTEXITCODE -ne 0 -or -not $described) { return 'unknown' }
+        if ("$described".StartsWith('v')) { return "$described".Substring(1) }
+        return "0.0.0-$described"
+    } catch {
+        return 'unknown'
+    } finally {
+        $ErrorActionPreference = $previous
+    }
+}
+
 function Invoke-Up {
     if ($Argument -ne '') {
         if ($Argument -notmatch '^\d+$') { Stop-WithError "Port must be a number: $Argument" }
@@ -121,7 +139,7 @@ function Install-FrontendDependencies {
 function Build-Frontend {
     Write-Step 'Frontend: Build'
     Install-FrontendDependencies
-    Invoke-Tool node npm run build | Out-Null
+    Invoke-Tool -e "CS_VERSION=$script:Version" node npm run build | Out-Null
 }
 
 # Installation package: app/ (to <APP>/releases/<release>/), web/ (to the webroot), templates for configuration and
@@ -129,14 +147,15 @@ function Build-Frontend {
 function Invoke-Build {
     $release = '{0}-{1}' -f (Get-Date).ToUniversalTime().ToString('yyyyMMddHHmmss'), (Get-Commit)
     $script:Release = $release
+    $script:Version = Get-Version
     Build-Backend
     Build-Frontend
     if (-not (Test-Path (Join-Path $Root 'map-assets/glyphs'))) {
         Write-Step 'Downloading the glyphs of the map'
         Invoke-Shell tools/tiles/fetch-map-assets.sh
     }
-    Write-Step "Assembling package $release"
-    Invoke-Shell dev/tools/package.sh assemble $release
+    Write-Step "Assembling package $release (version $script:Version)"
+    Invoke-Shell dev/tools/package.sh assemble $release $script:Version
     Invoke-Tool -w "/src/build/commonsight-$release/app" composer install --no-dev --optimize-autoloader --no-interaction --no-progress --quiet
     Invoke-Shell dev/tools/package.sh seal $release
     Write-Step "Package: build\commonsight-$release.tar.gz"

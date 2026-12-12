@@ -2,13 +2,15 @@
 # File steps of the installation package (doc/DEVELOPMENT.md), shared by dev.sh and dev.ps1; dev.sh runs it on the
 # machine, dev.ps1 in the tool container "shell". Backend and frontend must be built before (composer, npm).
 #
-#   dev/tools/package.sh assemble <release>   copy code, bundle, map assets and entry points to build/commonsight-<release>/
+#   dev/tools/package.sh assemble <release> <version>   copy code, bundle, map assets and entry points to build/commonsight-<release>/
 #   dev/tools/package.sh seal <release>       after "composer install --no-dev" in its app/: remove build files, pack the archive
 
 set -euo pipefail
 
 readonly ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 readonly RELEASE="${2:?release missing}"
+# The version from the tag of the repository, found by dev.sh and dev.ps1; only assemble needs it.
+readonly VERSION="${3:-unknown}"
 readonly PACKAGE="$ROOT/build/commonsight-$RELEASE"
 
 # What a release needs of each plugin: its PHP code (backend/) and its master data (data/); no tests, tools or texts.
@@ -54,7 +56,7 @@ assemble() {
     # The release keeps its start page too, for a rollback (INSTALLATION.md).
     cp "$PACKAGE/web/index.html" "$PACKAGE/app/index.html"
     cp "$ROOT/install/config.example.php" "$ROOT/install/crontab.example" "$PACKAGE/"
-    printf '%s\n%s\n' "$RELEASE" "$(head -n 1 "$ROOT/VERSION")" > "$PACKAGE/RELEASE"
+    printf '%s\n%s\n' "$RELEASE" "$VERSION" > "$PACKAGE/RELEASE"
 }
 
 seal() {

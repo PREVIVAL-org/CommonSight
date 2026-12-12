@@ -44,6 +44,15 @@ cmd_up() {
 
 cmd_down() { compose down; }
 
+# The version of what is built, from the tag of the repository (doc/DEVELOPMENT.md, Version): "0.1.39" exactly on the
+# tag v0.1.39, "0.1.39-3-g72bb46b" three commits later, "-dirty" at the end with local changes. Without a tag
+# "0.0.0-<commit>", without git "unknown".
+version() {
+    local described
+    described="$(git -C "$ROOT" describe --tags --match 'v[0-9]*' --dirty --always 2>/dev/null)" || { echo unknown; return; }
+    if [[ "$described" == v* ]]; then echo "${described#v}"; else echo "0.0.0-$described"; fi
+}
+
 build_backend() {
     log "Backend: dependencies, master data"
     tool composer install --no-interaction --no-progress --quiet
@@ -53,7 +62,7 @@ build_backend() {
 build_frontend() {
     log "Frontend: Build"
     install_frontend_dependencies
-    tool node npm run build >/dev/null
+    tool -e "CS_VERSION=$VERSION" node npm run build >/dev/null
 }
 
 # npm ci when the dependencies are missing or the lockfile changed since they were installed.
@@ -71,12 +80,13 @@ cmd_build() {
     commit="$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo nogit)"
     [[ -z "$(git -C "$ROOT" status --porcelain 2>/dev/null)" ]] || commit="$commit-dirty"
     RELEASE="$(date -u +%Y%m%d%H%M%S)-$commit"
+    VERSION="$(version)"
     build_backend
     build_frontend
     [[ -d "$ROOT/map-assets/glyphs" ]] || { log "Downloading the glyphs of the map"; "$ROOT/tools/tiles/fetch-map-assets.sh"; }
 
-    log "Assembling package $RELEASE"
-    "$DEV/tools/package.sh" assemble "$RELEASE"
+    log "Assembling package $RELEASE (version $VERSION)"
+    "$DEV/tools/package.sh" assemble "$RELEASE" "$VERSION"
     tool -w "/src/build/commonsight-$RELEASE/app" composer install --no-dev --optimize-autoloader --no-interaction --no-progress --quiet
     "$DEV/tools/package.sh" seal "$RELEASE"
     log "Package: build/commonsight-$RELEASE.tar.gz"

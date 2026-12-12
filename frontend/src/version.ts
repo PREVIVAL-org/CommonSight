@@ -1,5 +1,5 @@
 /**
- * Version of the frontend from the file VERSION in the repository root, built in by Vite (vite.config.ts).
+ * Version of the frontend from the tag of the repository, built in by Vite (vite.config.ts).
  */
 declare const __CS_VERSION__: string;
 

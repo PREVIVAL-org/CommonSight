@@ -227,10 +227,27 @@ A layer is a plugin package in `plugins/layers/<id>/`; nothing outside it change
 
 ## Version
 
-`VERSION` in the repository root holds the version of CommonSight, maintained by hand (e.g. `0.1.21 (7727e0987a)`, version and commit). It is used in two places:
+The version of CommonSight is the tag of the repository: `v0.1.39` on a commit makes that commit version 0.1.39. No file holds it. A release is tagged and the tag pushed:
 
-- **Frontend:** the build reads it and shows it below the content ("Version …", U-04). After a change, `./dev/dev.sh deploy` is needed for it to appear.
-- **Package:** `./dev/dev.sh build` writes it into the file `RELEASE` of the package, next to the release name.
+```sh
+git tag -a v0.1.39 -m "0.1.39"
+git push origin v0.1.39
+```
+
+The build (`./dev/dev.sh build`, `deploy`, `./dev/start.sh`, `./deploy.sh`) asks git what it is building (`git describe --tags --match 'v[0-9]*' --dirty`), so the version always says what a build contains:
+
+| Working tree | Version |
+|---|---|
+| exactly on the tag `v0.1.39` | `0.1.39` |
+| three commits after it | `0.1.39-3-g72bb46b` (tag, commits since, commit) |
+| with local changes | the above with `-dirty` at the end |
+| no tag reachable | `0.0.0-<commit>` |
+| no git (source archive) | `unknown` |
+
+It is used in two places:
+
+- **Frontend:** the build script hands it to Vite (`CS_VERSION`), which builds it into the bundle; it is shown below the content ("Version …", U-04). A frontend build started by hand (`npm run build`) shows `dev`.
+- **Package:** the build writes it into the file `RELEASE` of the package, next to the release name. `./deploy.sh` names it and notes when it is no tagged release.
 
 The release name (`<UTC timestamp>-<commit>`, e.g. `20261003095147-cd8c0fd`; `-dirty` at the end when the working tree had local changes) is independent of it: it is created on every build and names the directories `releases/<release>/` and `app/<release>/`.
 

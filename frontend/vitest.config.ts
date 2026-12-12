@@ -7,7 +7,7 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [react()],
-  // Fixed value instead of the file VERSION, so that tests do not change with every version.
+  // Fixed value instead of the version of the repository, so that tests do not change with every version.
   define: { __CS_VERSION__: JSON.stringify('0.0.0-test') },
   resolve: {
     alias: {

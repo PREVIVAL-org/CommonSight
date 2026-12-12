@@ -36,7 +36,10 @@ ssh -S "$SOCKET" -O check -p "$PORT" "$HOST" 2>/dev/null || fail "No shared SSH 
 PACKAGE="$(ls -1 "$ROOT"/build/commonsight-*.tar.gz | tail -n 1)"
 RELEASE="$(basename "$PACKAGE" .tar.gz)"
 RELEASE="${RELEASE#commonsight-}"
-log "Deploying $RELEASE ($(head -n 1 "$ROOT/VERSION")) to $HOST"
+# The version from the tag of the repository, as the build wrote it into the package (doc/DEVELOPMENT.md, Version).
+VERSION="$(sed -n 2p "$ROOT/build/commonsight-$RELEASE/RELEASE")"
+[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || log "Note: version $VERSION is no tagged release (commits after the tag or local changes)"
+log "Deploying $RELEASE ($VERSION) to $HOST"
 
 # The package is unpacked in ~/.tmp and installed there, so nothing half-copied ever reaches the application directory.
 remote "mkdir -p ~/.tmp && rm -rf ~/.tmp/commonsight-$RELEASE && tar -xzf - -C ~/.tmp" < "$PACKAGE"

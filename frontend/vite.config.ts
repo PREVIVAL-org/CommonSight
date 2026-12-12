@@ -3,7 +3,6 @@
  * `vite build --mode analyze` writes an unminified version to dist-analyze/ for the size analysis
  * (npm run size).
  */
-import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
@@ -12,8 +11,11 @@ const contractDir = fileURLToPath(new URL('../contract', import.meta.url));
 /** Layer packages (frontend parts) and the plugin API they use (layers as plugins, L3). */
 const pluginsDir = fileURLToPath(new URL('../plugins', import.meta.url));
 const sdkDir = fileURLToPath(new URL('./src/sdk', import.meta.url));
-/** Version from the file VERSION in the repository root, maintained by hand; built into the bundle. */
-const appVersion = readFileSync(new URL('../VERSION', import.meta.url), 'utf8').trim();
+/**
+ * Version from the tag of the repository, handed over by the build script (CS_VERSION; doc/DEVELOPMENT.md, Version)
+ * and built into the bundle. A build started by hand has none and says so.
+ */
+const appVersion = process.env.CS_VERSION?.trim() || 'dev';
 
 export default defineConfig(({ command, mode }) => {
   const analyze = mode === 'analyze';
