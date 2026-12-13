@@ -11,11 +11,10 @@ use CommonSight\Port\HttpClient;
 
 /**
  * Executes HTTPS requests in parallel via curl_multi: HTTPS only, also for redirects, TLS verification, size and
- * time limits, parallelism per host, one retry on timeout or 5xx, no new requests after the budget (Architecture 4.4).
+ * time limits, parallelism per host, one retry on timeout or 5xx (not for sources that must be sent once), no new requests after the budget (Architecture 4.4).
  */
 final class CurlHttpClient implements HttpClient
 {
-    private const MAX_ATTEMPTS = 2;
     private const MIN_REMAINING_SEC = 2.0;
 
     public function __construct(
@@ -83,7 +82,7 @@ final class CurlHttpClient implements HttpClient
             curl_multi_remove_handle($multi, $handle);
             $queue->stopped($transfer->request);
             $result = $transfer->result(is_int($info['result'] ?? null) ? $info['result'] : CURLE_RECV_ERROR);
-            if ($result instanceof HttpFailure && $result->kind->isRetryable() && $transfer->attempt < self::MAX_ATTEMPTS) {
+            if ($result instanceof HttpFailure && $result->kind->isRetryable() && $transfer->attempt < $this->limits->attemptsFor($transfer->request->sourceId)) {
                 $queue->retry($transfer->slot, $transfer->request, $transfer->attempt + 1, microtime(true) + 0.5 + mt_rand(0, 1000) / 1000);
                 continue;
             }

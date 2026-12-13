@@ -30,6 +30,8 @@ final class OutageNotifier
         private readonly Mailer $mailer,
         private readonly Logger $log,
         private readonly int $reminderSec,
+        /** @var list<OutageProbe> what is reported besides the sources, e.g. the language model (F-23) */
+        private readonly array $probes = [],
     ) {}
 
     /**
@@ -42,6 +44,12 @@ final class OutageNotifier
         $current = [];
         foreach ($plans as $plan) {
             $outage = $this->policy->outage($plan, $this->health->read($plan->id(), $plan->scope), $now, isset($previous->outages[$plan->key()]));
+            if ($outage !== null) {
+                $current[$outage->key] = $outage;
+            }
+        }
+        foreach ($this->probes as $probe) {
+            $outage = $probe->outage($now);
             if ($outage !== null) {
                 $current[$outage->key] = $outage;
             }

@@ -16,8 +16,11 @@ use CommonSight\Infrastructure\Plugin\PluginDiscovery;
 use CommonSight\Infrastructure\Storage\AtomicFile;
 use CommonSight\Port\Clock;
 use CommonSight\Port\HttpClient;
+use CommonSight\Port\LanguageModel;
 use CommonSight\Port\PluginStore;
 use CommonSight\Port\XmlEntryReader;
+use CommonSight\Sdk\LanguageModel\NoLanguageModel;
+use CommonSight\Sdk\Layer\LayerSettings;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\Secrets;
 use CommonSight\Sdk\Plugin\SourceDescription;
@@ -40,6 +43,10 @@ final class PluginLoader
         private readonly Config $config,
         private readonly XmlEntryReader $xml,
         private readonly Clock $clock,
+        /** the language model of the configuration, lent to every plugin (F-21) */
+        private readonly LanguageModel $languageModel = new NoLanguageModel(),
+        /** @var (\Closure(string): LayerSettings)|null the validated settings of a layer; null: none */
+        private readonly ?\Closure $layerSettings = null,
     ) {}
 
     /** The plugins' folder: next to the code in a release (app/plugins), next to backend/ in the repository. */
@@ -101,6 +108,8 @@ final class PluginLoader
                     $secrets,
                     $this->xml,
                     new FilePluginData($this->pluginsDir . '/' . $dir . '/data', $this->data),
+                    $this->languageModel,
+                    $this->layerSettings === null ? new LayerSettings() : ($this->layerSettings)($description->layer),
                 )),
                 ($this->config->sources[$description->id] ?? null)?->order,
                 array_values(array_filter($description->secrets, static fn(string $name): bool => !$secrets->has($name))),

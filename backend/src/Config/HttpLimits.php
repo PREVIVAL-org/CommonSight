@@ -10,6 +10,7 @@ final readonly class HttpLimits
     /**
      * @param array<string, int> $maxBytesBySource size per response for single sources (config.php, over the plugin's own)
      * @param array<string, int> $requestTimeoutBySource time per request for single sources (config.php, over the plugin's own)
+     * @param list<string> $singleAttemptSources sources whose requests are never repeated, e.g. billed ones
      */
     public function __construct(
         public int $connectTimeoutSec = 10,
@@ -21,6 +22,7 @@ final readonly class HttpLimits
         public ?string $caFile = null,
         public string $userAgent = 'CommonSight/2.0 (+https://previval.org)',
         public array $requestTimeoutBySource = [],
+        public array $singleAttemptSources = [],
     ) {
         if ($connectTimeoutSec < 1 || $requestTimeoutSec < 1 || $maxBytes < 1024 || $perHostConcurrency < 1 || $totalConcurrency < 1) {
             throw new ConfigError('http: time, size and concurrency limits must be positive');
@@ -43,7 +45,48 @@ final readonly class HttpLimits
             $this->caFile,
             $this->userAgent,
             $this->requestTimeoutBySource + ($requestTimeoutSec === null ? [] : [$sourceId => $requestTimeoutSec]),
+            $this->singleAttemptSources,
         );
+    }
+
+    /** The same limits with this time per request for one source, over any value set before. */
+    public function withRequestTimeout(string $sourceId, int $requestTimeoutSec): self
+    {
+        return new self(
+            $this->connectTimeoutSec,
+            $this->requestTimeoutSec,
+            $this->maxBytes,
+            $this->maxBytesBySource,
+            $this->perHostConcurrency,
+            $this->totalConcurrency,
+            $this->caFile,
+            $this->userAgent,
+            [$sourceId => $requestTimeoutSec] + $this->requestTimeoutBySource,
+            $this->singleAttemptSources,
+        );
+    }
+
+    /** The same limits with requests of this source sent only once: no retry on timeout or 5xx. */
+    public function withoutRetry(string $sourceId): self
+    {
+        return new self(
+            $this->connectTimeoutSec,
+            $this->requestTimeoutSec,
+            $this->maxBytes,
+            $this->maxBytesBySource,
+            $this->perHostConcurrency,
+            $this->totalConcurrency,
+            $this->caFile,
+            $this->userAgent,
+            $this->requestTimeoutBySource,
+            [...$this->singleAttemptSources, $sourceId],
+        );
+    }
+
+    /** How often a request of this source is sent at most: once more after a timeout or 5xx, unless it must not be. */
+    public function attemptsFor(string $sourceId): int
+    {
+        return in_array($sourceId, $this->singleAttemptSources, true) ? 1 : 2;
     }
 
     public function maxBytesFor(string $sourceId): int

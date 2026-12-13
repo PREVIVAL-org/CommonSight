@@ -71,7 +71,10 @@ final readonly class OutageMail
         }
         $lines = [$title . ':'];
         foreach ($outages as $outage) {
-            $lines[] = sprintf('- %s (%s, layer %s)', $outage->key, $outage->sourceName, $outage->layer);
+            // Not every outage belongs to a layer: the language model (F-23) serves several.
+            $lines[] = $outage->layer === ''
+                ? sprintf('- %s (%s)', $outage->key, $outage->sourceName)
+                : sprintf('- %s (%s, layer %s)', $outage->key, $outage->sourceName, $outage->layer);
             if ($now !== null) {
                 $lines[] = '    ' . $this->duration($outage, $now) . sprintf(', %d failed attempts in a row', $outage->failures);
                 $lines[] = '    last error: ' . $outage->reason;

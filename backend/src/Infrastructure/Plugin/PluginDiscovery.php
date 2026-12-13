@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace CommonSight\Infrastructure\Plugin;
 
 use CommonSight\Sdk\Auth\AuthProviderFactory;
+use CommonSight\Sdk\LanguageModel\ModelApiFactory;
 use CommonSight\Sdk\Layer\LayerPluginFactory;
 use CommonSight\Sdk\Plugin\SourcePluginFactory;
 
@@ -12,7 +13,7 @@ use CommonSight\Sdk\Plugin\SourcePluginFactory;
  * Finds the plugin packages of a folder by their manifest <group>/<id>/plugin.php and checks them at build time (concept
  * D1, L-D1): the manifest returns a factory of a source or of a layer with a constructor without parameters, the
  * description is valid, its id is the folder name; layers lie in the group layers/, sources in news/ (news feeds) or
- * providers/ (data providers), authentication providers in auth/ (ACCESS-AND-BRANDING A-D4); a layer package has a frontend part, a source package none; the layer of a source is
+ * providers/ (data providers), authentication providers in auth/ (ACCESS-AND-BRANDING A-D4), language model APIs in models/ (F-21); a layer package has a frontend part, a source package none; the layer of a source is
  * one of the layer packages and has every scope of the source. Reports all problems at once.
  */
 final class PluginDiscovery
@@ -20,14 +21,15 @@ final class PluginDiscovery
     public const SOURCE = 'source';
     public const LAYER = 'layer';
     public const AUTH = 'auth';
+    public const MODEL = 'model';
     /** The groups of the plugins folder and the kind of package each holds. */
-    public const GROUPS = ['layers' => self::LAYER, 'news' => self::SOURCE, 'providers' => self::SOURCE, 'auth' => self::AUTH];
+    public const GROUPS = ['layers' => self::LAYER, 'news' => self::SOURCE, 'providers' => self::SOURCE, 'auth' => self::AUTH, 'models' => self::MODEL];
 
     /** @param list<string> $knownLayers layers that exist besides the layer packages of the folder (e.g. for test folders) */
     public function __construct(private readonly array $knownLayers = []) {}
 
     /**
-     * @return array<string, array{kind: string, factory: class-string<SourcePluginFactory|LayerPluginFactory|AuthProviderFactory>, dir: string}> by id; dir is <group>/<id>
+     * @return array<string, array{kind: string, factory: class-string<SourcePluginFactory|LayerPluginFactory|AuthProviderFactory|ModelApiFactory>, dir: string}> by id; dir is <group>/<id>
      * @throws \RuntimeException listing every invalid plugin
      */
     public function discover(string $pluginsDir): array
@@ -40,6 +42,7 @@ final class PluginDiscovery
             $kind = match (true) {
                 $factory instanceof LayerPluginFactory => self::LAYER,
                 $factory instanceof AuthProviderFactory => self::AUTH,
+                $factory instanceof ModelApiFactory => self::MODEL,
                 default => self::SOURCE,
             };
             $problem = $this->groupProblem($dir, $kind)
@@ -47,7 +50,7 @@ final class PluginDiscovery
                 ?? match ($kind) {
                     self::SOURCE => $factory instanceof SourcePluginFactory ? $this->sourceProblem($factory, $pluginsDir . '/' . $dir, $layers, $layerScopes) : null,
                     self::LAYER => $this->layerProblem($pluginsDir . '/' . $dir),
-                    default => is_dir($pluginsDir . '/' . $dir . '/frontend') ? 'an auth provider has no frontend part' : null,
+                    default => is_dir($pluginsDir . '/' . $dir . '/frontend') ? ($kind === self::MODEL ? 'a language model API' : 'an auth provider') . ' has no frontend part' : null,
                 };
             if ($problem !== null) {
                 $problems[] = $dir . ': ' . $problem;
@@ -68,7 +71,7 @@ final class PluginDiscovery
      * The factories of the manifests, by <group>/<id>, and the problems of the manifests that cannot be loaded or lie
      * outside a group.
      *
-     * @return array{array<string, SourcePluginFactory|LayerPluginFactory|AuthProviderFactory>, list<string>}
+     * @return array{array<string, SourcePluginFactory|LayerPluginFactory|AuthProviderFactory|ModelApiFactory>, list<string>}
      */
     private function factories(string $pluginsDir): array
     {
@@ -90,7 +93,7 @@ final class PluginDiscovery
     }
 
     /**
-     * @param array<string, SourcePluginFactory|LayerPluginFactory|AuthProviderFactory> $factories
+     * @param array<string, SourcePluginFactory|LayerPluginFactory|AuthProviderFactory|ModelApiFactory> $factories
      * @return array<string, list<string>> the scopes of each layer package, by layer id
      */
     private function layerScopes(array $factories): array
@@ -106,11 +109,11 @@ final class PluginDiscovery
         return $scopes;
     }
 
-    private function factory(string $manifest, string $dir): SourcePluginFactory|LayerPluginFactory|AuthProviderFactory
+    private function factory(string $manifest, string $dir): SourcePluginFactory|LayerPluginFactory|AuthProviderFactory|ModelApiFactory
     {
         $factory = (static fn(): mixed => require $manifest)();
-        if (!$factory instanceof SourcePluginFactory && !$factory instanceof LayerPluginFactory && !$factory instanceof AuthProviderFactory) {
-            throw new \RuntimeException('plugin.php must return a ' . SourcePluginFactory::class . ', a ' . LayerPluginFactory::class . ' or a ' . AuthProviderFactory::class);
+        if (!$factory instanceof SourcePluginFactory && !$factory instanceof LayerPluginFactory && !$factory instanceof AuthProviderFactory && !$factory instanceof ModelApiFactory) {
+            throw new \RuntimeException('plugin.php must return a ' . SourcePluginFactory::class . ', a ' . LayerPluginFactory::class . ', a ' . AuthProviderFactory::class . ' or a ' . ModelApiFactory::class);
         }
         $class = new \ReflectionClass($factory);
         if ($class->isAnonymous()) {
@@ -125,6 +128,7 @@ final class PluginDiscovery
             throw new \RuntimeException(sprintf('%s id "%s" differs from the folder name', match (true) {
                 $factory instanceof LayerPluginFactory => 'layer',
                 $factory instanceof AuthProviderFactory => 'auth provider',
+                $factory instanceof ModelApiFactory => 'language model API',
                 default => 'source',
             }, $id));
         }
@@ -158,7 +162,7 @@ final class PluginDiscovery
             return 'unknown group ' . $group . '/ (known: ' . implode('/, ', array_keys(self::GROUPS)) . '/)';
         }
 
-        $name = [self::SOURCE => 'a source', self::LAYER => 'a layer', self::AUTH => 'an auth provider'][$kind] ?? $kind;
+        $name = [self::SOURCE => 'a source', self::LAYER => 'a layer', self::AUTH => 'an auth provider', self::MODEL => 'a language model API'][$kind] ?? $kind;
 
         return self::GROUPS[$group] === $kind ? null : sprintf('%s belongs in %s', $name, implode('/ or ', array_keys(array_filter(self::GROUPS, static fn(string $k): bool => $k === $kind))) . '/');
     }

@@ -15,7 +15,7 @@ use CommonSight\Sdk\Plugin\SourceRun;
 
 /**
  * The common shape of a source (concept: sources as plugins, 4.3): requests -> HTTP -> parser (with follow-up pages)
- * -> details -> mapper. A failed request or an unreadable response drops only that response; a record that does not
+ * -> details -> step over all records -> mapper. A failed request or an unreadable response drops only that response; a record that does not
  * yield a valid item is rejected and counted. Returns items, numbers, the deficits found and what to log.
  */
 final class RequestParseMap
@@ -39,6 +39,10 @@ final class RequestParseMap
         if ($this->parts->detail !== null && $this->details !== null) {
             [$records, $detailDiagnostics] = $this->details->enrich($this->parts->detail, $records, $run->now);
             array_push($diagnostics, ...$detailDiagnostics);
+        }
+        if ($this->parts->records !== null) {
+            [$records, $stepDiagnostics] = $this->parts->records->apply($records, $run->now);
+            array_push($diagnostics, ...$stepDiagnostics);
         }
         [$items, $rejections] = $this->map($records, $context);
         array_push($diagnostics, ...array_map(static fn(string $reason): Diagnostic => new Diagnostic('notice', 'source.recordRejected', ['reason' => $reason]), $rejections));

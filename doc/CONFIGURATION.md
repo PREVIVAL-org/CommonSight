@@ -108,12 +108,13 @@ Without the cron line its sources never run, and their layer turns stale.
 
 ## `layers` – settings of the layers
 
-`'layers' => ['<layer id>' => ['settings' => [...]]]`; only settings the layer declares, as numbers in their range. `fetcher.php check` lists every setting with its default. Today:
+`'layers' => ['<layer id>' => ['settings' => [...]]]`; only settings the layer declares, as numbers in their range or as one of their words. `fetcher.php check` lists every setting with its default. Today:
 
 | Layer | Setting | Default | Meaning |
 |---|---|---|---|
 | `radiation` | `warningUSvH` | `0.3` | dose rate in µSv/h from which a probe shows orange (B-13) |
 | `radiation` | `highUSvH` | `1.0` | dose rate in µSv/h from which a probe shows red (B-14); above `warningUSvH` |
+| `news` | `modelScope` | `'all'` | which notices the language model assigns to topics (Q-NE-11): `'all'` every notice of the last 72 hours, `'keywordMatches'` only those the keywords put into a topic (fewer requests); without `languageModel` it has no effect |
 
 ### Example: `layers`
 
@@ -401,6 +402,28 @@ php <APP>/current/bin/fetcher.php notify --test
 ```
 
 `fetcher.php check` reports whether notifications are on and to whom. They come from the fetcher itself: if cron or the server stops, no mail can say so. For that, let a monitoring service outside the server read `api/status.php`.
+
+## `languageModel` – a language model for the topics of the news
+
+Without this section the news are assigned to their topics by keywords (Q-NE-04). With it, a language model assigns them (Q-NE-08): each notice once, its answer kept for 7 days, at most 25 notices per request; for a notice the model gives no answer for, and while it does not work at all, the keywords apply. What goes to the provider: title and description of the public notices, nothing else.
+
+| Key | Type, default | Meaning |
+|---|---|---|
+| `uri` | `<api>://<model>`, required | API and model, e.g. `claude://claude-haiku-5-5` (Anthropic); the API is a package in `plugins/models/` |
+| `settings` | array, `[]` | settings of the API, checked by it; `claude`: `apiKey` (required), the key of the Anthropic Console |
+| `timeoutSec` | integer > 0, `30` | time per request; a request that takes longer is aborted |
+| `maxRequestsPerDay` | integer > 0, `1000` | requests per UTC day; beyond it the keywords apply until 00:00 UTC |
+
+```php
+'languageModel' => [
+    'uri' => 'claude://claude-haiku-5-5',
+    'settings' => ['apiKey' => 'sk-ant-...'],
+],
+```
+
+The key is a secret like a password: it appears in no log, no check output and no snapshot. `fetcher.php check` shows API, model, which settings are set and the limits, and refuses an unknown API or missing settings. When the model is configured but fails twice in a row, or the limit of the day is reached, the operator gets a mail like for a failing source (`notify`), one when it works again, and the reminder while it goes on. What the core keeps about the model (requests of the day, last success) is in `state/language-model.json`.
+
+Cost with Claude Haiku 5.5: about 300 new notices a day, each asked once, cost well under 1 USD a month; the limit of 1000 requests a day keeps it below about 3 USD even in the worst case. `modelScope` `'keywordMatches'` lowers it further.
 
 ## `situation` – the situation level for other sites
 

@@ -1,6 +1,6 @@
 # Requirements: CommonSight
 
-As of: 2026-10-03 (sources as plugins: F-01, F-02, F-04, F-05, F-17, F-19, A-02, Q-TR-CH-01, U-51 adjusted; layers as plugins: F-01; new layer pollen: 3.10)
+As of: 2026-12-13 (language model for the topics of the news: F-21 to F-23, Q-NE-08 to Q-NE-11, changes to Q-NE-04, Q-NE-07)
 This document describes the **functional scope** of CommonSight.
 
 ---
@@ -10,7 +10,7 @@ This document describes the **functional scope** of CommonSight.
 ### 0.1 Scope
 
 - This document describes **what** CommonSight must do functionally. The **how** (fetchers, snapshots, MapLibre/PMTiles, custom element, React as UI layer) is described in `ARCHITECTURE.md` and is only picked up here where it changes requirements.
-- The domain logic that had to be checked explicitly (marked [approved]) was approved on 2026-09-28; Q-NE-05 (changed), Q-NE-07 and U-85 on 2026-12-13.
+- The domain logic that had to be checked explicitly (marked [approved]) was approved on 2026-09-28; Q-NE-05 (changed), Q-NE-07 and U-85 on 2026-12-13; F-21 to F-23, Q-NE-08 to Q-NE-11 and the changes to Q-NE-04 and Q-NE-07 (language model) also on 2026-12-13, as was Q-NE-10.AC07 (failing plugin store).
 - General requirements on the architecture are in section 12.
 
 ### 0.2 Markings
@@ -35,6 +35,7 @@ Requirement IDs: `D-` data model, `Q-` sources/layers, `B-` assessment, `F-` fet
 | **Snapshot** | JSON file of a layer written by the fetcher (for one country, the border zone or country-independent) |
 | **Item** | an element of a snapshot (warning, station, place, notice, index) |
 | **Assessment** | classification of a measured value (`normal`, `elevated`, `high`, `unknown`) |
+| **Language model** | an external AI model reached through its API (F-21), e.g. Claude Haiku via the Anthropic API; used to assign news to topics (Q-NE-08) |
 
 ---
 
@@ -279,10 +280,14 @@ For all layers:
 | Q-NE-01 | RSS/Atom: ORF.at (`https://rss.orf.at/news.xml`), tagesschau.de (`.../alle-meldungen-100~rss2.xml`), SRF News (`https://www.srf.ch/news/bnf/rss/1646`) | MUST |
 | Q-NE-02 | **Fetch country-independently** (one fetch per feed). The order/weighting per country (AT: ORF first, CH: SRF, DE: tagesschau) is produced in the client or as a view per country | MUST |
 | Q-NE-03 | Only notices of the **last 72 hours**, with a valid URL and one of the categories from Q-NE-04; at most 45 notices, newest first; duplicate = same URL | MUST |
-| Q-NE-04 | Topic assignment by keyword in title and description (case-insensitive, order of checking = precedence): **"Infrastruktur"** (infrastructure: Sabotage, Cyberangriff, Hackerangriff, Stromausfall, Blackout, Netzausfall, Versorgungsausfall, Explosion), **"Unwetter"** (severe weather: Unwetter, Starkregen, Hochwasser, Überschwemm..., Überflut..., Sturm, Hurrikan, Orkan, Taifun, Tornado, Lawine, Erdbeben, Waldbrand, Dürre, Trockenperiode, Hitze), **"Konflikte"** (conflicts: Krieg, Ukrain..., Russland, russisch, Rakete, Drohnen, Angriff, Israel, Iran, Gaza, NATO, Terror, Konflikt, Waffen). Notices without a category are dropped | MUST [approved] |
+| Q-NE-04 | *(Changed and approved 2026-12-13: applies to a notice the language model gave no answer for, Q-NE-08)* Topic assignment by keyword in title and description (case-insensitive, order of checking = precedence): **"Infrastruktur"** (infrastructure: Sabotage, Cyberangriff, Hackerangriff, Stromausfall, Blackout, Netzausfall, Versorgungsausfall, Explosion), **"Unwetter"** (severe weather: Unwetter, Starkregen, Hochwasser, Überschwemm..., Überflut..., Sturm, Hurrikan, Orkan, Taifun, Tornado, Lawine, Erdbeben, Waldbrand, Dürre, Trockenperiode, Hitze), **"Konflikte"** (conflicts: Krieg, Ukrain..., Russland, russisch, Rakete, Drohnen, Angriff, Israel, Iran, Gaza, NATO, Terror, Konflikt, Waffen). Notices without a category are dropped | MUST [approved] |
 | Q-NE-05 | Item: `id` (`guid`/`id`, fallback URL), `title`, `url`, `source` (feed name), `time`, `category`, `matches` (Q-NE-07) | MUST [approved] |
 | Q-NE-06 | Notice: headlines automatically filtered by topic; international notices remain visible in every country view; **no guarantee of completeness or independent confirmation of breaking news**; if individual feeds fail, `partial` | MUST |
-| Q-NE-07 | **Matches of the topic assignment:** every news item carries the words that led to its category, so that the assignment can be traced (U-85). `matches` is a non-empty list of `{ word, in }`: `word` is the whole word of the text in which a keyword of the **assigned** category (Q-NE-04) was found, as written in the text; `in` is `title` or `description`. Keywords of categories that lost by precedence are not listed. At most 5 entries, without duplicates. The assignment itself (Q-NE-04) does not change | MUST [approved] |
+| Q-NE-07 | **Matches of the topic assignment:** every news item carries the words that led to its category, so that the assignment can be traced (U-85). `matches` is a non-empty list of `{ word, in }`: `word` is the whole word of the text in which a keyword of the **assigned** category (Q-NE-04) was found, as written in the text; `in` is `title` or `description`. Keywords of categories that lost by precedence are not listed. At most 5 entries, without duplicates. The assignment itself (Q-NE-04) does not change. *(Added and approved 2026-12-13: when the language model assigned the topic, `matches` holds the words it named as decisive, AC09 and AC10)* | MUST [approved] |
+| Q-NE-08 | **Topic assignment by language model** (2026-12-13): when a language model is available (F-21), it assigns each notice to exactly one of the three topics of Q-NE-04 or to none, by the definitions of Q-NE-09; a notice without topic is dropped (Q-NE-03). For a notice the model gives no answer for, whatever the reason, the keywords of Q-NE-04 apply in this run; a failing model never keeps the feeds from being delivered. Whether the model or the keywords assigned a notice is not shown and not part of the contract | SHOULD [approved] |
+| Q-NE-09 | **Definitions of the topics** for the language model (the instruction contains them as written here): **Infrastruktur**: outages of supply (power, gas, water, heating), transport and communication; attacks on infrastructure (sabotage, drones over facilities); cyberattacks, also without outage; industrial accidents (explosion, fire, release of substances). Not: ordinary traffic disruptions (congestion, construction, single delays). **Unwetter**: severe weather and natural hazards in DE, AT or CH (storm, heavy rain, flood, low water with consequences, snow, black ice including accidents caused by it, heat, drought, forest fire, avalanche, earthquake, landslide). **Konflikte**: wars and armed conflicts everywhere, including attacks on civilian targets and infrastructure in a war; major terror attacks; severe violent crimes in DE, AT or CH (shootings, stabbings, rampages), not trials or verdicts; politics about a war only when it changes the situation (ceasefire, negotiations, military aid), not sanctions, sport bans or statements. Events outside DE, AT and CH other than wars count only with consequences for DE, AT or CH. Everything else: no topic | SHOULD [approved] |
+| Q-NE-10 | **Each notice once:** the answer of the model for a notice (also "no topic") is kept for 7 days, keyed by `id`, title and description; within that time the notice is not sent again. A notice whose answer was missing or invalid is sent again in the next run, at most 3 times; a request that failed as a whole does not count | SHOULD [approved] |
+| Q-NE-11 | **What is sent:** at most 25 notices per request, newest first; the rest waits for the next run and gets the keywords until then. Which notices are sent is configurable (`layers.news.settings.modelScope`): `all` (default) sends every notice of the last 72 hours; `keywordMatches` sends only notices that the keywords of Q-NE-04 put into a topic | SHOULD [approved] |
 
 **Acceptance criteria Q-NE-07** (a *word* is the longest run of letters, digits and hyphens around the keyword, without leading or trailing hyphens)
 
@@ -294,6 +299,37 @@ For all layers:
 - **Q-NE-07.AC06** Given more than 5 different matching words, then `matches` holds the first 5 in reading order (title, then description).
 - **Q-NE-07.AC07** Given words that are excluded by Q-NE-04 (e.g. "Tarifkonflikt", "Kostenexplosion", "Sturm Graz"), then they never appear in `matches`.
 - **Q-NE-07.AC08** Given a news item without `matches` or with an empty `matches`, then the snapshot does not satisfy the contract.
+- **Q-NE-07.AC09** Given the model assigned "Schüsse in Berlin-Neukölln" (title) and description "Zwei Menschen verletzt" to `conflict` and named "Schüsse" and "verletzt" as decisive, then `matches` is `[{ word: "Schüsse", in: "title" }, { word: "verletzt", in: "description" }]`; the rules for words of AC05 and AC06 apply.
+- **Q-NE-07.AC10** Given the model named only words that do not occur as words in title or description (e.g. "Schießerei"), then its answer for this notice counts as invalid (Q-NE-08.AC05).
+
+**Acceptance criteria Q-NE-08**
+
+- **Q-NE-08.AC01** Given an available model that assigns "Schüsse in Berlin-Neukölln" to `conflict`, when the notice is mapped, then its category is `conflict`, although no keyword of Q-NE-04 occurs.
+- **Q-NE-08.AC02** Given an available model that assigns "SpaceX fängt Riesen-Rakete Starship erstmals wieder auf" to no topic, then the notice is dropped, although the keyword "Rakete" occurs.
+- **Q-NE-08.AC03** Given no model is configured, then every notice is assigned by Q-NE-04 as before.
+- **Q-NE-08.AC04** Given the request fails as a whole (F-21.AC04, F-22), then every notice of the request is assigned by Q-NE-04, and the layer is not `partial` because of it.
+- **Q-NE-08.AC05** Given the answer lacks a notice, names a topic other than the three, or is invalid for a notice (Q-NE-07.AC10), then that notice is assigned by Q-NE-04 and the others keep the answer of the model.
+
+**Acceptance criteria Q-NE-09**
+
+- **Q-NE-09.AC01** Given a request for the topic assignment, then its instruction contains the definitions of Q-NE-09 word for word and names the answers `infrastructure`, `weather`, `conflict` and `none`.
+
+**Acceptance criteria Q-NE-10**
+
+- **Q-NE-10.AC01** Given the model answered for a notice in an earlier run less than 7 days ago, and `id`, title and description are unchanged, when the feed is fetched again, then the notice is not sent and gets the kept answer.
+- **Q-NE-10.AC02** Given the kept answer is "no topic", then the notice stays dropped without a request.
+- **Q-NE-10.AC03** Given title or description of the notice changed, then it is sent again.
+- **Q-NE-10.AC04** Given the answer was kept 7 days ago or longer, then the notice is sent again.
+- **Q-NE-10.AC05** Given a notice got the keywords because the whole request failed, then it is sent in the next run, however often that happened.
+- **Q-NE-10.AC06** Given the answer was missing or invalid for a notice in 3 runs, then it is not sent again and keeps the keywords.
+- **Q-NE-10.AC07** Given the kept answers cannot be read or written (e.g. no write permission in the plugin store), when the feed is fetched, then its notices are still delivered with the topics of this run (model answers, else keywords), and the log names the cause (`news.topicMemoryFailed`).
+
+**Acceptance criteria Q-NE-11**
+
+- **Q-NE-11.AC01** Given 30 notices of a feed need an answer, then one request carries the 25 newest; the other 5 get the keywords in this run and are sent in the next.
+- **Q-NE-11.AC02** Given no notice needs an answer, then no request is sent.
+- **Q-NE-11.AC03** Given `modelScope` `keywordMatches`, then only notices that Q-NE-04 puts into a topic are sent; the others are dropped without a request.
+- **Q-NE-11.AC04** Given `modelScope` is not configured, then `all` applies; another value than `all` or `keywordMatches` is refused by `fetcher.php check`.
 
 ---
 
@@ -348,6 +384,32 @@ Principle: these are **display categories, not an official cross-country warning
 | F-18 | **Detect format drift:** every parser reports per run the number of valid and discarded records. If the share of discarded records rises above a configurable threshold (default 10 %) or the number of valid ones falls below an empirical value, the layer reports this as a separate cause and logs it separately | SHOULD |
 | F-19 | For every source there is a **source profile** (endpoint, format, license and attribution, terms of use, update rate of the source, known peculiarities). The profile lies in the package of the source. The fetch interval of a source is not shorter than its update rate or the minimum interval of its terms of use | MUST |
 | F-20 | **Notification about failing sources** (2026-12-12): the operator gets a mail when a source has been without success for long (default: an hour with an error that does not pass by itself such as HTTP 404 or an unreadable answer, six hours with timeouts or server errors), a mail when it is resolved, and a reminder every day while it goes on; never a mail per failed call. Recipients, mail server and thresholds are configured (`notify`); without them nothing is sent | SHOULD |
+| F-21 | **Access to a language model** (2026-12-13): the core lets plugins ask one external language model. A plugin asks with an instruction, input texts and the form of the answer (JSON schema) and gets an answer of that form, or "not available" (no model configured, any failure, F-22 limit). The plugin does not know which API answers. Which API and model is one setting, `languageModel.uri` = `<api>://<model>`, e.g. `claude://claude-haiku-5-5`; every API is a plugin package of its own (first: `claude`, the Anthropic Messages API), with its access data in `languageModel.settings`. Requests go through the HTTP client of the core (F-07, F-08); access data never appear in logs, outcomes or recordings | SHOULD [approved] |
+| F-22 | **Limits of the language model:** a request is aborted after `languageModel.timeoutSec` (default 30 s); at most `languageModel.maxRequestsPerDay` requests per UTC day (default 1000), beyond that the model is "not available" until 00:00 UTC | SHOULD [approved] |
+| F-23 | **Notification about the language model:** when a language model is configured but not available, the operator gets a mail as for a failing source (F-20, same recipients and mail server), a mail when it works again and the reminder while it goes on. The mails are sent by the existing notification of F-20, not by a second implementation | SHOULD [approved] |
+
+**Acceptance criteria F-21**
+
+- **F-21.AC01** Given `languageModel` is not configured, when a plugin asks, then it gets "not available" and no request is sent.
+- **F-21.AC02** Given `languageModel.uri` `claude://claude-haiku-5-5` and an API key in `languageModel.settings.apiKey`, when a plugin asks, then one request goes to `https://api.anthropic.com/v1/messages` with model `claude-haiku-5-5`, the instruction, the input texts and the answer schema, and the key only in the header `x-api-key`.
+- **F-21.AC03** Given the API answers with text that matches the schema, then the plugin gets that answer as data.
+- **F-21.AC04** Given the API answers with an error status, a refusal, a cut-off answer, an answer that does not match the schema, or does not answer at all, then the plugin gets "not available"; the log names the cause without access data and without the input texts.
+- **F-21.AC05** Given `languageModel.uri` without `://` (e.g. `claude-haiku-5-5`), with an API without a plugin package (e.g. `foo://bar`), or settings the API plugin refuses (e.g. no `apiKey`), then `fetcher.php check` refuses the configuration and names the key.
+- **F-21.AC06** Given a valid configuration, then `fetcher.php check` shows API and model and whether the access data are set, never the access data themselves.
+
+**Acceptance criteria F-22**
+
+- **F-22.AC01** Given the API does not answer within `languageModel.timeoutSec`, then the request is aborted and the plugin gets "not available".
+- **F-22.AC02** Given `languageModel.maxRequestsPerDay` requests were sent on this UTC day, when a plugin asks, then it gets "not available" and no request is sent; from 00:00 UTC requests are sent again.
+- **F-22.AC03** Given no values in the configuration, then 30 s and 1000 requests apply.
+
+**Acceptance criteria F-23**
+
+- **F-23.AC01** Given a configured language model and `notify`, when two requests in a row fail (F-21.AC04, F-22.AC01), then the next `fetcher.php notify` sends one mail naming API, model, the last success and the last cause, without access data and input texts.
+- **F-23.AC02** Given the limit of F-22 is reached, then that counts as not available and the mail names the limit as the cause.
+- **F-23.AC03** Given a mail about the language model was sent, when a request succeeds again, then one mail says it works again.
+- **F-23.AC04** Given the language model is still not available after `notify.reminderSec`, then the reminder lists it.
+- **F-23.AC05** Given no language model is configured, then no mail is ever sent about it.
 
 ---
 
@@ -456,7 +518,7 @@ Technology: MapLibre GL with PMTiles, map style from the theming variables.
 | U-82 | Every box exists in two variants: **compact** (lists, news) and **detailed** (detail sheet, U-42). It is the same box with less or more content, not a second design | MUST |
 | U-83 | **Tooltip** on the map (K-07), box and detail sheet show the same details in the same wording for the same item | MUST |
 | U-84 | If a new kind is added, it cannot be delivered without its own box (checked by the build) | MUST |
-| U-85 | **Why this topic:** the news box (compact and detailed, U-82) has an info button (ℹ️) in the header next to the topic. It shows the matches (Q-NE-07) as "Als „{Thema}“ eingeordnet wegen: {Wörter}"; words from the description carry the suffix " (Anrisstext)". The text opens on hover, on keyboard focus and on tap, and is read by screen readers | MUST [approved] |
+| U-85 | **Why this topic:** the news box (compact and detailed, U-82) has an info button (ℹ️) in the header next to the topic. It shows the matches (Q-NE-07) as "Als „{Thema}“ eingeordnet wegen: {Wörter}"; words from the description carry the suffix " (Anrisstext)". The text opens on hover, on keyboard focus and on tap, and is read by screen readers. | MUST [approved] |
 
 **Acceptance criteria U-85**
 

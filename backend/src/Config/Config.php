@@ -14,7 +14,7 @@ final readonly class Config
     /** What config.php may set per source (sources.<id>). */
     private const SOURCE_KEYS = ['enabled', 'reason', 'lane', 'intervalSec', 'order', 'secrets'];
     /** The sections of config.php; the former ones (assessment, budgets, memberGate) are refused with a hint of their own. */
-    private const TOP_KEYS = ['paths', 'http', 'lanes', 'staleFactor', 'triggerMinIntervalSec', 'vicinityKm', 'layers', 'sources', 'drift', 'auth', 'clientReports', 'situation', 'notify', 'assessment', 'budgets', 'memberGate'];
+    private const TOP_KEYS = ['paths', 'http', 'lanes', 'staleFactor', 'triggerMinIntervalSec', 'vicinityKm', 'layers', 'sources', 'drift', 'auth', 'clientReports', 'situation', 'notify', 'languageModel', 'assessment', 'budgets', 'memberGate'];
     private const HTTP_KEYS = ['connectTimeoutSec', 'requestTimeoutSec', 'maxBytes', 'maxBytesBySource', 'requestTimeoutBySource', 'perHostConcurrency', 'totalConcurrency', 'caFile', 'contact'];
     private const LANE_KEYS = ['budgetSec', 'fallbackSec', 'everySec'];
 
@@ -40,6 +40,8 @@ final readonly class Config
         public SituationSettings $situation = new SituationSettings(),
         /** null: nobody is told about failing sources */
         public ?NotifySettings $notify = null,
+        /** null: no language model, the plugins work without one (news by keywords) */
+        public ?LanguageModelSettings $languageModel = null,
     ) {
         $this->sourceSwitches = array_map(static fn(SourceSettings $s): bool => $s->enabled, $sources);
     }
@@ -67,6 +69,7 @@ final readonly class Config
                 self::clientReports($data->get('clientReports')),
                 self::situation($data->get('situation')),
                 self::notify($data->get('notify')),
+                self::languageModel($data->get('languageModel')),
             );
         } catch (\InvalidArgumentException $e) {
             throw new ConfigError($e->getMessage(), 0, $e);
@@ -236,6 +239,29 @@ final readonly class Config
             self::positiveInt($section->get('permanentAfterSec'), 3600, 'notify.permanentAfterSec'),
             self::positiveInt($section->get('transientAfterSec'), 21600, 'notify.transientAfterSec'),
             self::positiveInt($section->get('reminderSec'), 86400, 'notify.reminderSec'),
+        );
+    }
+
+    /**
+     * The language model: `['uri' => 'claude://claude-haiku-5-5', 'settings' => ['apiKey' => ...]]`; absent for none.
+     * Whether the API exists and accepts its settings is checked when it is loaded.
+     */
+    private static function languageModel(Decoded $section): ?LanguageModelSettings
+    {
+        if ($section->isNull()) {
+            return null;
+        }
+        self::refuseUnknown($section, ['uri', 'settings', 'timeoutSec', 'maxRequestsPerDay'], 'languageModel');
+        $settings = $section->get('settings');
+        if (!$settings->isNull() && !$settings->isArray()) {
+            throw new ConfigError('languageModel.settings must be an array');
+        }
+
+        return LanguageModelSettings::fromUri(
+            $section->get('uri')->string() ?? '',
+            $settings->array(),
+            self::positiveInt($section->get('timeoutSec'), 30, 'languageModel.timeoutSec'),
+            self::positiveInt($section->get('maxRequestsPerDay'), 1000, 'languageModel.maxRequestsPerDay'),
         );
     }
 

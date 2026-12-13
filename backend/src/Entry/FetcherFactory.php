@@ -8,6 +8,8 @@ use CommonSight\Application\DueSources;
 use CommonSight\Application\FallbackTrigger;
 use CommonSight\Application\HealthRecorder;
 use CommonSight\Application\LaneRunner;
+use CommonSight\Application\LanguageModelClient;
+use CommonSight\Application\LanguageModelOutage;
 use CommonSight\Application\LayerComposer;
 use CommonSight\Application\LayerPublisher;
 use CommonSight\Application\LayerSchedule;
@@ -18,6 +20,7 @@ use CommonSight\Application\ResultRecorder;
 use CommonSight\Application\SourceBatch;
 use CommonSight\Application\SourceRefresh;
 use CommonSight\Config\Config;
+use CommonSight\Config\ConfigError;
 use CommonSight\Config\NotifySettings;
 use CommonSight\Domain\Notify\OutageMail;
 use CommonSight\Domain\Notify\OutagePolicy;
@@ -35,12 +38,14 @@ use CommonSight\Infrastructure\Clock\SystemRandom;
 use CommonSight\Infrastructure\Contract\GeneratedData;
 use CommonSight\Infrastructure\Http\CurlHandleFactory;
 use CommonSight\Infrastructure\Http\CurlHttpClient;
+use CommonSight\Infrastructure\Http\SourceHttpClient;
 use CommonSight\Infrastructure\Lock\FileLockFactory;
 use CommonSight\Infrastructure\Lock\TriggerStampFile;
 use CommonSight\Infrastructure\Log\JsonLineLogger;
 use CommonSight\Infrastructure\Mail\SmtpMailer;
 use CommonSight\Infrastructure\Runtime\SystemMemory;
 use CommonSight\Infrastructure\Storage\AtomicFile;
+use CommonSight\Infrastructure\Storage\LanguageModelStateFile;
 use CommonSight\Infrastructure\Storage\LayerStateCodec;
 use CommonSight\Infrastructure\Storage\NotifyStateFile;
 use CommonSight\Infrastructure\Storage\OutcomeFile;
@@ -55,6 +60,7 @@ use CommonSight\Model\Layer\LayerTarget;
 use CommonSight\Port\Logger;
 use CommonSight\Port\SourceHealthStore;
 use CommonSight\Port\StateReader;
+use CommonSight\Sdk\Layer\LayerSettings;
 use CommonSight\Sdk\Plugin\SourceDescription;
 
 /** Wires up the fetcher's objects; only here is it stated which class implements which interface (Architecture 1.3.3). */
@@ -64,6 +70,7 @@ final class FetcherFactory
     private ?SourcePlans $plans = null;
     private ?SourceBatch $batch = null;
     private ?HealthRecorder $health = null;
+    private ?LanguageModelClient $languageModel = null;
 
     /** @param float $deadline end of this process's time budget (Unix time) */
     public function __construct(
@@ -125,7 +132,37 @@ final class FetcherFactory
             new SmtpMailer($notify, $this->logger()),
             $this->logger(),
             $notify->reminderSec,
+            $this->config->languageModel === null ? [] : [new LanguageModelOutage($this->languageModelState(), $this->config->languageModel->uri())],
         );
+    }
+
+    /**
+     * The language model of the configuration (F-21), one per process: after a failure the rest of the run does without.
+     *
+     * @throws ConfigError for an unknown API or settings it refuses
+     */
+    public function languageModel(): LanguageModelClient
+    {
+        if ($this->languageModel === null) {
+            $settings = $this->config->languageModel;
+            $limits = $this->pluginLoader()->httpLimits();
+            $this->languageModel = new LanguageModelClient(
+                (new LanguageModelLoader($this->data))->api($settings),
+                $settings?->uri() ?? '',
+                new SourceHttpClient(new CurlHttpClient($settings?->httpLimits($limits) ?? $limits, new CurlHandleFactory(), $this->deadline), LanguageModelClient::SOURCE_ID),
+                $this->languageModelState(),
+                new SystemClock(),
+                $this->logger(),
+                $settings->maxRequestsPerDay ?? 1,
+            );
+        }
+
+        return $this->languageModel;
+    }
+
+    private function languageModelState(): LanguageModelStateFile
+    {
+        return new LanguageModelStateFile($this->config->paths->state, new AtomicFile());
     }
 
     public function logger(): Logger
@@ -155,7 +192,7 @@ final class FetcherFactory
     /** @return list<SourceDescription> the descriptions of all source plugins */
     public function sourceDescriptions(): array
     {
-        return $this->plugins()->descriptions();
+        return $this->pluginLoader()->descriptions();
     }
 
     /**
@@ -172,14 +209,31 @@ final class FetcherFactory
         return new LayerLoader($this->data, PluginLoader::pluginsDir(dirname(__DIR__, 2)), $this->config);
     }
 
+    /** The plugins with the language model and the settings of their layers. */
     private function plugins(): PluginLoader
+    {
+        $layers = $this->layers();
+
+        return new PluginLoader(
+            $this->data,
+            PluginLoader::pluginsDir(dirname(__DIR__, 2)),
+            $this->config,
+            new SafeXmlReader(),
+            new SystemClock(),
+            $this->languageModel(),
+            static fn(string $layer): LayerSettings => $layers->settingsOf($layer),
+        );
+    }
+
+    /** The plugins without language model and layer settings: for what only needs their descriptions and limits. */
+    private function pluginLoader(): PluginLoader
     {
         return new PluginLoader($this->data, PluginLoader::pluginsDir(dirname(__DIR__, 2)), $this->config, new SafeXmlReader(), new SystemClock());
     }
 
     private function http(): CurlHttpClient
     {
-        return new CurlHttpClient($this->plugins()->httpLimits(), new CurlHandleFactory(), $this->deadline);
+        return new CurlHttpClient($this->pluginLoader()->httpLimits(), new CurlHandleFactory(), $this->deadline);
     }
 
     private function dueSources(): DueSources

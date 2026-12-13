@@ -24,6 +24,7 @@ Ids are unique across both kinds and equal the folder name. The kind of a packag
 | `plugins/news/` | the sources of news feeds (`news-orf`, `news-srf`, `news-tagesschau`) |
 | `plugins/providers/` | all other sources: the data providers (`pegelonline`, `dwd-warnings`, `open-meteo-pollen`, …) |
 | `plugins/auth/` | the authentication providers of the start page (`woltlab`); see section 8 |
+| `plugins/models/` | the APIs of language models (`claude`); see section 9 |
 
 The build refuses a package in the wrong group, in an unknown group or directly in `plugins/`.
 
@@ -464,7 +465,7 @@ Key figures: `EmptyStatsBuilder` for none; otherwise a `StatsBuilder` of your ow
 
 ### 4.3 Settings
 
-A layer can read numbers from `config.php` (`layers.<id>.settings`). It declares them with default and range; the core validates them and `fetcher.php check` lists them:
+A layer can read numbers from `config.php` (`layers.<id>.settings`), or one of fixed words (`LayerSetting::choice()`, read with `$settings->choice()`). It declares them with default and range or choices; the core validates them and `fetcher.php check` lists them. The sources of the layer get the same validated settings (`$environment->layerSettings`), e.g. the news sources read `modelScope` of the layer `news`:
 
 ```php
 // describe()
@@ -725,3 +726,47 @@ final class ExampleAuth implements AuthProvider
 
 Rules: decide only yes or no, keep and log nothing about the visitor, ask an outside service only when the request carries something to check (a page without a session cookie costs nothing), and throw on a failure instead of guessing. The operator activates a provider with `'auth' => ['provider' => '<id>', 'settings' => [...]]`; `fetcher.php check` creates it and reports invalid settings.
 
+## 9. Language model APIs
+
+A fourth, small kind of plugin connects an API of language models (F-21). The core lends every plugin one language model through `$environment->languageModel` (`Port\LanguageModel`): a plugin asks with a `ModelQuestion` (instruction, input text, JSON schema of the answer) and gets a `ModelAnswer`, data of that schema or "not available". It never learns which API answers, and it must work without a model: `configured()` is false when none is set, and any failure is "not available", never an exception.
+
+The package of an API lies in `plugins/models/<id>/`: `plugin.php` returns a `ModelApiFactory`, `backend/` holds its code, `tests/` its tests, `MODEL.md` what it sends and which settings it reads (see `plugins/models/claude`). The id is the scheme of `languageModel.uri` (`claude://claude-haiku-5-5`). An API is pure: it turns a question into an `HttpRequest` and reads the `HttpResponse`; the core sends the request through its HTTP client, keeps the timeout and the limit of the day, checks the answer against the schema, logs failures without access data or texts, and tells the operator when the model keeps failing (F-23).
+
+```php
+final class ExampleApiFactory implements ModelApiFactory
+{
+    public function describe(): ModelApiDescription
+    {
+        return new ModelApiDescription('example', 'Example API');
+    }
+
+    /** Settings from config.php (`languageModel.settings`); invalid ones throw \InvalidArgumentException starting with the name of the setting. */
+    public function create(ModelApiEnvironment $environment): ModelApi
+    {
+        $key = $environment->settings->get('apiKey')->string() ?? throw new \InvalidArgumentException('apiKey: required');
+
+        return new ExampleApi($key, $environment->model);
+    }
+}
+
+final class ExampleApi implements ModelApi
+{
+    public function request(ModelQuestion $question): HttpRequest
+    {
+        // access data only as a secret header or parameter: sent, never logged
+        return (new HttpRequest('https://api.example.org/v1/ask', 'application/json', 'language-model'))
+            ->withBody(RequestBody::json(json_encode(['model' => $this->model, 'prompt' => $question->instruction, 'input' => $question->input, 'schema' => $question->schema], JSON_THROW_ON_ERROR)))
+            ->withSecretHeader('Authorization', 'Bearer ' . $this->key);
+    }
+
+    /** A refused or cut-off answer is "not available" with its cause; the schema is checked by the core. */
+    public function read(HttpResponse $response): ModelAnswer
+    {
+        $data = json_decode($response->body, true);
+
+        return is_array($data) ? ModelAnswer::answered($data) : ModelAnswer::unavailable('no JSON');
+    }
+}
+```
+
+A source that uses the model for all records of a run at once does it in a `RecordStep` (`SourceParts::$records`), between parser and mapper. It returns the records and its diagnostics and must not throw: whatever fails, the records still go to the mapper. See `ModelTopicAssignment` of the news sources.

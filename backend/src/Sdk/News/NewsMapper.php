@@ -13,7 +13,10 @@ use CommonSight\Sdk\Source\ParseContext;
 use CommonSight\Sdk\Source\RecordType;
 use CommonSight\Sdk\Text\SafeUrl;
 
-/** Maps a feed entry to a news item with topic and its matches; without a valid link or without a topic it is dropped (Q-NE-03 to -05, -07). */
+/**
+ * Maps a feed entry to a news item with topic and its matches; without a valid link or without a topic it is dropped
+ * (Q-NE-03 to -05, -07). The topic is the one decided before (Q-NE-08), otherwise the one of the keywords (Q-NE-04).
+ */
 final class NewsMapper implements ItemMapper
 {
     public function __construct(
@@ -24,9 +27,15 @@ final class NewsMapper implements ItemMapper
 
     public function map(object $record, ParseContext $context): ?Item
     {
-        $record = RecordType::expect($record, FeedEntry::class);
+        if ($record instanceof ClassifiedFeedEntry) {
+            // decided before by the language model, or by the keywords in its place (Q-NE-08)
+            $topic = $record->topic;
+            $record = $record->entry;
+        } else {
+            $record = RecordType::expect($record, FeedEntry::class);
+            $topic = $this->classifier->assign($record->title, $record->description);
+        }
         $url = $this->url->valid($record->link);
-        $topic = $this->classifier->assign($record->title, $record->description);
         if ($url === null || $topic === null || $record->title === '') {
             return null;
         }

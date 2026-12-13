@@ -122,6 +122,7 @@ $export('catalog', $catalog);
 $namespaces = array_map(static fn(array $p): string => match ($p['kind']) {
     PluginDiscovery::LAYER => 'layer.',
     PluginDiscovery::AUTH => 'auth.',
+    PluginDiscovery::MODEL => 'model.',
     default => 'source.',
 } . basename($p['dir']) . '.', $plugins);
 $pluginTexts = (new MessageCollector())->collect((array) $json($contract . '/messages/de.json')->raw(), $pluginFiles('messages/de.json'), $namespaces);

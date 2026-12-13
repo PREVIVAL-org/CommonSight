@@ -6,6 +6,7 @@ namespace CommonSight\Entry;
 
 use CommonSight\Config\Config;
 use CommonSight\Config\ConfigError;
+use CommonSight\Config\LanguageModelSettings;
 use CommonSight\Domain\Layer\LayerCatalog;
 use CommonSight\Domain\Schedule\SourcePlan;
 use CommonSight\Domain\Schedule\SourcePlans;
@@ -51,6 +52,7 @@ final class EnvironmentCheck
         $results[] = $this->access($config, $data);
         $results[] = self::clientReports($config);
         $results[] = self::notifications($config);
+        $results[] = $this->languageModelApi($config, $data) ?? self::languageModel($config->languageModel);
         foreach ($config->lanes->names() as $lane) {
             $results[] = $this->lane($lane, $config->lanes->budget($lane), $plans->inLane($lane), $health);
         }
@@ -155,15 +157,18 @@ final class EnvironmentCheck
         return $results;
     }
 
-    /** "highUSvH 2.0 (default 1.0)", or "highUSvH 1.0 (default)" when the configuration leaves the default. */
+    /** "highUSvH 2.0 (default 1.0)", or "highUSvH 1.0 (default)" when the configuration leaves the default; words as they are. */
     private static function setting(LayerSetting $setting, mixed $configured): string
     {
-        $value = is_int($configured) || is_float($configured) ? (float) $configured : $setting->default;
+        $value = $setting->choices !== []
+            ? (is_string($configured) ? $configured : $setting->default)
+            : (is_int($configured) || is_float($configured) ? (float) $configured : $setting->default);
+        $shown = static fn(float|string $v): string => is_float($v) ? self::number($v) : $v;
         if ($value === $setting->default) {
-            return sprintf('%s %s (default)', $setting->name, self::number($value));
+            return sprintf('%s %s (default)', $setting->name, $shown($value));
         }
 
-        return sprintf('%s %s (default %s)', $setting->name, self::number($value), self::number($setting->default));
+        return sprintf('%s %s (default %s)', $setting->name, $shown($value), $shown($setting->default));
     }
 
     /** Numbers as written in config.php: 1.0 stays "1.0", 0.25 stays "0.25". */
@@ -214,6 +219,45 @@ final class EnvironmentCheck
         }
 
         return [true, sprintf('Start page: members only, provider %s (auth.provider)', $config->auth->provider)];
+    }
+
+    /**
+     * The language model (F-21.AC06): API, model, which settings are set and the limits; never a value of a setting,
+     * they hold access data.
+     *
+     * @return array{bool, string}
+     */
+    public static function languageModel(?LanguageModelSettings $settings): array
+    {
+        if ($settings === null) {
+            return [true, 'Language model: none, news topics by keywords (languageModel)'];
+        }
+        $set = array_map(static fn(int|string $name): string => $name . ' set', array_keys(array_filter($settings->settings, static fn(mixed $v): bool => $v !== null && $v !== '')));
+
+        return [true, sprintf(
+            'Language model: API %s, model %s (%s); %d s per request, at most %d requests per UTC day',
+            $settings->api,
+            $settings->model,
+            $set === [] ? 'no settings' : implode(', ', $set),
+            $settings->timeoutSec,
+            $settings->maxRequestsPerDay,
+        )];
+    }
+
+    /**
+     * An API that does not exist or refuses its settings fails the check.
+     *
+     * @return array{bool, string}|null null if the API accepts its settings
+     */
+    private function languageModelApi(Config $config, GeneratedData $data): ?array
+    {
+        try {
+            (new LanguageModelLoader($data))->api($config->languageModel);
+        } catch (ConfigError $e) {
+            return [false, $e->getMessage()];
+        }
+
+        return null;
     }
 
     /**

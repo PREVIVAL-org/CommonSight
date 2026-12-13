@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace CommonSight\Plugin\NewsSrf;
 
 use CommonSight\Model\Value\Scope;
+use CommonSight\Sdk\News\ModelTopicAssignment;
 use CommonSight\Sdk\News\NewsFeed;
 use CommonSight\Sdk\News\NewsFeedParser;
 use CommonSight\Sdk\News\NewsFeedRequest;
@@ -47,6 +48,7 @@ final class NewsSrfFactory implements SourcePluginFactory
             new NewsFeedRequest(self::feed()),
             new NewsFeedParser($environment->xml, new UtcTimeParser(), new TextCleaner()),
             new NewsMapper(new NewsTopicClassifier(), new SafeUrl(), self::feed()),
+            records: ModelTopicAssignment::of($environment),
         )));
     }
 

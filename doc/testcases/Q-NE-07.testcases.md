@@ -1,9 +1,9 @@
-# Test cases for Q-NE-07 (version 1)
+# Test cases for Q-NE-07 (version 2)
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
-| Derived from | Q-NE-07 with Q-NE-05, approved 2026-12-13 (`doc/REQUIREMENTS.md` 3.9) |
+| Status | Accepted (version 2: AC09 and AC10 added) |
+| Derived from | Q-NE-07 with Q-NE-05, approved 2026-12-13; AC09 and AC10 approved 2026-12-13 (`doc/REQUIREMENTS.md` 3.9) |
 | Accepted by | thomas, 2026-12-13 |
 
 Input is a feed entry (title, description); the result is the mapped news item. A *word* is the longest run of letters, digits and hyphens around the keyword, without leading or trailing hyphens. `t` = `title`, `d` = `description`.
@@ -27,3 +27,10 @@ Input is a feed entry (title, description); the result is the mapped news item. 
 | Q-NE-07.AC08.TC01 | AC08 | Invalid class: field missing | news snapshot with one valid news item | remove `matches` from the item, validate against the contract | validation fails |
 | Q-NE-07.AC08.TC02 | AC08 | Invalid class: empty list | as TC01 | set `matches` to `[]`, validate | validation fails |
 | Q-NE-07.AC08.TC03 | AC08 | Valid class | as TC01 | `matches` = `[{ "word": "Angriff", "in": "title" }]`, validate | validation passes |
+| Q-NE-07.AC09.TC01 | AC09 | Normal case: words of the model | model available | title "Schüsse in Berlin-Neukölln", description "Zwei Menschen verletzt"; model: `conflict`, words "Schüsse", "verletzt" | matches `[Schüsse/t, verletzt/d]` |
+| Q-NE-07.AC09.TC02 | AC09 | Other letter case, spelling of the text | model available | as TC01; model words "SCHÜSSE" and "Schüsse" | matches `[Schüsse/t]` (one entry, spelling of the text) |
+| Q-NE-07.AC09.TC03 | AC09 | Boundary: 6 words | model available | title "Krieg: Russland greift Ukraine mit Drohnen und Raketen an", description "NATO berät über die Lage"; model: `conflict`, words "NATO", "Krieg", "Russland", "Ukraine", "Drohnen", "Raketen" | matches `[Krieg/t, Russland/t, Ukraine/t, Drohnen/t, Raketen/t]` (reading order, `NATO` not listed) |
+| Q-NE-07.AC09.TC04 | AC09 | Some named words missing | model available | as TC01; model words "Schüsse", "Schießerei" | matches `[Schüsse/t]` |
+| Q-NE-07.AC10.TC01 | AC10 | Only missing words | model available | as TC01; model: `conflict`, words "Schießerei" | answer invalid: assigned by keywords; no keyword, so not in the snapshot |
+| Q-NE-07.AC10.TC02 | AC10 | Part of a word is not a word | model available | as TC01; model words "Schüss" | answer invalid, as TC01 |
+| Q-NE-07.AC10.TC03 | AC10 | Boundary: no words | model available | as TC01; model: `conflict`, words `[]` | answer invalid, as TC01 |

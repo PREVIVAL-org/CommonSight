@@ -137,6 +137,18 @@ final class LayerLoader
         }
     }
 
+    /**
+     * The validated settings of a layer, also for its sources (e.g. which notices the news send to the language model).
+     *
+     * @throws ConfigError for an unknown layer, an undeclared or an invalid setting
+     */
+    public function settingsOf(string $layerId): LayerSettings
+    {
+        $layer = $this->layers()[$layerId] ?? throw new ConfigError('Unknown layer: ' . $layerId);
+
+        return $this->settings($layer[1]);
+    }
+
     /** @throws ConfigError for an undeclared or invalid setting */
     private function settings(LayerDescription $description): LayerSettings
     {
