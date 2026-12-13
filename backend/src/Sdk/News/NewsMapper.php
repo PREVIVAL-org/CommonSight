@@ -13,7 +13,7 @@ use CommonSight\Sdk\Source\ParseContext;
 use CommonSight\Sdk\Source\RecordType;
 use CommonSight\Sdk\Text\SafeUrl;
 
-/** Maps a feed entry to a news item with topic; without a valid link or without a topic it is dropped (Q-NE-03 to -05). */
+/** Maps a feed entry to a news item with topic and its matches; without a valid link or without a topic it is dropped (Q-NE-03 to -05, -07). */
 final class NewsMapper implements ItemMapper
 {
     public function __construct(
@@ -26,8 +26,8 @@ final class NewsMapper implements ItemMapper
     {
         $record = RecordType::expect($record, FeedEntry::class);
         $url = $this->url->valid($record->link);
-        $category = $this->classifier->classify($record->title . ' ' . $record->description);
-        if ($url === null || $category === null || $record->title === '') {
+        $topic = $this->classifier->assign($record->title, $record->description);
+        if ($url === null || $topic === null || $record->title === '') {
             return null;
         }
 
@@ -40,8 +40,9 @@ final class NewsMapper implements ItemMapper
                 time: $record->published,
                 lang: 'de',
             ),
-            $category,
+            $topic->category,
             new CatalogTerm($this->feed->feed),
+            $topic->matches,
         );
     }
 }

@@ -10,7 +10,7 @@ This document describes the **functional scope** of CommonSight.
 ### 0.1 Scope
 
 - This document describes **what** CommonSight must do functionally. The **how** (fetchers, snapshots, MapLibre/PMTiles, custom element, React as UI layer) is described in `ARCHITECTURE.md` and is only picked up here where it changes requirements.
-- The domain logic that had to be checked explicitly (marked [approved]) was approved on 2026-09-28.
+- The domain logic that had to be checked explicitly (marked [approved]) was approved on 2026-09-28; Q-NE-05 (changed), Q-NE-07 and U-85 on 2026-12-13.
 - General requirements on the architecture are in section 12.
 
 ### 0.2 Markings
@@ -20,7 +20,8 @@ This document describes the **functional scope** of CommonSight.
 | **MUST** | Part of the functional scope; without it CommonSight cannot be accepted |
 | **SHOULD** | clearly sensible functionally; deviation only with justification |
 | **MAY** | optional; currently no requirement has this priority |
-| **[approved]** | Domain logic that had to be checked functionally in particular; approved functionally on 2026-09-28 and to be implemented as described here |
+| **[approved]** | Domain logic that had to be checked functionally in particular; approved functionally on the date named in 0.1 and to be implemented as described here |
+| **[draft]** | New or changed requirement, not yet approved; acceptance criteria (`<ID>.AC<nn>`) are listed below its table. No test cases or implementation are derived before it is approved |
 
 Requirement IDs: `D-` data model, `Q-` sources/layers, `B-` assessment, `F-` fetcher, `A-` delivery, `U-` user interface, `K-` map, `T-` theming, `I-` i18n, `E-` embedding/host page, `R-` legal/attribution, `N-` non-functional.
 
@@ -98,7 +99,7 @@ The contract is defined **as JSON Schema**. The TypeScript types of the frontend
 | `earthquake` | magnitude, depth, location description | nature |
 | `trafficNotice` | route/road, type of notice, start, description | traffic |
 | `index` | `value`, scale (minimum, maximum, label, e.g. Kp 0-9, G 0-5), history (optional) | space |
-| `news` | topic (`category`), feed name | news |
+| `news` | topic (`category`), feed name, keyword matches (`matches`, Q-NE-07) | news |
 | D-12 | All timestamps are **absolute points in time in UTC**, stored and transmitted as ISO 8601 with `Z` and seconds (e.g. `2026-09-28T10:15:00Z`). No local time, no value with offset (`12:15:00+02:00`), no point in time without zone reference. Storage is thus independent of server, source and user time zone | MUST |
 | D-18 | Time values of the sources are converted to UTC using their **actual time zone**, including summer and winter time. If a source delivers local time without a zone (e.g. eHYD: Europe/Vienna), the source's zone is applied via the time zone database, not a fixed offset. In the hour that occurs twice when switching to winter time, the earlier option applies; the zone of each source is stated in its source profile (F-19) | MUST |
 | D-13 | Coordinates in WGS84, order as in GeoJSON (lon, lat) in `geometry`; `lat`/`lon` as separate numbers | MUST |
@@ -279,8 +280,20 @@ For all layers:
 | Q-NE-02 | **Fetch country-independently** (one fetch per feed). The order/weighting per country (AT: ORF first, CH: SRF, DE: tagesschau) is produced in the client or as a view per country | MUST |
 | Q-NE-03 | Only notices of the **last 72 hours**, with a valid URL and one of the categories from Q-NE-04; at most 45 notices, newest first; duplicate = same URL | MUST |
 | Q-NE-04 | Topic assignment by keyword in title and description (case-insensitive, order of checking = precedence): **"Infrastruktur"** (infrastructure: Sabotage, Cyberangriff, Hackerangriff, Stromausfall, Blackout, Netzausfall, Versorgungsausfall, Explosion), **"Unwetter"** (severe weather: Unwetter, Starkregen, Hochwasser, Überschwemm..., Überflut..., Sturm, Hurrikan, Orkan, Taifun, Tornado, Lawine, Erdbeben, Waldbrand, Dürre, Trockenperiode, Hitze), **"Konflikte"** (conflicts: Krieg, Ukrain..., Russland, russisch, Rakete, Drohnen, Angriff, Israel, Iran, Gaza, NATO, Terror, Konflikt, Waffen). Notices without a category are dropped | MUST [approved] |
-| Q-NE-05 | Item: `id` (`guid`/`id`, fallback URL), `title`, `url`, `source` (feed name), `time`, `category` | MUST |
+| Q-NE-05 | Item: `id` (`guid`/`id`, fallback URL), `title`, `url`, `source` (feed name), `time`, `category`, `matches` (Q-NE-07) | MUST [approved] |
 | Q-NE-06 | Notice: headlines automatically filtered by topic; international notices remain visible in every country view; **no guarantee of completeness or independent confirmation of breaking news**; if individual feeds fail, `partial` | MUST |
+| Q-NE-07 | **Matches of the topic assignment:** every news item carries the words that led to its category, so that the assignment can be traced (U-85). `matches` is a non-empty list of `{ word, in }`: `word` is the whole word of the text in which a keyword of the **assigned** category (Q-NE-04) was found, as written in the text; `in` is `title` or `description`. Keywords of categories that lost by precedence are not listed. At most 5 entries, without duplicates. The assignment itself (Q-NE-04) does not change | MUST [approved] |
+
+**Acceptance criteria Q-NE-07** (a *word* is the longest run of letters, digits and hyphens around the keyword, without leading or trailing hyphens)
+
+- **Q-NE-07.AC01** Given title "SpaceX fängt Riesen-Rakete Starship erstmals wieder auf" and an empty description, when the notice is mapped, then its category is `conflict` and `matches` is `[{ word: "Riesen-Rakete", in: "title" }]`.
+- **Q-NE-07.AC02** Given title "Bahn zieht positive Bilanz zu Alkoholverbot an Bahnhöfen" and description "Weniger Angriffe auf Personal", when the notice is mapped, then `matches` is `[{ word: "Angriffe", in: "description" }]`.
+- **Q-NE-07.AC03** Given a keyword occurs inside a compound, e.g. title "Drohnenangriff auf Kiew", then the whole compound is the word: `[{ word: "Drohnenangriff", in: "title" }]` (one entry, although two keywords match in it).
+- **Q-NE-07.AC04** Given title "Hochwasser im Süden, Angriff abgewehrt" (category `weather` by precedence), then `matches` lists only "Hochwasser", not "Angriff".
+- **Q-NE-07.AC05** Given the same word occurs several times, in any letter case, in title and description, then it is listed once, with the spelling and `in` of its first occurrence; the title is read before the description.
+- **Q-NE-07.AC06** Given more than 5 different matching words, then `matches` holds the first 5 in reading order (title, then description).
+- **Q-NE-07.AC07** Given words that are excluded by Q-NE-04 (e.g. "Tarifkonflikt", "Kostenexplosion", "Sturm Graz"), then they never appear in `matches`.
+- **Q-NE-07.AC08** Given a news item without `matches` or with an empty `matches`, then the snapshot does not satisfy the contract.
 
 ---
 
@@ -438,11 +451,21 @@ Technology: MapLibre GL with PMTiles, map style from the theming variables.
 | | - **Earthquake:** magnitude, depth, place, time | |
 | | - **Traffic notice:** route, type, start, description | |
 | | - **Index:** value on its scale (e.g. Kp 5 of 9), history as a line | |
-| | - **News:** topic, time, headline, feed name | |
+| | - **News:** topic, time, headline, feed name, button for the matches of the topic assignment (U-85) | |
 | U-81 | Every box has the common elements in the same place: header with category or layer and time, title, link to the original source, "Auf Karte anzeigen" (if a location exists) | MUST |
 | U-82 | Every box exists in two variants: **compact** (lists, news) and **detailed** (detail sheet, U-42). It is the same box with less or more content, not a second design | MUST |
 | U-83 | **Tooltip** on the map (K-07), box and detail sheet show the same details in the same wording for the same item | MUST |
 | U-84 | If a new kind is added, it cannot be delivered without its own box (checked by the build) | MUST |
+| U-85 | **Why this topic:** the news box (compact and detailed, U-82) has an info button (ℹ️) in the header next to the topic. It shows the matches (Q-NE-07) as "Als „{Thema}“ eingeordnet wegen: {Wörter}"; words from the description carry the suffix " (Anrisstext)". The text opens on hover, on keyboard focus and on tap, and is read by screen readers | MUST [approved] |
+
+**Acceptance criteria U-85**
+
+- **U-85.AC01** Given a news item with category `conflict` and matches `Riesen-Rakete` (title) and `Angriffe` (description), when the user hovers over the info button, then the text "Als „Konflikte“ eingeordnet wegen: Riesen-Rakete, Angriffe (Anrisstext)" is shown.
+- **U-85.AC02** Given the same item, when the info button gets keyboard focus, then the same text is shown; when the focus leaves, it is hidden.
+- **U-85.AC03** Given a touch device, when the user taps the info button, then the text is shown; a second tap or a tap outside hides it. The tap does not open the item or the source.
+- **U-85.AC04** Given the box in the compact and in the detailed variant, then both show the info button at the same place with the same text.
+- **U-85.AC05** Given a screen reader, then the button has the accessible name "Warum dieses Thema?" and the text as its description.
+- **U-85.AC06** Given a news item without `matches` (a snapshot written before Q-NE-07 is served until the next fetch of the feeds), then its box is shown as before, without the info button. *(added and approved 2026-12-13 after a blank page with old snapshots)*
 
 ### 7.7 Detail sheet (side panel)
 

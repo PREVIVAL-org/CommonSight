@@ -9,6 +9,7 @@ use CommonSight\Model\Item\CatalogTerm;
 use CommonSight\Model\Item\Item;
 use CommonSight\Model\Item\ItemCommon;
 use CommonSight\Model\Item\NewsItem;
+use CommonSight\Model\Item\NewsMatch;
 use CommonSight\Model\Item\Severity;
 use CommonSight\Model\Item\WarningItem;
 use CommonSight\Model\Msg;
@@ -105,7 +106,7 @@ final class PipelineStepsTest extends TestCase
 
     private function news(string $id, string $url, string $time): NewsItem
     {
-        return new NewsItem(new ItemCommon($id, $id, $url, time: UtcInstant::fromIso($time)), new CatalogTerm('weather'), new CatalogTerm('orf'));
+        return new NewsItem(new ItemCommon($id, $id, $url, time: UtcInstant::fromIso($time)), new CatalogTerm('weather'), new CatalogTerm('orf'), [new NewsMatch('Sturm', NewsMatch::IN_TITLE)]);
     }
 
     /**

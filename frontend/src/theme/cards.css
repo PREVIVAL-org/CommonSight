@@ -16,6 +16,8 @@
 }
 
 .card-header {
+  /* Anchor of the info text (U-85), which spans the header so that it stays inside the card. */
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -29,6 +31,59 @@
   font-weight: var(--_font-weight-strong);
   text-transform: uppercase;
   letter-spacing: 0.03em;
+}
+
+.card-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--_space-1);
+}
+
+/* Why a news item has its topic (U-85): opens below the header, over the following content. */
+.info-tip {
+  display: inline-flex;
+}
+
+.info-tip-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Large enough to tap, without making the header higher. */
+  min-width: 24px;
+  min-height: 24px;
+  margin: -4px 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--_radius-sm);
+  background: none;
+  color: inherit;
+  cursor: help;
+}
+
+.info-tip-button:hover,
+.info-tip-button[aria-expanded='true'] {
+  color: var(--_text-strong);
+}
+
+.info-tip-content {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  z-index: 80;
+  padding: var(--_space-1) var(--_space-2);
+  border-radius: var(--_radius-sm);
+  background: var(--_text-strong);
+  color: var(--_surface);
+  font-size: var(--_font-size-sm);
+  font-weight: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+}
+
+.info-tip-content[hidden] {
+  display: none;
 }
 
 .card-title {

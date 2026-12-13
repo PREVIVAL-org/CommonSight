@@ -183,9 +183,24 @@
       "properties": {
         "kind": { "const": "news" },
         "category": { "$ref": "catalog.schema.json#/$defs/newsCategory" },
-        "feed": { "$ref": "catalog.schema.json#/$defs/newsFeed" }
+        "feed": { "$ref": "catalog.schema.json#/$defs/newsFeed" },
+        "matches": {
+          "description": "the words that led to the topic, title before description (Q-NE-07)",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "properties": {
+              "word": { "type": "string", "minLength": 1 },
+              "in": { "enum": ["title", "description"] }
+            },
+            "required": ["word", "in"],
+            "additionalProperties": false
+          }
+        }
       },
-      "required": ["kind", "category", "feed"],
+      "required": ["kind", "category", "feed", "matches"],
       "unevaluatedProperties": false
     }
   }

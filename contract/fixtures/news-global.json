@@ -25,7 +25,17 @@
             "regionMatch": "none",
             "lang": "de",
             "category": "conflict",
-            "feed": "tagesschau"
+            "feed": "tagesschau",
+            "matches": [
+                {
+                    "word": "Drohnenabwehr",
+                    "in": "title"
+                },
+                {
+                    "word": "Ukraine",
+                    "in": "description"
+                }
+            ]
         },
         {
             "kind": "news",
@@ -38,7 +48,25 @@
             "regionMatch": "none",
             "lang": "de",
             "category": "conflict",
-            "feed": "tagesschau"
+            "feed": "tagesschau",
+            "matches": [
+                {
+                    "word": "russischem",
+                    "in": "title"
+                },
+                {
+                    "word": "Angriff",
+                    "in": "title"
+                },
+                {
+                    "word": "russischen",
+                    "in": "description"
+                },
+                {
+                    "word": "Angriffswelle",
+                    "in": "description"
+                }
+            ]
         },
         {
             "kind": "news",
@@ -51,7 +79,13 @@
             "regionMatch": "none",
             "lang": "de",
             "category": "conflict",
-            "feed": "orf"
+            "feed": "orf",
+            "matches": [
+                {
+                    "word": "SpaceX-Rakete",
+                    "in": "title"
+                }
+            ]
         },
         {
             "kind": "news",
@@ -64,7 +98,21 @@
             "regionMatch": "none",
             "lang": "de",
             "category": "conflict",
-            "feed": "srf"
+            "feed": "srf",
+            "matches": [
+                {
+                    "word": "Krieg",
+                    "in": "title"
+                },
+                {
+                    "word": "Iran",
+                    "in": "title"
+                },
+                {
+                    "word": "iranische",
+                    "in": "description"
+                }
+            ]
         },
         {
             "kind": "news",
@@ -77,7 +125,25 @@
             "regionMatch": "none",
             "lang": "de",
             "category": "conflict",
-            "feed": "srf"
+            "feed": "srf",
+            "matches": [
+                {
+                    "word": "Krieg",
+                    "in": "title"
+                },
+                {
+                    "word": "Ukraine",
+                    "in": "title"
+                },
+                {
+                    "word": "Russland",
+                    "in": "title"
+                },
+                {
+                    "word": "deutsch-russischen",
+                    "in": "description"
+                }
+            ]
         },
         {
             "kind": "news",
@@ -90,7 +156,13 @@
             "regionMatch": "none",
             "lang": "de",
             "category": "conflict",
-            "feed": "tagesschau"
+            "feed": "tagesschau",
+            "matches": [
+                {
+                    "word": "Iran-Konflikts",
+                    "in": "description"
+                }
+            ]
         },
         {
             "kind": "news",
@@ -103,7 +175,13 @@
             "regionMatch": "none",
             "lang": "de",
             "category": "conflict",
-            "feed": "orf"
+            "feed": "orf",
+            "matches": [
+                {
+                    "word": "Russland",
+                    "in": "title"
+                }
+            ]
         },
         {
             "kind": "news",
@@ -116,7 +194,13 @@
             "regionMatch": "none",
             "lang": "de",
             "category": "weather",
-            "feed": "tagesschau"
+            "feed": "tagesschau",
+            "matches": [
+                {
+                    "word": "Überschwemmungen",
+                    "in": "title"
+                }
+            ]
         },
         {
             "kind": "news",
@@ -129,7 +213,13 @@
             "regionMatch": "none",
             "lang": "de",
             "category": "conflict",
-            "feed": "tagesschau"
+            "feed": "tagesschau",
+            "matches": [
+                {
+                    "word": "Angriffen",
+                    "in": "title"
+                }
+            ]
         },
         {
             "kind": "news",
@@ -142,7 +232,13 @@
             "regionMatch": "none",
             "lang": "de",
             "category": "weather",
-            "feed": "orf"
+            "feed": "orf",
+            "matches": [
+                {
+                    "word": "Dürre",
+                    "in": "title"
+                }
+            ]
         },
         {
             "kind": "news",
@@ -155,7 +251,13 @@
             "regionMatch": "none",
             "lang": "de",
             "category": "weather",
-            "feed": "orf"
+            "feed": "orf",
+            "matches": [
+                {
+                    "word": "Überschwemmungen",
+                    "in": "title"
+                }
+            ]
         },
         {
             "kind": "news",
@@ -168,7 +270,13 @@
             "regionMatch": "none",
             "lang": "de",
             "category": "conflict",
-            "feed": "orf"
+            "feed": "orf",
+            "matches": [
+                {
+                    "word": "US-Iran-Verhandlungen",
+                    "in": "title"
+                }
+            ]
         },
         {
             "kind": "news",
@@ -181,7 +289,17 @@
             "regionMatch": "none",
             "lang": "de",
             "category": "conflict",
-            "feed": "srf"
+            "feed": "srf",
+            "matches": [
+                {
+                    "word": "Russland",
+                    "in": "description"
+                },
+                {
+                    "word": "Nato-Verhältnis",
+                    "in": "description"
+                }
+            ]
         },
         {
             "kind": "news",
@@ -194,7 +312,13 @@
             "regionMatch": "none",
             "lang": "de",
             "category": "conflict",
-            "feed": "tagesschau"
+            "feed": "tagesschau",
+            "matches": [
+                {
+                    "word": "Israels",
+                    "in": "title"
+                }
+            ]
         }
     ]
 }

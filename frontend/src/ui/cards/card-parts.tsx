@@ -10,10 +10,19 @@ import { ExternalLink } from '../parts/ExternalLink';
 
 export type CardVariant = 'compact' | 'full';
 
-export function CardHeader({ base }: { base: CardBaseView }) {
+/** `topicInfo` sits right next to the category (U-85). */
+export function CardHeader({ base, topicInfo }: { base: CardBaseView; topicInfo?: ReactNode }) {
+  const category = <span className="card-category">{base.category}</span>;
   return (
     <div className="card-header">
-      <span className="card-category">{base.category}</span>
+      {topicInfo === undefined ? (
+        category
+      ) : (
+        <span className="card-topic">
+          {category}
+          {topicInfo}
+        </span>
+      )}
       {base.timeIso === null ? <span>{base.time}</span> : <time dateTime={base.timeIso}>{base.time}</time>}
     </div>
   );
@@ -71,15 +80,17 @@ interface CardShellProps {
   variant: CardVariant;
   accent: string | null;
   children: ReactNode;
+  /** Explanation of the category, next to it in the header (U-85). */
+  topicInfo?: ReactNode;
 }
 
 /** Frame of every card: same arrangement of the shared parts, kind-specific content in between. */
-export function CardShell({ base, variant, accent, children }: CardShellProps) {
+export function CardShell({ base, variant, accent, children, topicInfo }: CardShellProps) {
   const t = useTexts();
   const style = accent === null ? undefined : ({ '--card-accent': accent } as CSSProperties);
   return (
     <article className="card" part="card" data-variant={variant} data-layer={base.layer} style={style}>
-      <CardHeader base={base} />
+      <CardHeader base={base} topicInfo={topicInfo} />
       <CardTitle base={base} variant={variant} />
       {base.lang !== null && variant === 'full' ? (
         <span className="card-sub">{t.ui('card.language', { lang: base.lang })}</span>

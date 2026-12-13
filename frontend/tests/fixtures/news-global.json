@@ -30,7 +30,17 @@
       "regionIds": [],
       "regionMatch": "none",
       "category": "weather",
-      "feed": "tagesschau"
+      "feed": "tagesschau",
+      "matches": [
+        {
+          "word": "Unwetter",
+          "in": "title"
+        },
+        {
+          "word": "Starkregen",
+          "in": "title"
+        }
+      ]
     },
     {
       "kind": "news",
@@ -41,7 +51,13 @@
       "regionIds": [],
       "regionMatch": "none",
       "category": "infrastructure",
-      "feed": "orf"
+      "feed": "orf",
+      "matches": [
+        {
+          "word": "Stromausfall",
+          "in": "title"
+        }
+      ]
     },
     {
       "kind": "news",
@@ -52,7 +68,13 @@
       "regionIds": [],
       "regionMatch": "none",
       "category": "conflict",
-      "feed": "orf"
+      "feed": "orf",
+      "matches": [
+        {
+          "word": "NATO",
+          "in": "title"
+        }
+      ]
     }
   ]
 }
