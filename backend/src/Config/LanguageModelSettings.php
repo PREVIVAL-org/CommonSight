@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace CommonSight\Config;
 
 /**
- * The language model of config.php (`languageModel`, F-21, F-22): API and model from `uri` (`<api>://<model>`), the
+ * The language model of config.php (`languageModel`, F-21, F-22): API and model from `model` (`<api>://<model>`), the
  * settings of the API (validated by its plugin), the time per request and the requests per UTC day.
  */
 final readonly class LanguageModelSettings
@@ -29,7 +29,7 @@ final readonly class LanguageModelSettings
     public static function fromUri(string $uri, array $settings, int $timeoutSec, int $maxRequestsPerDay): self
     {
         if (preg_match('#^([a-z][a-z0-9-]{0,30})://([A-Za-z0-9][A-Za-z0-9._:@/-]*)$#', $uri, $parts) !== 1) {
-            throw new ConfigError('languageModel.uri must be <api>://<model>, e.g. \'claude://claude-haiku-5-5\'');
+            throw new ConfigError('languageModel.model must be <api>://<model>, e.g. \'claude://claude-haiku-5-5\'');
         }
 
         return new self($parts[1], $parts[2], $settings, $timeoutSec, $maxRequestsPerDay);

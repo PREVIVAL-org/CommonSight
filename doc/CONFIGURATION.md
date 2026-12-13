@@ -409,14 +409,14 @@ Without this section the news are assigned to their topics by keywords (Q-NE-04)
 
 | Key | Type, default | Meaning |
 |---|---|---|
-| `uri` | `<api>://<model>`, required | API and model, e.g. `claude://claude-haiku-5-5` (Anthropic); the API is a package in `plugins/models/` |
+| `model` | `<api>://<model>`, required | API and model, e.g. `claude://claude-haiku-5-5` (Anthropic); the API is a package in `plugins/models/` |
 | `settings` | array, `[]` | settings of the API, checked by it; `claude`: `apiKey` (required), the key of the Anthropic Console |
 | `timeoutSec` | integer > 0, `30` | time per request; a request that takes longer is aborted |
 | `maxRequestsPerDay` | integer > 0, `1000` | requests per UTC day; beyond it the keywords apply until 00:00 UTC |
 
 ```php
 'languageModel' => [
-    'uri' => 'claude://claude-haiku-5-5',
+    'model' => 'claude://claude-haiku-5-5',
     'settings' => ['apiKey' => 'sk-ant-...'],
 ],
 ```

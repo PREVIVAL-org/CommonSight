@@ -2,7 +2,7 @@
 
 | Section | Content |
 |---|---|
-| Serves | the Claude models of Anthropic, `languageModel.uri` `claude://<model>`, e.g. `claude://claude-haiku-5-5` (F-21) |
+| Serves | the Claude models of Anthropic, `languageModel.model` `claude://<model>`, e.g. `claude://claude-haiku-5-5` (F-21) |
 | Endpoint | `POST https://api.anthropic.com/v1/messages`, `anthropic-version: 2023-06-01` |
 | Request | instruction as `system`, input as the one user message, the schema of the answer as structured output (`output_config.format`, `json_schema`), `thinking` disabled, `max_tokens` from the question |
 | Settings | `apiKey` (required): key of the Anthropic Console; sent only in the header `x-api-key`, never logged |

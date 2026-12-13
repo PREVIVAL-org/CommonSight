@@ -23,10 +23,10 @@ final class LanguageModelConfigTest extends TestCase
     /** @return iterable<string, array{array<string, mixed>, string}> section languageModel, key named in the refusal */
     public static function refused(): iterable
     {
-        yield 'F-21.AC05.TC01 no ://' => [['uri' => 'claude-haiku-5-5', 'settings' => ['apiKey' => self::KEY]], 'languageModel.uri'];
-        yield 'F-21.AC05.TC02 unknown API' => [['uri' => 'foo://bar', 'settings' => ['apiKey' => self::KEY]], 'languageModel.uri'];
-        yield 'F-21.AC05.TC03 empty model' => [['uri' => 'claude://', 'settings' => ['apiKey' => self::KEY]], 'languageModel.uri'];
-        yield 'F-21.AC05.TC04 settings refused by the plugin' => [['uri' => 'claude://claude-haiku-5-5'], 'languageModel.settings.apiKey'];
+        yield 'F-21.AC05.TC01 no ://' => [['model' => 'claude-haiku-5-5', 'settings' => ['apiKey' => self::KEY]], 'languageModel.model'];
+        yield 'F-21.AC05.TC02 unknown API' => [['model' => 'foo://bar', 'settings' => ['apiKey' => self::KEY]], 'languageModel.model'];
+        yield 'F-21.AC05.TC03 empty model' => [['model' => 'claude://', 'settings' => ['apiKey' => self::KEY]], 'languageModel.model'];
+        yield 'F-21.AC05.TC04 settings refused by the plugin' => [['model' => 'claude://claude-haiku-5-5'], 'languageModel.settings.apiKey'];
     }
 
     /** @param array<string, mixed> $section */
@@ -46,7 +46,7 @@ final class LanguageModelConfigTest extends TestCase
     #[Group('F-21')]
     public function testF21AC06TC01TheCheckShowsApiAndModelButNotTheKey(): void
     {
-        $config = Config::fromArray(['paths' => self::PATHS, 'languageModel' => ['uri' => 'claude://claude-haiku-5-5', 'settings' => ['apiKey' => self::KEY]]]);
+        $config = Config::fromArray(['paths' => self::PATHS, 'languageModel' => ['model' => 'claude://claude-haiku-5-5', 'settings' => ['apiKey' => self::KEY]]]);
         self::assertNotNull((new LanguageModelLoader(Fixtures::generated()))->api($config->languageModel));
 
         [$passed, $line] = EnvironmentCheck::languageModel($config->languageModel);
@@ -61,7 +61,7 @@ final class LanguageModelConfigTest extends TestCase
     #[Group('F-22')]
     public function testF22AC01TheTimeoutIsTheLimitOfTheModelRequests(): void
     {
-        $config = Config::fromArray(['paths' => self::PATHS, 'languageModel' => ['uri' => 'claude://claude-haiku-5-5', 'settings' => ['apiKey' => self::KEY], 'timeoutSec' => 2]]);
+        $config = Config::fromArray(['paths' => self::PATHS, 'languageModel' => ['model' => 'claude://claude-haiku-5-5', 'settings' => ['apiKey' => self::KEY], 'timeoutSec' => 2]]);
 
         self::assertNotNull($config->languageModel);
         self::assertSame(2, $config->languageModel->httpLimits($config->http)->requestTimeoutFor('language-model'));
@@ -71,7 +71,7 @@ final class LanguageModelConfigTest extends TestCase
     #[Group('F-21')]
     public function testF21AC02OneRequestWithoutARetry(): void
     {
-        $config = Config::fromArray(['paths' => self::PATHS, 'languageModel' => ['uri' => 'claude://claude-haiku-5-5', 'settings' => ['apiKey' => self::KEY]]]);
+        $config = Config::fromArray(['paths' => self::PATHS, 'languageModel' => ['model' => 'claude://claude-haiku-5-5', 'settings' => ['apiKey' => self::KEY]]]);
 
         self::assertNotNull($config->languageModel);
         $limits = $config->languageModel->httpLimits($config->http);
@@ -82,7 +82,7 @@ final class LanguageModelConfigTest extends TestCase
     #[Group('F-22')]
     public function testF22AC03TC01Defaults(): void
     {
-        $settings = Config::fromArray(['paths' => self::PATHS, 'languageModel' => ['uri' => 'claude://claude-haiku-5-5', 'settings' => ['apiKey' => self::KEY]]])->languageModel;
+        $settings = Config::fromArray(['paths' => self::PATHS, 'languageModel' => ['model' => 'claude://claude-haiku-5-5', 'settings' => ['apiKey' => self::KEY]]])->languageModel;
 
         self::assertNotNull($settings);
         self::assertSame(30, $settings->timeoutSec);

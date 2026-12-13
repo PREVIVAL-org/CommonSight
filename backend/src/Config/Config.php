@@ -243,7 +243,7 @@ final readonly class Config
     }
 
     /**
-     * The language model: `['uri' => 'claude://claude-haiku-5-5', 'settings' => ['apiKey' => ...]]`; absent for none.
+     * The language model: `['model' => 'claude://claude-haiku-5-5', 'settings' => ['apiKey' => ...]]`; absent for none.
      * Whether the API exists and accepts its settings is checked when it is loaded.
      */
     private static function languageModel(Decoded $section): ?LanguageModelSettings
@@ -251,14 +251,14 @@ final readonly class Config
         if ($section->isNull()) {
             return null;
         }
-        self::refuseUnknown($section, ['uri', 'settings', 'timeoutSec', 'maxRequestsPerDay'], 'languageModel');
+        self::refuseUnknown($section, ['model', 'settings', 'timeoutSec', 'maxRequestsPerDay'], 'languageModel');
         $settings = $section->get('settings');
         if (!$settings->isNull() && !$settings->isArray()) {
             throw new ConfigError('languageModel.settings must be an array');
         }
 
         return LanguageModelSettings::fromUri(
-            $section->get('uri')->string() ?? '',
+            $section->get('model')->string() ?? '',
             $settings->array(),
             self::positiveInt($section->get('timeoutSec'), 30, 'languageModel.timeoutSec'),
             self::positiveInt($section->get('maxRequestsPerDay'), 1000, 'languageModel.maxRequestsPerDay'),

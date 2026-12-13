@@ -103,4 +103,11 @@ return [
     //     'label' => 'CommonSight',
     //     'permanentAfterSec' => 3600, 'transientAfterSec' => 21600, 'reminderSec' => 86400,
     // ],
+    // Language model for the topics of the news (doc/CONFIGURATION.md, languageModel); without it, keywords assign them.
+    // Sends title and description of the public notices to the provider. `settings` are those of the API plugin.
+    // 'languageModel' => [
+    //     'model' => 'claude://claude-haiku-5-5',
+    //     'settings' => ['apiKey' => 'sk-ant-...'],
+    //     'timeoutSec' => 30, 'maxRequestsPerDay' => 1000,
+    // ],
 ];
