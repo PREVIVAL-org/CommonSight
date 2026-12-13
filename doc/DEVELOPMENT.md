@@ -234,13 +234,13 @@ git tag -a v0.1.39 -m "0.1.39"
 git push origin v0.1.39
 ```
 
-The build (`./dev/dev.sh build`, `deploy`, `./dev/start.sh`, `./deploy.sh`) asks git what it is building (`git describe --tags --match 'v[0-9]*' --dirty`), so the version always says what a build contains:
+The build (`./dev/dev.sh build`, `deploy`, `./dev/start.sh`, `./deploy.sh`) asks git what it is building (`git describe --tags --match 'v[0-9]*' --dirty=-rc`), so the version always says what a build contains:
 
 | Working tree | Version |
 |---|---|
 | exactly on the tag `v0.1.39` | `0.1.39` |
 | three commits after it | `0.1.39-3-g72bb46b` (tag, commits since, commit) |
-| with local changes | the above with `-dirty` at the end |
+| with local changes | the above with `-rc` (release candidate) at the end |
 | no tag reachable | `0.0.0-<commit>` |
 | no git (source archive) | `unknown` |
 

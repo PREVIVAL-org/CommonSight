@@ -90,13 +90,13 @@ function Get-Commit {
 }
 
 # The version of what is built, from the tag of the repository (doc/DEVELOPMENT.md, Version): "0.1.39" exactly on the
-# tag v0.1.39, "0.1.39-3-g72bb46b" three commits later, "-dirty" at the end with local changes. Without a tag
+# tag v0.1.39, "0.1.39-3-g72bb46b" three commits later, "-rc" (release candidate) at the end with local changes. Without a tag
 # "0.0.0-<commit>", without git "unknown".
 function Get-Version {
     $previous = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
-        $described = & git -C $Root describe --tags --match 'v[0-9]*' --dirty --always 2>$null
+        $described = & git -C $Root describe --tags --match 'v[0-9]*' --dirty=-rc --always 2>$null
         if ($LASTEXITCODE -ne 0 -or -not $described) { return 'unknown' }
         if ("$described".StartsWith('v')) { return "$described".Substring(1) }
         return "0.0.0-$described"

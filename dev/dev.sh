@@ -45,11 +45,11 @@ cmd_up() {
 cmd_down() { compose down; }
 
 # The version of what is built, from the tag of the repository (doc/DEVELOPMENT.md, Version): "0.1.39" exactly on the
-# tag v0.1.39, "0.1.39-3-g72bb46b" three commits later, "-dirty" at the end with local changes. Without a tag
+# tag v0.1.39, "0.1.39-3-g72bb46b" three commits later, "-rc" (release candidate) at the end with local changes. Without a tag
 # "0.0.0-<commit>", without git "unknown".
 version() {
     local described
-    described="$(git -C "$ROOT" describe --tags --match 'v[0-9]*' --dirty --always 2>/dev/null)" || { echo unknown; return; }
+    described="$(git -C "$ROOT" describe --tags --match 'v[0-9]*' --dirty=-rc --always 2>/dev/null)" || { echo unknown; return; }
     if [[ "$described" == v* ]]; then echo "${described#v}"; else echo "0.0.0-$described"; fi
 }
 

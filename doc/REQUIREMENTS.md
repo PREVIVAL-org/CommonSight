@@ -518,16 +518,17 @@ Technology: MapLibre GL with PMTiles, map style from the theming variables.
 | U-82 | Every box exists in two variants: **compact** (lists, news) and **detailed** (detail sheet, U-42). It is the same box with less or more content, not a second design | MUST |
 | U-83 | **Tooltip** on the map (K-07), box and detail sheet show the same details in the same wording for the same item | MUST |
 | U-84 | If a new kind is added, it cannot be delivered without its own box (checked by the build) | MUST |
-| U-85 | **Why this topic:** the news box (compact and detailed, U-82) has an info button (ℹ️) in the header next to the topic. It shows the matches (Q-NE-07) as "Als „{Thema}“ eingeordnet wegen: {Wörter}"; words from the description carry the suffix " (Anrisstext)". The text opens on hover, on keyboard focus and on tap, and is read by screen readers. | MUST [approved] |
+| U-85 | **Why this topic:** the news box (compact and detailed, U-82) has an info button (ℹ️) in the header next to the topic. It shows the matches (Q-NE-07) as "Als „{Thema}“ eingeordnet wegen: {Wörter}", words from title and description alike, without a note where they occur *(changed 2026-12-13, draft: no suffix " (Anrisstext)" any more, AC07)*. The text opens on hover, on keyboard focus and on tap, and is read by screen readers. | MUST [approved] |
 
 **Acceptance criteria U-85**
 
-- **U-85.AC01** Given a news item with category `conflict` and matches `Riesen-Rakete` (title) and `Angriffe` (description), when the user hovers over the info button, then the text "Als „Konflikte“ eingeordnet wegen: Riesen-Rakete, Angriffe (Anrisstext)" is shown.
-- **U-85.AC02** Given the same item, when the info button gets keyboard focus, then the same text is shown; when the focus leaves, it is hidden.
+- **U-85.AC01** *(retired 2026-12-13, replaced by AC07: words from the description no longer carry " (Anrisstext)")* Given a news item with category `conflict` and matches `Riesen-Rakete` (title) and `Angriffe` (description), when the user hovers over the info button, then the text "Als „Konflikte“ eingeordnet wegen: Riesen-Rakete, Angriffe (Anrisstext)" is shown.
+- **U-85.AC02** Given the same item, when the info button gets keyboard focus, then the text of AC07 is shown; when the focus leaves, it is hidden.
 - **U-85.AC03** Given a touch device, when the user taps the info button, then the text is shown; a second tap or a tap outside hides it. The tap does not open the item or the source.
 - **U-85.AC04** Given the box in the compact and in the detailed variant, then both show the info button at the same place with the same text.
 - **U-85.AC05** Given a screen reader, then the button has the accessible name "Warum dieses Thema?" and the text as its description.
 - **U-85.AC06** Given a news item without `matches` (a snapshot written before Q-NE-07 is served until the next fetch of the feeds), then its box is shown as before, without the info button. *(added and approved 2026-12-13 after a blank page with old snapshots)*
+- **U-85.AC07** [draft] Given a news item with category `conflict` and matches `Riesen-Rakete` (title) and `Angriffe` (description), when the user hovers over the info button, then the text "Als „Konflikte“ eingeordnet wegen: Riesen-Rakete, Angriffe" is shown; when the pointer leaves, it is hidden.
 
 ### 7.7 Detail sheet (side panel)
 

@@ -33,8 +33,7 @@ function topicWhy(item: NewsItem, topic: string, deps: ViewDeps): string | null 
   // Snapshots written before Q-NE-07 stay served until the next fetch of the feeds; they have no matches (U-85.AC06).
   const matches = (item.matches as NewsItem['matches'] | undefined) ?? [];
   if (matches.length === 0) return null;
-  const words = matches.map((match) =>
-    match.in === 'description' ? deps.t.ui('card.topicMatchInDescription', { word: match.word }) : match.word,
-  );
+  // Words of title and description alike: where a word occurs is of no use to the reader (U-85.AC07).
+  const words = matches.map((match) => match.word);
   return deps.t.ui('card.topicMatches', { topic, words: words.join(', ') });
 }

@@ -180,7 +180,6 @@ export const uiTextsDe = {
   'card.previous': 'Letzte Einordnung: {label}',
   'card.topicWhy': 'Warum dieses Thema?',
   'card.topicMatches': 'Als „{topic}“ eingeordnet wegen: {words}',
-  'card.topicMatchInDescription': '{word} (Anrisstext)',
   'card.origin.source': 'Einstufung der Quelle',
   'card.origin.display': 'Darstellungsschwelle, keine amtliche Stufe',
   'card.magnitude': 'Magnitude',

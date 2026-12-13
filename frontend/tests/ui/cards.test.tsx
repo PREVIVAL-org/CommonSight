@@ -94,9 +94,9 @@ describe('ItemCard', () => {
   });
 });
 
-// Derived from: doc/testcases/U-85.testcases.md (version 1)
+// Derived from: doc/testcases/U-85.testcases.md (version 2)
 describe('U-85 news box: why this topic', () => {
-  const N1_TEXT = 'Als „Konflikte“ eingeordnet wegen: Riesen-Rakete, Angriffe (Anrisstext)';
+  const N1_TEXT = 'Als „Konflikte“ eingeordnet wegen: Riesen-Rakete, Angriffe';
 
   function newsView(category: NewsItem['category'], matches: NewsItem['matches']): ItemView {
     const data = snapshot('news-global');
@@ -113,24 +113,25 @@ describe('U-85 news box: why this topic', () => {
   const infoButton = () => screen.getByRole('button', { name: 'Warum dieses Thema?' });
   const tip = (text = N1_TEXT) => screen.getByText(text);
 
-  // TC: U-85.AC01.TC01
-  it('[U-85.AC01.TC01] hover shows the matches with the description suffix', async () => {
+  // TC: U-85.AC07.TC01
+  it('[U-85.AC07.TC01] hover shows the matches without a note where they occur', async () => {
     const user = userEvent.setup();
     renderWithServices(<ItemCard view={n1()} variant="compact" />);
     await user.hover(infoButton());
     expect(tip()).toBeVisible();
+    expect(document.body.textContent).not.toContain('Anrisstext');
   });
 
-  // TC: U-85.AC01.TC02
-  it('[U-85.AC01.TC02] title matches carry no suffix', async () => {
+  // TC: U-85.AC07.TC02
+  it('[U-85.AC07.TC02] description matches carry no suffix', async () => {
     const user = userEvent.setup();
-    renderWithServices(<ItemCard view={newsView('weather', [{ word: 'Hochwasser', in: 'title' }])} variant="compact" />);
+    renderWithServices(<ItemCard view={newsView('weather', [{ word: 'Schneefall', in: 'description' }])} variant="compact" />);
     await user.hover(infoButton());
-    expect(tip('Als „Unwetter“ eingeordnet wegen: Hochwasser')).toBeVisible();
+    expect(tip('Als „Unwetter“ eingeordnet wegen: Schneefall')).toBeVisible();
   });
 
-  // TC: U-85.AC01.TC03
-  it('[U-85.AC01.TC03] the text hides when the pointer leaves', async () => {
+  // TC: U-85.AC07.TC03
+  it('[U-85.AC07.TC03] the text hides when the pointer leaves', async () => {
     const user = userEvent.setup();
     renderWithServices(<ItemCard view={n1()} variant="compact" />);
     await user.hover(infoButton());
