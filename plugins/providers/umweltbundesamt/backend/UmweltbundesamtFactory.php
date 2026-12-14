@@ -6,6 +6,7 @@ namespace CommonSight\Plugin\Umweltbundesamt;
 
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -35,7 +36,7 @@ final class UmweltbundesamtFactory implements SourcePluginFactory
         return new SourceDescription(
             id: UmweltbundesamtRequest::SOURCE_ID,
             name: 'Strahlenfrühwarnsystem',
-            attribution: new Attribution('Strahlung: Strahlenfrühwarnsystem, BMLUK / Umweltbundesamt', 'https://mb.strahlenschutz.gv.at/'),
+            attribution: new Attribution('Radiation: Radiation early warning system, BMLUK / Umweltbundesamt', 'https://mb.strahlenschutz.gv.at/', new License('No licence stated; BMLUK imprint', 'https://www.bmluk.gv.at/impressum.html')),
             layer: 'radiation',
             scopes: [Scope::AT],
             schedule: new SourceSchedule(3600),

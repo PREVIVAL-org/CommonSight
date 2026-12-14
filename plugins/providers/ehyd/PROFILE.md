@@ -7,7 +7,7 @@
 | Format | JSON (GeoJSON features); water levels in cm or "m ü.A" (above the Adriatic, i.e. sea level); local time Europe/Vienna |
 | Authentication | none |
 | License | to be checked |
-| Attribution | "Pegel: Hydrographie Österreich (BML) · eHYD" |
+| Attribution | "Water levels – Datenquelle: ehyd.gv.at (CC BY 4.0)" with link to https://ehyd.gv.at: the wording the metadata of the dataset prescribe (checked 2026-12-14) |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | every 15 minutes |
 | Volume | about 300 gauges |

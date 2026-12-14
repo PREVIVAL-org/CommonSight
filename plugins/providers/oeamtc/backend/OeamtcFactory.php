@@ -6,6 +6,7 @@ namespace CommonSight\Plugin\Oeamtc;
 
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -28,7 +29,7 @@ final class OeamtcFactory implements SourcePluginFactory
         return new SourceDescription(
             id: 'oeamtc',
             name: 'ÖAMTC',
-            attribution: new Attribution('Verkehr: ÖAMTC', 'https://www.oeamtc.at/verkehrsservice/'),
+            attribution: new Attribution('Traffic: ÖAMTC', 'https://www.oeamtc.at/verkehrsservice/', new License('ÖAMTC terms of use (all rights reserved)', 'https://www.oeamtc.at/mitgliedschaft/nutzungsbedingungen-fuer-services-der-oeamtc-websites-16186856')),
             layer: 'traffic',
             scopes: [Scope::AT],
             schedule: new SourceSchedule(120),

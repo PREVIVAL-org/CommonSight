@@ -7,6 +7,7 @@ namespace CommonSight\Plugin\AtAlert;
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Geo\GeometryRounding;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -33,7 +34,7 @@ final class AtAlertFactory implements SourcePluginFactory
         return new SourceDescription(
             id: AtAlertRequest::SOURCE_ID,
             name: 'AT-Alert',
-            attribution: new Attribution('Warnungen: AT-Alert (BMI, Landeswarnzentralen), veröffentlicht von der RTR', 'https://warnungen.at-alert.at/'),
+            attribution: new Attribution('Warnings: AT-Alert (Federal Ministry of the Interior, state warning centres), published by RTR', 'https://warnungen.at-alert.at/', new License('No licence; RTR imprint', 'https://www.rtr.at/rtr/footer/impressum.de.html')),
             layer: 'warnings',
             scopes: [Scope::AT],
             // The website itself updates every 30 seconds; every minute is enough for the map.

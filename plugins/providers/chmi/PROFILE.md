@@ -7,7 +7,7 @@
 | Format | JSON, static files regenerated every 10 to 30 minutes |
 | Authentication | none |
 | License | CC BY 4.0 |
-| Attribution | "Pegel: ČHMÚ (CC BY 4.0)" |
+| Attribution | "Water levels: ČHMÚ (CC BY 4.0)" |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | every 10 minutes |
 | Volume | about 400 small files |

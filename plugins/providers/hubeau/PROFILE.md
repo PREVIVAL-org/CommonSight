@@ -7,7 +7,7 @@
 | Format | JSON; water levels in mm; times UTC |
 | Authentication | none |
 | License | Licence Ouverte Etalab |
-| Attribution | "Pegel: Hub'Eau (OFB/BRGM, Licence Ouverte Etalab)" |
+| Attribution | "Water levels: Hub'Eau (OFB/BRGM, Licence Ouverte Etalab)" |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | every 5 minutes |
 | Volume | up to about 7,200 rows per band (2026-10-02); limit 20,000 |

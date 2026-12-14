@@ -6,6 +6,7 @@ namespace CommonSight\Plugin\Pegelonline;
 
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -26,7 +27,7 @@ final class PegelonlineFactory implements SourcePluginFactory
         return new SourceDescription(
             id: PegelonlineRequest::SOURCE_ID,
             name: 'PEGELONLINE',
-            attribution: new Attribution('Pegel: WSV · PEGELONLINE', 'https://www.pegelonline.wsv.de/'),
+            attribution: new Attribution('Water levels: WSV · PEGELONLINE', 'https://www.pegelonline.wsv.de/', new License('dl-de/zero-2-0', 'https://www.govdata.de/dl-de/zero-2-0')),
             layer: 'water',
             scopes: [Scope::DE],
             schedule: new SourceSchedule(900),

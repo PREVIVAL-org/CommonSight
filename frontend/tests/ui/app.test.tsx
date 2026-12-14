@@ -206,6 +206,15 @@ describe('App', () => {
     );
     expect(within(dialog).getByText('Österreich · Quellenstatus und Aktualität')).toBeInTheDocument();
     expect(within(dialog).getByText('Datennutzung')).toBeInTheDocument();
+    expect(within(dialog).getByText('Lizenzen')).toBeInTheDocument();
+    expect(within(dialog).getAllByRole('link', { name: 'CC BY 4.0' })[0]).toHaveAttribute(
+      'href',
+      'https://creativecommons.org/licenses/by/4.0/',
+    );
+    expect(within(dialog).getByRole('link', { name: 'ODbL 1.0' })).toHaveAttribute(
+      'href',
+      'https://opendatacommons.org/licenses/odbl/1-0/',
+    );
     expect(within(dialog).getAllByText('Daten ansehen')).toHaveLength(LAYER_IDS.length);
     expect(within(dialog).getByText(/GNU Affero General Public License/)).toBeInTheDocument();
     expect(within(dialog).getByRole('link', { name: 'Quellcode' })).toHaveAttribute(

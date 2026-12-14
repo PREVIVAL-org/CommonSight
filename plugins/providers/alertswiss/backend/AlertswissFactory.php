@@ -7,6 +7,7 @@ namespace CommonSight\Plugin\Alertswiss;
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Geo\GeometryRounding;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -34,7 +35,7 @@ final class AlertswissFactory implements SourcePluginFactory
         return new SourceDescription(
             id: AlertswissRequest::SOURCE_ID,
             name: 'Alertswiss (BABS)',
-            attribution: new Attribution('Warnungen: Alertswiss, Bundesamt für Bevölkerungsschutz BABS', 'https://www.alert.swiss/'),
+            attribution: new Attribution('Warnings – Quelle: www.alert.swiss (Federal Office for Civil Protection FOCP, CC BY-NC-SA 2.5 CH)', 'https://www.alert.swiss/', new License('CC BY-NC-SA 2.5 CH', 'https://creativecommons.org/licenses/by-nc-sa/2.5/ch/')),
             layer: 'warnings',
             scopes: [Scope::CH],
             // The website itself; every two minutes is enough for alerts that mostly stay for days.

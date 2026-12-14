@@ -6,6 +6,7 @@ namespace CommonSight\Plugin\Ehyd;
 
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -28,7 +29,7 @@ final class EhydFactory implements SourcePluginFactory
         return new SourceDescription(
             id: 'ehyd',
             name: 'eHYD',
-            attribution: new Attribution('Pegel: Hydrographie Österreich (BML) · eHYD', 'https://ehyd.gv.at/'),
+            attribution: new Attribution('Water levels – Datenquelle: ehyd.gv.at (CC BY 4.0)', 'https://ehyd.gv.at/', License::ccBy4()),
             layer: 'water',
             scopes: [Scope::AT],
             schedule: new SourceSchedule(900),

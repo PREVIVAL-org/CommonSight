@@ -68,9 +68,15 @@ export interface AttributionEntry {
   url: string;
 }
 
+/** The licence or terms of use data are used under, with a link to their text. */
+export interface LicenseEntry {
+  name: string;
+  url: string;
+}
+
 /** Attributions that do not come from a source: base map, region boundaries, further notes on data use. */
 export interface Attribution {
-  basemap: AttributionEntry;
+  basemap: AttributionEntry & { license: LicenseEntry };
   regions: Record<Country, AttributionEntry & { license: string }>;
   dataUse: (AttributionEntry & { label: string })[];
 }
@@ -83,7 +89,7 @@ export interface SourceInfo {
   /** DE, AT, CH, border or global */
   scopes: string[];
   order: number;
-  attribution: AttributionEntry & { license?: string };
+  attribution: AttributionEntry & { license?: LicenseEntry };
 }
 
 export const COUNTRIES: readonly Country[] = ['DE', 'AT', 'CH'];

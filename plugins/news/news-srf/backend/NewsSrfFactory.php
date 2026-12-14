@@ -12,6 +12,7 @@ use CommonSight\Sdk\News\NewsFeedRequest;
 use CommonSight\Sdk\News\NewsMapper;
 use CommonSight\Sdk\News\NewsTopicClassifier;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -33,7 +34,7 @@ final class NewsSrfFactory implements SourcePluginFactory
         return new SourceDescription(
             id: self::feed()->sourceId,
             name: self::feed()->name,
-            attribution: new Attribution('Nachrichten: SRF News', 'https://www.srf.ch/news'),
+            attribution: new Attribution('News: SRF News', 'https://www.srf.ch/news', new License('SRG SSR terms of use (all rights reserved)', 'https://www.srf.ch/rechtliches-nutzungsbedingungen')),
             layer: 'news',
             scopes: [Scope::Global],
             schedule: new SourceSchedule(60),

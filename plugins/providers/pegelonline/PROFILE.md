@@ -7,7 +7,7 @@
 | Format | JSON, list of stations; coordinates `latitude`/`longitude`; times with offset (Europe/Berlin); water level in cm above gauge zero |
 | Authentication | none |
 | License | to be checked: PEGELONLINE states "Datenlizenz Deutschland – Zero – Version 2.0" for its open data |
-| Attribution | "Pegel: WSV · PEGELONLINE" with link to https://www.pegelonline.wsv.de/ |
+| Attribution | "Water levels: WSV · PEGELONLINE" with link to https://www.pegelonline.wsv.de/ |
 | Terms of use | to be checked (provider contacted, approval assumed); no fetch interval prescribed so far |
 | Update rate | every 15 minutes |
 | Volume | about 650 gauges, response a few 100 KB |

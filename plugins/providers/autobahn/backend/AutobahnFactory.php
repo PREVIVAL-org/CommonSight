@@ -7,6 +7,7 @@ namespace CommonSight\Plugin\Autobahn;
 use CommonSight\Model\Msg;
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -28,7 +29,7 @@ final class AutobahnFactory implements SourcePluginFactory
         return new SourceDescription(
             id: 'autobahn',
             name: 'Autobahn GmbH',
-            attribution: new Attribution('Verkehr: Autobahn GmbH des Bundes', 'https://www.autobahn.de/'),
+            attribution: new Attribution('Traffic: Die Autobahn GmbH des Bundes', 'https://www.autobahn.de/', new License('No licence stated; Autobahn GmbH imprint', 'https://www.autobahn.de/impressum')),
             layer: 'traffic',
             scopes: [Scope::DE],
             schedule: new SourceSchedule(60),

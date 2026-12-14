@@ -6,6 +6,7 @@ namespace CommonSight\Plugin\Paa;
 
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -27,7 +28,7 @@ final class PaaFactory implements SourcePluginFactory
         return new SourceDescription(
             id: 'paa',
             name: 'PAA',
-            attribution: new Attribution('Strahlung: Państwowa Agencja Atomistyki (CC BY 3.0 PL)', 'https://monitoring.paa.gov.pl/'),
+            attribution: new Attribution('Radiation: Państwowa Agencja Atomistyki (CC BY 3.0 PL)', 'https://monitoring.paa.gov.pl/', new License('CC BY 3.0 PL', 'https://creativecommons.org/licenses/by/3.0/pl/')),
             layer: 'radiation',
             scopes: [Scope::Border],
             schedule: new SourceSchedule(3600),

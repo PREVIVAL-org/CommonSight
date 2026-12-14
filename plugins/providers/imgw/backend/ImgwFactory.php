@@ -6,6 +6,7 @@ namespace CommonSight\Plugin\Imgw;
 
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -28,7 +29,7 @@ final class ImgwFactory implements SourcePluginFactory
         return new SourceDescription(
             id: 'imgw',
             name: 'IMGW-PIB',
-            attribution: new Attribution('Pegel: Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy, dane przetworzone (CC BY 4.0)', 'https://danepubliczne.imgw.pl/regulations'),
+            attribution: new Attribution('Water levels: Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane Instytutu Meteorologii i Gospodarki Wodnej – Państwowego Instytutu Badawczego zostały przetworzone.', 'https://danepubliczne.imgw.pl/regulations', new License('IMGW-PIB terms of use', 'https://danepubliczne.imgw.pl/regulations')),
             layer: 'water',
             scopes: [Scope::Border],
             schedule: new SourceSchedule(600),

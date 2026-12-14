@@ -7,7 +7,7 @@
 | Format | GeoJSON (FDSN) |
 | Authentication | none |
 | License | public domain (U.S. government work); to be confirmed in the profile check |
-| Attribution | "Erdbeben: U.S. Geological Survey (USGS)" |
+| Attribution | "Earthquakes – Credit: U.S. Geological Survey": the credit USGS recommends (checked 2026-12-14) |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | every minute |
 | Volume | few events per day in DACH |

@@ -6,6 +6,7 @@ namespace CommonSight\Plugin\BfsOdl;
 
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -29,8 +30,9 @@ final class BfsOdlFactory implements SourcePluginFactory
         return new SourceDescription(
             id: ImisRequest::SOURCE_ID,
             name: 'BfS ODL',
-            // dl-de/by-2-0 asks for the source and the licence (BfS open data terms).
-            attribution: new Attribution('Strahlung: Bundesamt für Strahlenschutz (BfS), ODL (Datenlizenz Deutschland – Namensnennung – 2.0)', 'https://odlinfo.bfs.de/', 'dl-de/by-2-0'),
+            // The source note of the BfS metadata ("Quelle: © Bundesamt für Strahlenschutz"), and the licence: the Geoportal
+            // terms name dl-de/by-2-0 or GeoNutzV per dataset, both ask for the source (checked 2026-12-14).
+            attribution: new Attribution('Radiation – Quelle: © Bundesamt für Strahlenschutz, ODL network (Datenlizenz Deutschland – Namensnennung – 2.0)', 'https://odlinfo.bfs.de/', new License('BfS Geoportal terms (dl-de/by-2-0 or GeoNutzV)', 'https://www.imis.bfs.de/geoportal/resources/sitepolicy.html')),
             layer: 'radiation',
             scopes: [Scope::DE],
             schedule: new SourceSchedule(600),

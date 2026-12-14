@@ -7,6 +7,7 @@ namespace CommonSight\Plugin\Mowas;
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Geo\GeometryRounding;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -39,7 +40,7 @@ final class MowasFactory implements SourcePluginFactory
         return new SourceDescription(
             id: MowasRequest::SOURCE_ID,
             name: 'BBK/NINA',
-            attribution: new Attribution('Warnungen: BBK/NINA (MoWaS, KATWARN, BIWAPP, Polizei, Hochwasserportale)', 'https://warnung.bund.de/'),
+            attribution: new Attribution('Warnings: BBK/NINA (MoWaS, KATWARN, BIWAPP, police, flood portals)', 'https://warnung.bund.de/', new License('NINA imprint: unchanged, with source (§ 5 (2) UrhG)', 'https://warnung.bund.de/impressum')),
             layer: 'warnings',
             scopes: [Scope::DE],
             schedule: new SourceSchedule(60, lane: 'fast'),

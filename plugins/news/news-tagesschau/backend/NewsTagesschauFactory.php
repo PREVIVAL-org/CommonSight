@@ -12,6 +12,7 @@ use CommonSight\Sdk\News\NewsFeedRequest;
 use CommonSight\Sdk\News\NewsMapper;
 use CommonSight\Sdk\News\NewsTopicClassifier;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -33,7 +34,7 @@ final class NewsTagesschauFactory implements SourcePluginFactory
         return new SourceDescription(
             id: self::feed()->sourceId,
             name: self::feed()->name,
-            attribution: new Attribution('Nachrichten: tagesschau.de', 'https://www.tagesschau.de/infoservices/rssfeeds'),
+            attribution: new Attribution('News: tagesschau.de', 'https://www.tagesschau.de/infoservices/rssfeeds', new License('tagesschau.de RSS terms: private, non-commercial use; publication only of content under a CC licence', 'https://www.tagesschau.de/infoservices/rssfeeds')),
             layer: 'news',
             scopes: [Scope::Global],
             schedule: new SourceSchedule(60),

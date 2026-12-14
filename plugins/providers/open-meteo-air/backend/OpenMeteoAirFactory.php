@@ -8,6 +8,7 @@ use CommonSight\Model\Msg;
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Place\CityDirectory;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -28,7 +29,7 @@ final class OpenMeteoAirFactory implements SourcePluginFactory
         return new SourceDescription(
             id: OpenMeteoRequest::SOURCE_ID,
             name: 'CAMS · Open-Meteo',
-            attribution: new Attribution('Luftqualität: Open-Meteo.com (CC BY 4.0) auf Basis von CAMS (Copernicus Atmosphere Monitoring Service)', 'https://open-meteo.com/en/licence'),
+            attribution: new Attribution('Air quality: Open-Meteo.com (CC BY 4.0), based on CAMS European air quality forecasts. Contains modified Copernicus Atmosphere Monitoring Service Information; neither the European Commission nor ECMWF is responsible for any use that may be made of the information it contains.', 'https://open-meteo.com/', new License('CC BY 4.0 (Open-Meteo); CAMS licence', 'https://open-meteo.com/en/licence')),
             layer: 'air',
             scopes: [Scope::DE, Scope::AT, Scope::CH, Scope::Border],
             // Free API: fewer than 10,000 calls a day for all three Open-Meteo sources (PROFILE.md): 126 places every 2 h = 1,512.

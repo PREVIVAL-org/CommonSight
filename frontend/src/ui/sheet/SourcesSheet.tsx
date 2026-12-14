@@ -1,9 +1,9 @@
 /**
  * Detail sheet "Datenquellen & Abdeckung" (data sources & coverage): intervals, status per layer incl. news, and
  * data use (U-40, R-01, R-02, R-05); for "Alle" (all) with merged status and the boundary data of all countries
- * (ADR 0037); license and source code of CommonSight (AGPL-3.0).
+ * (ADR 0037); the licences of the data; license and source code of CommonSight (AGPL-3.0).
  */
-import { attribution, LAYER_IDS, sources } from '../../contract/master-data';
+import { attribution, LAYER_IDS, sources, type LicenseEntry } from '../../contract/master-data';
 import type { LayerStatusView } from '../../domain/views/layer-status-view';
 import { APP_VERSION, LICENSE_URL, REPOSITORY_URL } from '../../version';
 import { useActions, useAppState, useTexts } from '../hooks';
@@ -101,6 +101,48 @@ function DataUse() {
   );
 }
 
+/** One line per licence: what is used under it, linked to its text. */
+function LicenseRow({ label, license }: { label: string; license: LicenseEntry }) {
+  return (
+    <li>
+      <strong>{label}:</strong> <ExternalLink href={license.url}>{license.name}</ExternalLink>
+    </li>
+  );
+}
+
+/** The licences of the data: every source (each once, in the order of the layers), the base map and the region borders. */
+function Licenses() {
+  const t = useTexts();
+  const selected = useAppState((state, selectors) => selectors.selectedCountries(state));
+  const seen = new Set<string>();
+  const licensed = [...sources]
+    .sort((a, b) => LAYER_IDS.indexOf(a.layer) - LAYER_IDS.indexOf(b.layer) || a.order - b.order)
+    .filter(
+      (source) => source.attribution.license !== undefined && !seen.has(source.name) && seen.add(source.name),
+    );
+  return (
+    <section className="sheet-section">
+      <h3>{t.ui('sheet.sources.licenses')}</h3>
+      <p className="muted">{t.ui('sheet.sources.licensesIntro')}</p>
+      <ul className="stack">
+        {licensed.map((source) =>
+          source.attribution.license === undefined ? null : (
+            <LicenseRow key={source.id} label={source.name} license={source.attribution.license} />
+          ),
+        )}
+        <LicenseRow label={t.ui('sheet.sources.basemap')} license={attribution.basemap.license} />
+        {selected.map((country) => (
+          <LicenseRow
+            key={country}
+            label={t.ui('sheet.sources.regionBorders', { country })}
+            license={{ name: attribution.regions[country].license, url: attribution.regions[country].url }}
+          />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 /** License and source code of CommonSight itself (AGPL-3.0, section 13); the only place in the UI for it. */
 function Software() {
   const t = useTexts();
@@ -127,6 +169,7 @@ export function SourcesSheet() {
         ))}
       </ul>
       <DataUse />
+      <Licenses />
       <Software />
     </>
   );

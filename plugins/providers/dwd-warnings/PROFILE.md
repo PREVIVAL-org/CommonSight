@@ -7,7 +7,7 @@
 | Format | GeoJSON; times UTC |
 | Authentication | none |
 | License | to be checked (DWD terms of use, GeoNutzV) |
-| Attribution | "Warnungen: Deutscher Wetterdienst (DWD)" |
+| Attribution | "Warnings – Quelle: Deutscher Wetterdienst (CC BY 4.0)": the DWD template for unchanged data; changed warnings must not carry it (checked 2026-12-14) |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | every minute |
 | Volume | up to 20 MB per page during severe weather (F-08) |

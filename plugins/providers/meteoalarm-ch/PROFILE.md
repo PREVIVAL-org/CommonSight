@@ -7,7 +7,7 @@
 | Format | XML Atom with CAP fields; polygons "lat,lon" pairs |
 | Authentication | none |
 | License | to be checked (MeteoAlarm terms of use) |
-| Attribution | "Warnungen: MeteoSchweiz via MeteoAlarm" |
+| Attribution | "Warnings: MeteoSwiss via MeteoAlarm, www.meteoalarm.org (CC BY 4.0)" with link to meteoalarm.org; the disclaimer on time delays the MeteoAlarm terms require verbatim is in the note of the layer (layer.warnings.note.CH); the card shows the time of the warning (checked 2026-12-14) |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | every minute |
 | Volume | a few dozen entries |

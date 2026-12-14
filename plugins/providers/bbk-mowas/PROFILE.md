@@ -7,7 +7,7 @@
 | Format | JSON list of current messages; areas as GeoJSON; area names and texts as CAP in JSON, one `info` block per language (the German one is `de` or `de-DE`; `de-LS`, plain language, is not taken) |
 | Authentication | none |
 | License | to be checked (BBK terms of use) |
-| Attribution | "Warnungen: BBK/NINA (MoWaS, KATWARN, BIWAPP, Polizei, Hochwasserportale)" |
+| Attribution | "Warnings: BBK/NINA (MoWaS, KATWARN, BIWAPP, police, flood portals)" |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | every minute |
 | Volume | some dozen messages, most of them MoWaS (the other feeds were empty when they were added on 2026-10-04); two detail requests per new message |

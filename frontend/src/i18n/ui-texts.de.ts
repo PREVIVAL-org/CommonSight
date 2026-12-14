@@ -229,6 +229,11 @@ export const uiTextsDe = {
     'Die Daten werden nach den Nutzungsbedingungen der jeweiligen Anbieter verwendet; Rechte an Meldungen und Überschriften liegen bei den Anbietern. Maßgeblich sind die verlinkten Originalmeldungen.',
   'sheet.sources.privacy':
     'Daten und Karte kommen vom eigenen Server dieses Angebots. Beim Anzeigen erhalten keine Drittanbieter Verbindungsdaten.',
+  'sheet.sources.licenses': 'Lizenzen',
+  'sheet.sources.licensesIntro':
+    'Lizenz oder Nutzungsbedingungen, unter denen die Daten verwendet werden. Wo ein Anbieter keine Lizenz nennt, führt der Link zu seinen Bedingungen oder seinem Impressum.',
+  'sheet.sources.basemap': 'Grundkarte',
+  'sheet.sources.regionBorders': 'Regionsgrenzen {country}',
   'sheet.sources.software': 'Software',
   'sheet.sources.license':
     'Diese Lagekarte läuft mit CommonSight {version}, freier Software unter der GNU Affero General Public License, Version 3 (AGPL-3.0). Den vollständigen Quellcode gibt es kostenlos zum Herunterladen.',

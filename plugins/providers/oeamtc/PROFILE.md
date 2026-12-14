@@ -7,7 +7,7 @@
 | Format | XML GeoRSS; `georss:point`/`georss:line` as "lat lon" |
 | Authentication | none |
 | License | to be checked |
-| Attribution | "Verkehr: ÖAMTC" |
+| Attribution | "Traffic: ÖAMTC" |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | every 2 minutes |
 | Volume | several hundred notices |

@@ -7,7 +7,7 @@
 | Format | GeoJSON; dose rate in µSv/h with averaging period; times UTC |
 | Authentication | none |
 | License | to be checked (dl-de/by-2-0 per the BfS open data terms) |
-| Attribution | "Strahlung: Bundesamt für Strahlenschutz (BfS), ODL (Datenlizenz Deutschland – Namensnennung – 2.0)": names the source and the licence, as dl-de/by-2-0 requires (wording to be checked) |
+| Attribution | "Radiation – Quelle: © Bundesamt für Strahlenschutz, ODL network (Datenlizenz Deutschland – Namensnennung – 2.0)": the source note of the BfS metadata and the licence (the Geoportal terms name dl-de/by-2-0 or GeoNutzV per dataset; checked 2026-12-14) |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | every 10 minutes (hourly values) |
 | Volume | at least 1,000 probes expected |

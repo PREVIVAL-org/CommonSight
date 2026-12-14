@@ -7,7 +7,7 @@
 | Format | RSS 2.0 (the reader also accepts RDF and Atom); German |
 | Authentication | none |
 | License | rights with the provider; only headline, link and time are shown |
-| Attribution | "Nachrichten: ORF.at" |
+| Attribution | "News: ORF.at"; licence "ORF.at Open News: free for non-commercial purposes" (rss.orf.at: the feeds are free for non-commercial purposes; checked 2026-12-14) |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | every minute |
 | Volume | some dozen entries |

@@ -51,6 +51,9 @@ final class PluginCheck
     {
         $description = $factory->describe();
         $problems = is_file($dir . '/PROFILE.md') ? [] : ['PROFILE.md missing'];
+        if ($description->attribution->license === null) {
+            $problems[] = 'attribution without licence or terms of use';
+        }
         foreach ($description->scopes as $scope) {
             $cassette = Cassette::read($dir . '/tests/responses/' . $scope->value);
             if ($cassette === null) {

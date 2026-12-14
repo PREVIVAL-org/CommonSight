@@ -7,7 +7,7 @@
 | Format | JSON; dose rate in nSv/h (converted to µSv/h); probes without positions |
 | Authentication | none |
 | License | to be checked |
-| Attribution | "Strahlung: Strahlenfrühwarnsystem, BMLUK / Umweltbundesamt" |
+| Attribution | "Radiation: Radiation early warning system, BMLUK / Umweltbundesamt" |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | hourly |
 | Volume | about 110 probes |

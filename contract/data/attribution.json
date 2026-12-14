@@ -1,7 +1,8 @@
 {
   "basemap": {
     "text": "© OpenStreetMap-Mitwirkende (ODbL) · Protomaps",
-    "url": "https://www.openstreetmap.org/copyright"
+    "url": "https://www.openstreetmap.org/copyright",
+    "license": { "name": "ODbL 1.0", "url": "https://opendatacommons.org/licenses/odbl/1-0/" }
   },
   "regions": {
     "DE": { "text": "Regionsgrenzen © BKG (2021), geoBoundaries · dl-de/by-2-0", "url": "https://www.govdata.de/dl-de/by-2-0", "license": "dl-de/by-2-0" },

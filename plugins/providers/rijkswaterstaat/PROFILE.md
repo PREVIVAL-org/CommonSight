@@ -7,7 +7,7 @@
 | Format | JSON; water levels in cm above NAP |
 | Authentication | none |
 | License | CC0 |
-| Attribution | "Pegel: Rijkswaterstaat (CC0)" |
+| Attribution | "Water levels – Bron: Rijkswaterstaat (CC0)": the credit Rijkswaterstaat asks for (checked 2026-12-14) |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | every 10 minutes |
 | Volume | about 300 locations |

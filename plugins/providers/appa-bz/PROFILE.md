@@ -7,7 +7,7 @@
 | Format | JSON |
 | Authentication | none |
 | License | CC0 |
-| Attribution | "Strahlung: Umweltagentur Südtirol (CC0)" |
+| Attribution | "Radiation: Environment Agency of South Tyrol (CC0)" |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | hourly |
 | Volume | six gamma probes |

@@ -11,6 +11,7 @@ use CommonSight\Sdk\Geo\AustriaLambertProjection;
 use CommonSight\Sdk\Geo\InteriorPoint;
 use CommonSight\Sdk\Geo\ScanlineIntervals;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -45,7 +46,7 @@ final class GeoSphereFactory implements SourcePluginFactory
         return new SourceDescription(
             id: GeoSphereStatusRequest::SOURCE_ID,
             name: 'GeoSphere Austria',
-            attribution: new Attribution('Warnungen: GeoSphere Austria, CC BY 4.0; Gebietsgrundlage: Statistik Austria', 'https://warnungen.zamg.at/'),
+            attribution: new Attribution('Warnings – Datenquelle: GeoSphere Austria - https://data.hub.geosphere.at (CC BY 4.0); municipality boundaries – Datenquelle: Statistik Austria — data.statistik.gv.at (CC BY 4.0)', 'https://data.hub.geosphere.at/en/dataset/warnungen-v1', License::ccBy4()),
             layer: 'warnings',
             scopes: [Scope::AT],
             schedule: new SourceSchedule(60, lane: 'fast'),

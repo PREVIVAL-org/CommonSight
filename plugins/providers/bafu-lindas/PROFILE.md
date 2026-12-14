@@ -7,7 +7,7 @@
 | Format | SPARQL result bindings; water level in "m ü. M." or discharge |
 | Authentication | none |
 | License | to be checked (opendata.swiss terms) |
-| Attribution | "Pegel: Bundesamt für Umwelt BAFU · LINDAS" |
+| Attribution | "Water levels: Federal Office for the Environment FOEN · LINDAS" |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | every 10 minutes |
 | Volume | about 230 stations |

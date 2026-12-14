@@ -6,8 +6,8 @@
 | Endpoint | `GET https://danepubliczne.imgw.pl/api/data/hydro/` |
 | Format | JSON, numbers as text; measuring times in UTC without zone suffix (checked 2026-10-02 and 2026-10-03: at 20:28 UTC the newest of 913 stations read 20:00) |
 | Authentication | none |
-| License | CC BY 4.0 (https://danepubliczne.imgw.pl/regulations) |
-| Attribution | "Pegel: Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy, dane przetworzone (CC BY 4.0)" (the Polish sentence verbatim as the terms require; prefix and license added) |
+| License | no Creative Commons licence: the terms of the portal (https://danepubliczne.imgw.pl/regulations) are an offer under the Polish law on the reuse of public sector information; free use for private purposes, for high-value data for any purpose; whether these data count as high-value is not stated (checked 2026-12-14) |
+| Attribution | "Water levels: Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane Instytutu Meteorologii i Gospodarki Wodnej – Państwowego Instytutu Badawczego zostały przetworzone." (both sentences verbatim as § 5 (3) and (4) of the terms require; checked 2026-12-14) |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | every 10 minutes |
 | Volume | about 900 stations in one response |

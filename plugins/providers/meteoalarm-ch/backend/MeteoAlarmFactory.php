@@ -6,6 +6,7 @@ namespace CommonSight\Plugin\MeteoAlarm;
 
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -38,7 +39,7 @@ final class MeteoAlarmFactory implements SourcePluginFactory
         return new SourceDescription(
             id: MeteoAlarmRequest::SOURCE_ID,
             name: 'MeteoAlarm',
-            attribution: new Attribution('Warnungen: MeteoSchweiz via MeteoAlarm', 'https://meteoalarm.org/'),
+            attribution: new Attribution('Warnings: MeteoSwiss via MeteoAlarm, www.meteoalarm.org (CC BY 4.0)', 'https://www.meteoalarm.org/', new License('MeteoAlarm terms (CC BY 4.0 with conditions)', 'https://meteoalarm.org/en/live/page/terms-and-conditions')),
             layer: 'warnings',
             scopes: [Scope::CH],
             schedule: new SourceSchedule(60, lane: 'fast'),

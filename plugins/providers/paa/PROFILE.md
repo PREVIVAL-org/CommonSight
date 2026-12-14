@@ -7,7 +7,7 @@
 | Format | GeoJSON, one row per station and hour; times in UTC; no station id, the station name identifies it |
 | Authentication | none |
 | License | CC BY 3.0 PL |
-| Attribution | "Strahlung: Państwowa Agencja Atomistyki (CC BY 3.0 PL)" |
+| Attribution | "Radiation: Państwowa Agencja Atomistyki (CC BY 3.0 PL)" |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | hourly |
 | Volume | about 60 stations reporting within a day, about 1,300 rows (400 KB); the newest row per station counts |

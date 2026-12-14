@@ -6,6 +6,7 @@ namespace CommonSight\Plugin\NazNadam;
 
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -31,7 +32,7 @@ final class NazNadamFactory implements SourcePluginFactory
         return new SourceDescription(
             id: NazNadamRequest::SOURCE_ID,
             name: 'NADAM',
-            attribution: new Attribution('Strahlung: Nationale Alarmzentrale NAZ (NADAM)', 'https://www.naz.ch/'),
+            attribution: new Attribution('Radiation: National Emergency Operations Centre NEOC (NADAM)', 'https://www.naz.ch/', new License('No licence; legal notice of the federal administration', 'https://www.admin.ch/gov/de/start/rechtliches.html')),
             layer: 'radiation',
             scopes: [Scope::CH],
             schedule: new SourceSchedule(3600),

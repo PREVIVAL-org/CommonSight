@@ -8,6 +8,7 @@ use CommonSight\Model\Msg;
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Place\CityDirectory;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -28,7 +29,7 @@ final class OpenMeteoWeatherFactory implements SourcePluginFactory
         return new SourceDescription(
             id: OpenMeteoRequest::SOURCE_ID,
             name: 'Open-Meteo',
-            attribution: new Attribution('Wetter: Open-Meteo.com (CC BY 4.0)', 'https://open-meteo.com/en/licence'),
+            attribution: new Attribution('Weather: Open-Meteo.com (CC BY 4.0)', 'https://open-meteo.com/', License::ccBy4()),
             layer: 'weather',
             scopes: [Scope::DE, Scope::AT, Scope::CH, Scope::Border],
             // Free API: fewer than 10,000 calls a day, every place counts (PROFILE.md): 126 places every 30 min = 6,048.

@@ -7,7 +7,7 @@
 | Format | HTML fragment, ISO-8859-1: a table with one row per hour of the last two to three days (start of the hour in UTC, dose rate in nSv/h, precipitation, remarks); converted to µSv/h, time = end of the hour |
 | Authentication | none |
 | License | to be checked |
-| Attribution | "Strahlung: Nationale Alarmzentrale NAZ (NADAM)" |
+| Attribution | "Radiation: National Emergency Operations Centre NEOC (NADAM)" |
 | Terms of use | to be checked (no statement found on the site, 2026-12-12; ask the NAZ) |
 | Update rate | hourly means, but the files are not rewritten every hour: on 2026-12-12 (a Saturday) the files written at 08:00 UTC were still unchanged at 11:26 UTC. Fetched hourly; the rhythm of the NAZ is not known |
 | Volume | 75 probes, one file of about 6 KB each |

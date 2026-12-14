@@ -8,6 +8,7 @@ use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Geo\GeometryRounding;
 use CommonSight\Sdk\Plugin\Attribution;
 use CommonSight\Sdk\Plugin\HttpBudget;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -33,7 +34,7 @@ final class DwdFactory implements SourcePluginFactory
         return new SourceDescription(
             id: 'dwd-warnings',
             name: 'DWD',
-            attribution: new Attribution('Warnungen: Deutscher Wetterdienst (DWD)', 'https://www.dwd.de/'),
+            attribution: new Attribution('Warnings – Quelle: Deutscher Wetterdienst (CC BY 4.0)', 'https://www.dwd.de/', License::ccBy4()),
             layer: 'warnings',
             scopes: [Scope::DE],
             schedule: new SourceSchedule(60, lane: 'fast'),

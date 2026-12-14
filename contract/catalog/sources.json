@@ -11,8 +11,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Luftqualität: Open-Meteo.com (CC BY 4.0) auf Basis von CAMS (Copernicus Atmosphere Monitoring Service)",
-      "url": "https://open-meteo.com/en/licence"
+      "text": "Air quality: Open-Meteo.com (CC BY 4.0), based on CAMS European air quality forecasts. Contains modified Copernicus Atmosphere Monitoring Service Information; neither the European Commission nor ECMWF is responsible for any use that may be made of the information it contains.",
+      "url": "https://open-meteo.com/",
+      "license": {
+        "name": "CC BY 4.0 (Open-Meteo); CAMS licence",
+        "url": "https://open-meteo.com/en/licence"
+      }
     }
   },
   {
@@ -27,8 +31,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Erdbeben: U.S. Geological Survey (USGS)",
-      "url": "https://earthquake.usgs.gov/"
+      "text": "Earthquakes – Credit: U.S. Geological Survey",
+      "url": "https://earthquake.usgs.gov/",
+      "license": {
+        "name": "Public domain (U.S. government)",
+        "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+      }
     }
   },
   {
@@ -40,8 +48,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Nachrichten: tagesschau.de",
-      "url": "https://www.tagesschau.de/infoservices/rssfeeds"
+      "text": "News: tagesschau.de",
+      "url": "https://www.tagesschau.de/infoservices/rssfeeds",
+      "license": {
+        "name": "tagesschau.de RSS terms: private, non-commercial use; publication only of content under a CC licence",
+        "url": "https://www.tagesschau.de/infoservices/rssfeeds"
+      }
     }
   },
   {
@@ -53,8 +65,12 @@
     ],
     "order": 20,
     "attribution": {
-      "text": "Nachrichten: ORF.at",
-      "url": "https://orf.at/"
+      "text": "News: ORF.at",
+      "url": "https://orf.at/",
+      "license": {
+        "name": "ORF.at Open News: free for non-commercial purposes",
+        "url": "https://rss.orf.at/"
+      }
     }
   },
   {
@@ -66,8 +82,12 @@
     ],
     "order": 30,
     "attribution": {
-      "text": "Nachrichten: SRF News",
-      "url": "https://www.srf.ch/news"
+      "text": "News: SRF News",
+      "url": "https://www.srf.ch/news",
+      "license": {
+        "name": "SRG SSR terms of use (all rights reserved)",
+        "url": "https://www.srf.ch/rechtliches-nutzungsbedingungen"
+      }
     }
   },
   {
@@ -82,8 +102,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Pollenflug: Open-Meteo.com (CC BY 4.0) auf Basis von CAMS (Copernicus Atmosphere Monitoring Service)",
-      "url": "https://open-meteo.com/en/licence"
+      "text": "Pollen: Open-Meteo.com (CC BY 4.0), based on CAMS European air quality forecasts. Contains modified Copernicus Atmosphere Monitoring Service Information; neither the European Commission nor ECMWF is responsible for any use that may be made of the information it contains.",
+      "url": "https://open-meteo.com/",
+      "license": {
+        "name": "CC BY 4.0 (Open-Meteo); CAMS licence",
+        "url": "https://open-meteo.com/en/licence"
+      }
     }
   },
   {
@@ -95,9 +119,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Strahlung: Bundesamt für Strahlenschutz (BfS), ODL (Datenlizenz Deutschland – Namensnennung – 2.0)",
+      "text": "Radiation – Quelle: © Bundesamt für Strahlenschutz, ODL network (Datenlizenz Deutschland – Namensnennung – 2.0)",
       "url": "https://odlinfo.bfs.de/",
-      "license": "dl-de/by-2-0"
+      "license": {
+        "name": "BfS Geoportal terms (dl-de/by-2-0 or GeoNutzV)",
+        "url": "https://www.imis.bfs.de/geoportal/resources/sitepolicy.html"
+      }
     }
   },
   {
@@ -109,8 +136,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Strahlung: Nationale Alarmzentrale NAZ (NADAM)",
-      "url": "https://www.naz.ch/"
+      "text": "Radiation: National Emergency Operations Centre NEOC (NADAM)",
+      "url": "https://www.naz.ch/",
+      "license": {
+        "name": "No licence; legal notice of the federal administration",
+        "url": "https://www.admin.ch/gov/de/start/rechtliches.html"
+      }
     }
   },
   {
@@ -122,8 +153,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Strahlung: Państwowa Agencja Atomistyki (CC BY 3.0 PL)",
-      "url": "https://monitoring.paa.gov.pl/"
+      "text": "Radiation: Państwowa Agencja Atomistyki (CC BY 3.0 PL)",
+      "url": "https://monitoring.paa.gov.pl/",
+      "license": {
+        "name": "CC BY 3.0 PL",
+        "url": "https://creativecommons.org/licenses/by/3.0/pl/"
+      }
     }
   },
   {
@@ -135,8 +170,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Strahlung: Strahlenfrühwarnsystem, BMLUK / Umweltbundesamt",
-      "url": "https://mb.strahlenschutz.gv.at/"
+      "text": "Radiation: Radiation early warning system, BMLUK / Umweltbundesamt",
+      "url": "https://mb.strahlenschutz.gv.at/",
+      "license": {
+        "name": "No licence stated; BMLUK imprint",
+        "url": "https://www.bmluk.gv.at/impressum.html"
+      }
     }
   },
   {
@@ -148,8 +187,12 @@
     ],
     "order": 20,
     "attribution": {
-      "text": "Strahlung: Umweltagentur Südtirol (CC0)",
-      "url": "https://dati.retecivica.bz.it/"
+      "text": "Radiation: Environment Agency of South Tyrol (CC0)",
+      "url": "https://dati.retecivica.bz.it/",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
     }
   },
   {
@@ -161,8 +204,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Weltraumwetter: NOAA SWPC",
-      "url": "https://www.swpc.noaa.gov/"
+      "text": "Space weather: NOAA SWPC",
+      "url": "https://www.swpc.noaa.gov/",
+      "license": {
+        "name": "Public domain (U.S. government)",
+        "url": "https://www.weather.gov/disclaimer"
+      }
     }
   },
   {
@@ -174,8 +221,12 @@
     ],
     "order": 20,
     "attribution": {
-      "text": "Weltraumwetter: NOAA SWPC",
-      "url": "https://www.swpc.noaa.gov/"
+      "text": "Space weather: NOAA SWPC",
+      "url": "https://www.swpc.noaa.gov/",
+      "license": {
+        "name": "Public domain (U.S. government)",
+        "url": "https://www.weather.gov/disclaimer"
+      }
     }
   },
   {
@@ -187,8 +238,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Verkehr: Autobahn GmbH des Bundes",
-      "url": "https://www.autobahn.de/"
+      "text": "Traffic: Die Autobahn GmbH des Bundes",
+      "url": "https://www.autobahn.de/",
+      "license": {
+        "name": "No licence stated; Autobahn GmbH imprint",
+        "url": "https://www.autobahn.de/impressum"
+      }
     }
   },
   {
@@ -200,8 +255,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Verkehr: ÖAMTC",
-      "url": "https://www.oeamtc.at/verkehrsservice/"
+      "text": "Traffic: ÖAMTC",
+      "url": "https://www.oeamtc.at/verkehrsservice/",
+      "license": {
+        "name": "ÖAMTC terms of use (all rights reserved)",
+        "url": "https://www.oeamtc.at/mitgliedschaft/nutzungsbedingungen-fuer-services-der-oeamtc-websites-16186856"
+      }
     }
   },
   {
@@ -213,8 +272,12 @@
     ],
     "order": 5,
     "attribution": {
-      "text": "Warnungen: AT-Alert (BMI, Landeswarnzentralen), veröffentlicht von der RTR",
-      "url": "https://warnungen.at-alert.at/"
+      "text": "Warnings: AT-Alert (Federal Ministry of the Interior, state warning centres), published by RTR",
+      "url": "https://warnungen.at-alert.at/",
+      "license": {
+        "name": "No licence; RTR imprint",
+        "url": "https://www.rtr.at/rtr/footer/impressum.de.html"
+      }
     }
   },
   {
@@ -226,8 +289,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Warnungen: BBK/NINA (MoWaS, KATWARN, BIWAPP, Polizei, Hochwasserportale)",
-      "url": "https://warnung.bund.de/"
+      "text": "Warnings: BBK/NINA (MoWaS, KATWARN, BIWAPP, police, flood portals)",
+      "url": "https://warnung.bund.de/",
+      "license": {
+        "name": "NINA imprint: unchanged, with source (§ 5 (2) UrhG)",
+        "url": "https://warnung.bund.de/impressum"
+      }
     }
   },
   {
@@ -239,8 +306,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Warnungen: GeoSphere Austria, CC BY 4.0; Gebietsgrundlage: Statistik Austria",
-      "url": "https://warnungen.zamg.at/"
+      "text": "Warnings – Datenquelle: GeoSphere Austria - https://data.hub.geosphere.at (CC BY 4.0); municipality boundaries – Datenquelle: Statistik Austria — data.statistik.gv.at (CC BY 4.0)",
+      "url": "https://data.hub.geosphere.at/en/dataset/warnungen-v1",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
     }
   },
   {
@@ -252,8 +323,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Warnungen: MeteoSchweiz via MeteoAlarm",
-      "url": "https://meteoalarm.org/"
+      "text": "Warnings: MeteoSwiss via MeteoAlarm, www.meteoalarm.org (CC BY 4.0)",
+      "url": "https://www.meteoalarm.org/",
+      "license": {
+        "name": "MeteoAlarm terms (CC BY 4.0 with conditions)",
+        "url": "https://meteoalarm.org/en/live/page/terms-and-conditions"
+      }
     }
   },
   {
@@ -265,8 +340,12 @@
     ],
     "order": 20,
     "attribution": {
-      "text": "Warnungen: Alertswiss, Bundesamt für Bevölkerungsschutz BABS",
-      "url": "https://www.alert.swiss/"
+      "text": "Warnings – Quelle: www.alert.swiss (Federal Office for Civil Protection FOCP, CC BY-NC-SA 2.5 CH)",
+      "url": "https://www.alert.swiss/",
+      "license": {
+        "name": "CC BY-NC-SA 2.5 CH",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/2.5/ch/"
+      }
     }
   },
   {
@@ -278,8 +357,12 @@
     ],
     "order": 20,
     "attribution": {
-      "text": "Warnungen: Deutscher Wetterdienst (DWD)",
-      "url": "https://www.dwd.de/"
+      "text": "Warnings – Quelle: Deutscher Wetterdienst (CC BY 4.0)",
+      "url": "https://www.dwd.de/",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
     }
   },
   {
@@ -291,8 +374,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Pegel: Bundesamt für Umwelt BAFU · LINDAS",
-      "url": "https://www.hydrodaten.admin.ch/"
+      "text": "Water levels: Federal Office for the Environment FOEN · LINDAS",
+      "url": "https://www.hydrodaten.admin.ch/",
+      "license": {
+        "name": "opendata.swiss: open use",
+        "url": "https://opendata.swiss/en/terms-of-use"
+      }
     }
   },
   {
@@ -304,8 +391,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Pegel: Hydrographie Österreich (BML) · eHYD",
-      "url": "https://ehyd.gv.at/"
+      "text": "Water levels – Datenquelle: ehyd.gv.at (CC BY 4.0)",
+      "url": "https://ehyd.gv.at/",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
     }
   },
   {
@@ -317,8 +408,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Pegel: Hub'Eau (OFB/BRGM, Licence Ouverte Etalab)",
-      "url": "https://hubeau.eaufrance.fr/page/api-hydrometrie"
+      "text": "Water levels: Hub'Eau (OFB/BRGM, Licence Ouverte Etalab)",
+      "url": "https://hubeau.eaufrance.fr/page/api-hydrometrie",
+      "license": {
+        "name": "Licence Ouverte 2.0 (Etalab)",
+        "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence"
+      }
     }
   },
   {
@@ -330,8 +425,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Pegel: WSV · PEGELONLINE",
-      "url": "https://www.pegelonline.wsv.de/"
+      "text": "Water levels: WSV · PEGELONLINE",
+      "url": "https://www.pegelonline.wsv.de/",
+      "license": {
+        "name": "dl-de/zero-2-0",
+        "url": "https://www.govdata.de/dl-de/zero-2-0"
+      }
     }
   },
   {
@@ -343,8 +442,12 @@
     ],
     "order": 20,
     "attribution": {
-      "text": "Pegel: Rijkswaterstaat (CC0)",
-      "url": "https://rijkswaterstaatdata.nl/waterdata/"
+      "text": "Water levels – Bron: Rijkswaterstaat (CC0)",
+      "url": "https://rijkswaterstaatdata.nl/waterdata/",
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
     }
   },
   {
@@ -356,8 +459,12 @@
     ],
     "order": 30,
     "attribution": {
-      "text": "Pegel: ČHMÚ (CC BY 4.0)",
-      "url": "https://opendata.chmi.cz/"
+      "text": "Water levels: ČHMÚ (CC BY 4.0)",
+      "url": "https://opendata.chmi.cz/",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
     }
   },
   {
@@ -369,8 +476,12 @@
     ],
     "order": 40,
     "attribution": {
-      "text": "Pegel: Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy, dane przetworzone (CC BY 4.0)",
-      "url": "https://danepubliczne.imgw.pl/regulations"
+      "text": "Water levels: Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane Instytutu Meteorologii i Gospodarki Wodnej – Państwowego Instytutu Badawczego zostały przetworzone.",
+      "url": "https://danepubliczne.imgw.pl/regulations",
+      "license": {
+        "name": "IMGW-PIB terms of use",
+        "url": "https://danepubliczne.imgw.pl/regulations"
+      }
     }
   },
   {
@@ -385,8 +496,12 @@
     ],
     "order": 10,
     "attribution": {
-      "text": "Wetter: Open-Meteo.com (CC BY 4.0)",
-      "url": "https://open-meteo.com/en/licence"
+      "text": "Weather: Open-Meteo.com (CC BY 4.0)",
+      "url": "https://open-meteo.com/",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      }
     }
   }
 ]

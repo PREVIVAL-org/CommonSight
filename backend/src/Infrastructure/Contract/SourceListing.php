@@ -15,7 +15,7 @@ final class SourceListing
 {
     /**
      * @param list<SourceDescription> $descriptions
-     * @return list<array{id: string, name: string, layer: string, scopes: list<string>, order: int, attribution: array{text: string, url: string, license?: string}}>
+     * @return list<array{id: string, name: string, layer: string, scopes: list<string>, order: int, attribution: array{text: string, url: string, license?: array{name: string, url: string}}}>
      *         by layer, then rank, then id
      */
     public function list(array $descriptions): array
@@ -29,7 +29,7 @@ final class SourceListing
             'scopes' => array_map(static fn(Scope $scope): string => $scope->value, $d->scopes),
             'order' => $d->order,
             'attribution' => ['text' => $d->attribution->text, 'url' => $d->attribution->url]
-                + ($d->attribution->license === null ? [] : ['license' => $d->attribution->license]),
+                + ($d->attribution->license === null ? [] : ['license' => ['name' => $d->attribution->license->name, 'url' => $d->attribution->license->url]]),
         ], $descriptions);
     }
 }

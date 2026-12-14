@@ -30,11 +30,12 @@ final class PluginContractTest extends TestCase
     {
         $problems = (new PluginCheck())->problems(Fixtures::backendDir() . '/tests/Fixtures/plugins-broken')['broken'] ?? [];
 
-        self::assertCount(4, $problems, implode("\n", $problems));
+        self::assertCount(5, $problems, implode("\n", $problems));
         self::assertSame('PROFILE.md missing', $problems[0]);
-        self::assertStringStartsWith('AT: item broken:1 violates the schema:', $problems[1]);
-        self::assertStringContainsString('/quantity', $problems[1], 'the quantity snowDepth, which no catalog knows');
-        self::assertSame('AT: item broken:1: text key without text: source.broken.unknown', $problems[2]);
-        self::assertSame('CH: no recording in tests/responses/CH/', $problems[3]);
+        self::assertSame('attribution without licence or terms of use', $problems[1]);
+        self::assertStringStartsWith('AT: item broken:1 violates the schema:', $problems[2]);
+        self::assertStringContainsString('/quantity', $problems[2], 'the quantity snowDepth, which no catalog knows');
+        self::assertSame('AT: item broken:1: text key without text: source.broken.unknown', $problems[3]);
+        self::assertSame('CH: no recording in tests/responses/CH/', $problems[4]);
     }
 }

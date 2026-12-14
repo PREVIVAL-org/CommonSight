@@ -6,6 +6,7 @@ namespace CommonSight\Plugin\Usgs;
 
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -28,7 +29,7 @@ final class UsgsFactory implements SourcePluginFactory
         return new SourceDescription(
             id: 'usgs',
             name: 'USGS',
-            attribution: new Attribution('Erdbeben: U.S. Geological Survey (USGS)', 'https://earthquake.usgs.gov/'),
+            attribution: new Attribution('Earthquakes – Credit: U.S. Geological Survey', 'https://earthquake.usgs.gov/', new License('Public domain (U.S. government)', 'https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits')),
             layer: 'nature',
             scopes: [Scope::DE, Scope::AT, Scope::CH, Scope::Border],
             schedule: new SourceSchedule(60),

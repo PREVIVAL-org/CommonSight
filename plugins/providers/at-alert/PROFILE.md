@@ -7,7 +7,7 @@
 | Format | JSON `{"json": {"totalCount", "alerts": [...]}}`; per warning `consolidation_identifier`, `alert_level`, `title`, `info_description` (plain text, German and English), `description` (HTML), `info_area_description`, `sender` (code of the warning centre, e.g. `LszB`), `sent`, `info_expires`, `begin_date`, `end_date` (ISO with offset), `geometries` (GeoJSON multipolygons, lon/lat), `matched_polygons` (states and districts with name) |
 | Authentication | none |
 | License | to be checked (RTR, BMI) |
-| Attribution | "Warnungen: AT-Alert (BMI, Landeswarnzentralen), veröffentlicht von der RTR" |
+| Attribution | "Warnings: AT-Alert (Federal Ministry of the Interior, state warning centres), published by RTR" |
 | Terms of use | to be checked: the data call is not offered as an interface. Fetched every minute (the website itself every 30 seconds), one request per run |
 | Update rate | as warnings are sent; most last minutes to hours |
 | Volume | usually none; at the yearly Zivilschutz-Probealarm about 20 (one per warning centre) |

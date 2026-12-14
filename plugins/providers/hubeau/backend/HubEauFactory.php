@@ -7,6 +7,7 @@ namespace CommonSight\Plugin\HubEau;
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
 use CommonSight\Sdk\Plugin\HttpBudget;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -31,7 +32,7 @@ final class HubEauFactory implements SourcePluginFactory
         return new SourceDescription(
             id: 'hubeau',
             name: 'Hub\'Eau',
-            attribution: new Attribution('Pegel: Hub\'Eau (OFB/BRGM, Licence Ouverte Etalab)', 'https://hubeau.eaufrance.fr/page/api-hydrometrie'),
+            attribution: new Attribution('Water levels: Hub\'Eau (OFB/BRGM, Licence Ouverte Etalab)', 'https://hubeau.eaufrance.fr/page/api-hydrometrie', new License('Licence Ouverte 2.0 (Etalab)', 'https://www.etalab.gouv.fr/licence-ouverte-open-licence')),
             layer: 'water',
             scopes: [Scope::Border],
             schedule: new SourceSchedule(300),

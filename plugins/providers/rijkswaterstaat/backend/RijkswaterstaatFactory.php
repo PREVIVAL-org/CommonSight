@@ -6,6 +6,7 @@ namespace CommonSight\Plugin\Rijkswaterstaat;
 
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -30,7 +31,7 @@ final class RijkswaterstaatFactory implements SourcePluginFactory
         return new SourceDescription(
             id: 'rijkswaterstaat',
             name: 'Rijkswaterstaat',
-            attribution: new Attribution('Pegel: Rijkswaterstaat (CC0)', 'https://rijkswaterstaatdata.nl/waterdata/'),
+            attribution: new Attribution('Water levels – Bron: Rijkswaterstaat (CC0)', 'https://rijkswaterstaatdata.nl/waterdata/', License::cc0()),
             layer: 'water',
             scopes: [Scope::Border],
             schedule: new SourceSchedule(600),

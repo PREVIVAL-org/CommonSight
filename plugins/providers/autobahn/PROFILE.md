@@ -8,7 +8,7 @@
 | Format | JSON, one list under the name of the service; coordinates "lat,lon" as text; kind as English codes (`display_type`, `abnormalTrafficType`), mapped to German words |
 | Authentication | none |
 | License | to be checked |
-| Attribution | "Verkehr: Autobahn GmbH des Bundes" |
+| Attribution | "Traffic: Die Autobahn GmbH des Bundes" |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | every minute |
 | Volume | 36 requests per run; warnings and closures small, roadworks up to 0.8 MB (A7; with all long-term sites, filtered by the parser) |

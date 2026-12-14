@@ -6,6 +6,7 @@ namespace CommonSight\Tests\Fixtures\Plugins\Example;
 
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -21,7 +22,7 @@ final class ExampleFactory implements SourcePluginFactory
         return new SourceDescription(
             id: 'example',
             name: 'Beispielwetter',
-            attribution: new Attribution('Daten: Beispielwetter', 'https://api.example.org/'),
+            attribution: new Attribution('Daten: Beispielwetter', 'https://api.example.org/', License::cc0()),
             layer: 'weather',
             scopes: [Scope::AT],
             schedule: new SourceSchedule(3600),

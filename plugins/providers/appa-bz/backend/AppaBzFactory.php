@@ -6,6 +6,7 @@ namespace CommonSight\Plugin\AppaBz;
 
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -29,7 +30,7 @@ final class AppaBzFactory implements SourcePluginFactory
         return new SourceDescription(
             id: 'appa-bz',
             name: 'Umweltagentur Südtirol',
-            attribution: new Attribution('Strahlung: Umweltagentur Südtirol (CC0)', 'https://dati.retecivica.bz.it/'),
+            attribution: new Attribution('Radiation: Environment Agency of South Tyrol (CC0)', 'https://dati.retecivica.bz.it/', License::cc0()),
             layer: 'radiation',
             scopes: [Scope::Border],
             schedule: new SourceSchedule(3600),

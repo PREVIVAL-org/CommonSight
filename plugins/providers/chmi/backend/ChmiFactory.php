@@ -6,6 +6,7 @@ namespace CommonSight\Plugin\Chmi;
 
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -29,7 +30,7 @@ final class ChmiFactory implements SourcePluginFactory
         return new SourceDescription(
             id: 'chmi',
             name: 'ČHMÚ',
-            attribution: new Attribution('Pegel: ČHMÚ (CC BY 4.0)', 'https://opendata.chmi.cz/'),
+            attribution: new Attribution('Water levels: ČHMÚ (CC BY 4.0)', 'https://opendata.chmi.cz/', License::ccBy4()),
             layer: 'water',
             scopes: [Scope::Border],
             schedule: new SourceSchedule(600),

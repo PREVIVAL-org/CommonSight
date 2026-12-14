@@ -6,6 +6,7 @@ namespace CommonSight\Plugin\Lindas;
 
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -26,7 +27,7 @@ final class LindasFactory implements SourcePluginFactory
         return new SourceDescription(
             id: 'bafu-lindas',
             name: 'BAFU/LINDAS',
-            attribution: new Attribution('Pegel: Bundesamt für Umwelt BAFU · LINDAS', 'https://www.hydrodaten.admin.ch/'),
+            attribution: new Attribution('Water levels: Federal Office for the Environment FOEN · LINDAS', 'https://www.hydrodaten.admin.ch/', new License('opendata.swiss: open use', 'https://opendata.swiss/en/terms-of-use')),
             layer: 'water',
             scopes: [Scope::CH],
             schedule: new SourceSchedule(600),

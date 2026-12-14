@@ -7,7 +7,7 @@
 | Format | GeoJSON in the Austrian Lambert projection (EPSG:31287), municipality codes (GKZ); times as Unix timestamps |
 | Authentication | none |
 | License | CC BY 4.0 |
-| Attribution | "Warnungen: GeoSphere Austria, CC BY 4.0; Gebietsgrundlage: Statistik Austria" |
+| Attribution | "Warnings – Datenquelle: GeoSphere Austria - https://data.hub.geosphere.at (CC BY 4.0); municipality boundaries – Datenquelle: Statistik Austria — data.statistik.gv.at (CC BY 4.0)": the wording the legal notices of the GeoSphere Data Hub and of Statistik Austria prescribe (checked 2026-12-14) |
 | Terms of use | to be checked (provider contacted, approval assumed) |
 | Update rate | every minute |
 | Volume | some dozen warnings; one detail request per new warning |

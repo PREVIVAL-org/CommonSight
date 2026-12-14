@@ -6,6 +6,7 @@ namespace CommonSight\Tests\Sdk;
 
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\Secrets;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourceOutcome;
@@ -59,7 +60,7 @@ final class PluginContractTest extends TestCase
 
     public function testAttributionNeedsTextAndHttpLink(): void
     {
-        self::assertSame('CC BY 4.0', (new Attribution('Daten: GeoSphere Austria', 'https://geosphere.at/', 'CC BY 4.0'))->license);
+        self::assertSame('CC BY 4.0', (new Attribution('Daten: GeoSphere Austria', 'https://geosphere.at/', License::ccBy4()))->license?->name);
 
         $this->expectException(\InvalidArgumentException::class);
         new Attribution('Daten', 'javascript:alert(1)');
@@ -96,7 +97,7 @@ final class PluginContractTest extends TestCase
         return new SourceDescription(
             id: $id,
             name: 'WSV · PEGELONLINE',
-            attribution: new Attribution('Pegel: WSV, dl-de/zero-2-0', 'https://www.pegelonline.wsv.de/'),
+            attribution: new Attribution('Water levels: WSV, dl-de/zero-2-0', 'https://www.pegelonline.wsv.de/'),
             layer: 'water',
             scopes: $scopes,
             schedule: new SourceSchedule(900),

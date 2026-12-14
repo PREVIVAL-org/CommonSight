@@ -6,6 +6,7 @@ namespace CommonSight\Plugin\NoaaKp;
 
 use CommonSight\Model\Value\Scope;
 use CommonSight\Sdk\Plugin\Attribution;
+use CommonSight\Sdk\Plugin\License;
 use CommonSight\Sdk\Plugin\PluginEnvironment;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -26,7 +27,7 @@ final class NoaaKpFactory implements SourcePluginFactory
         return new SourceDescription(
             id: SwpcRequest::SOURCE_ID,
             name: 'NOAA Kp-Index',
-            attribution: new Attribution('Weltraumwetter: NOAA SWPC', 'https://www.swpc.noaa.gov/'),
+            attribution: new Attribution('Space weather: NOAA SWPC', 'https://www.swpc.noaa.gov/', new License('Public domain (U.S. government)', 'https://www.weather.gov/disclaimer')),
             layer: 'space',
             scopes: [Scope::Global],
             schedule: new SourceSchedule(300),
