@@ -1,0 +1,24 @@
+{
+    "identifier": "mow.DE-SL-SLS-W038-20260904-000",
+    "msgType": "Update",
+    "info": [
+        {
+            "language": "de-LS",
+            "headline": "Das Trink-Wasser ist schmutzig.",
+            "description": "In Leichter Sprache.",
+            "area": [{"areaDesc": "Biringen"}]
+        },
+        {
+            "language": "de",
+            "headline": "1. AKTUALISIERUNG: Bakteriologische Beeinträchtigung des Trinkwassers - Chlorung - Biringen, Fürweiler, Gerlfangen und Oberesch - Gde. ReSi",
+            "description": "Im Trinkwasser wurden Bakterien nachgewiesen.",
+            "instruction": "Informieren Sie sich, zum Beispiel im Radio.<br/>- Die Babynahrung sollte mit abgepacktem Wasser<br/>zubereitet werden.",
+            "area": [{"areaDesc": "Biringen, Fürweiler, Gerlfangen und Oberesch - Gde. ReSi"}]
+        },
+        {
+            "language": "en",
+            "headline": "Contaminated drinking water",
+            "area": [{"areaDesc": "Biringen, Fürweiler, Gerlfangen und Oberesch - Gde. ReSi"}]
+        }
+    ]
+}

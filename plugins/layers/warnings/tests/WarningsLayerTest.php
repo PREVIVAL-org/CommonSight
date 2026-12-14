@@ -38,6 +38,7 @@ final class WarningsLayerTest extends TestCase
         self::assertInstanceOf(WarningItem::class, $flood);
         self::assertSame(['BBK / NINA · KATWARN', 'civilProtection'], [$katwarn->common->source, $katwarn->category->value]);
         self::assertSame(['BBK / NINA · Hochwasserportal', 'flood', 'source.bbk-mowas.hazard.flood'], [$flood->common->source, $flood->category->value, $flood->hazard->key]);
+        self::assertSame('Lkr. Celle, Lkr. Heidekreis', $flood->area, 'the districts from the detail of the message, not in its title');
         self::assertSame(FeedStatus::Partial, $snapshot->status, 'one DWD warning without usable area');
         self::assertInstanceOf(WarningItem::class, $snapshot->items[0]);
         self::assertSame('Severe', $snapshot->items[0]->severity->value, 'Q-W-01: most severe first');
@@ -117,6 +118,7 @@ final class WarningsLayerTest extends TestCase
             ->respond('https://warnung.bund.de/api31/mowas/', 'bbk-mowas', 'de.json')
             ->respond('https://warnung.bund.de/api31/katwarn/', 'bbk-mowas', 'katwarn.json')
             ->respond('https://warnung.bund.de/api31/lhp/', 'bbk-mowas', 'lhp.json')
+            ->respond('https://warnung.bund.de/api31/warnings/lhp.HOCHWASSERZENTRALEN.DE.NI.json', 'bbk-mowas', 'lhp-detail.json')
             ->respond('https://warnung.bund.de/api31/warnings/', 'bbk-mowas', 'warning.geojson')
             ->respond('https://warnungen.zamg.at/wsapp/api/getWarnstatus', 'geosphere-warnings', 'at-cases.json')
             ->respond('https://warnungen.zamg.at/wsapp/api/getWarningsForCoords', 'geosphere-warnings', 'at-detail.json')

@@ -19,18 +19,19 @@ use CommonSight\Sdk\Source\RequestParseMap;
 use CommonSight\Sdk\Source\SourceExpectations;
 use CommonSight\Sdk\Source\SourceParts;
 use CommonSight\Sdk\Source\StandardSourcePlugin;
+use CommonSight\Sdk\Source\WarningSections;
 use CommonSight\Sdk\Source\WarningsWithoutGeometry;
 use CommonSight\Sdk\Text\TextCleaner;
 use CommonSight\Sdk\Text\UtcTimeParser;
 
 /**
  * The warnings NINA publishes besides those of the DWD: MoWaS (BBK), KATWARN, BIWAPP, police and the flood portals of
- * the states; the warning area of each message is a detail fetched one by one and kept in the store of the plugin
- * until the message expires (Q-W-DE-*).
+ * the states; the warning area and the area names and texts of each message are two details fetched one by one and
+ * kept in the store of the plugin until the message expires (Q-W-DE-*).
  */
 final class MowasFactory implements SourcePluginFactory
 {
-    /** Detail requests per run; the rest follows in the next runs. */
+    /** Detail requests per run and detail (area, texts); the rest follows in the next runs. */
     private const DETAILS_PER_RUN = 30;
 
     public function describe(): SourceDescription
@@ -49,16 +50,19 @@ final class MowasFactory implements SourcePluginFactory
 
     public function create(PluginEnvironment $environment): SourcePlugin
     {
+        $details = new DetailEnrichment($environment->http, $environment->store, new DetailPlan(self::DETAILS_PER_RUN));
+
         return new StandardSourcePlugin(new RequestParseMap(
             $environment->http,
             new SourceParts(
                 new MowasRequest(),
                 new MowasParser(new JsonBody(), new UtcTimeParser(), new TextCleaner()),
-                new MowasMapper(),
+                new MowasMapper(new WarningSections()),
                 detail: new MowasGeometryDetail(new JsonBody(), new GeometryRounding(4)),
                 detectors: [new WarningsWithoutGeometry()],
+                records: new MowasTextStep($details, new MowasTextDetail(new JsonBody(), new TextCleaner())),
             ),
-            new DetailEnrichment($environment->http, $environment->store, new DetailPlan(self::DETAILS_PER_RUN)),
+            $details,
         ));
     }
 }

@@ -1,0 +1,27 @@
+{
+    "identifier": "lhp.HOCHWASSERZENTRALEN.DE.NI",
+    "sender": "CAP@hochwasserzentralen.de",
+    "sent": "2026-09-28T10:00:00+02:00",
+    "status": "Actual",
+    "msgType": "Alert",
+    "scope": "Public",
+    "info": [
+        {
+            "language": "de-DE",
+            "category": ["Met"],
+            "event": "Flood",
+            "urgency": "Immediate",
+            "severity": "Moderate",
+            "certainty": "Observed",
+            "senderName": "NLWKN Hochwasservorhersagezentrale",
+            "headline": "Hochwasserinformation für die Aller",
+            "description": "Die Pegel Celle/Aller und Marklendorf/Aller<br/>haben die Meldestufe 1 überschritten.<br/><br/>Ausblick:<br/>Die Wasserstände steigen weiter.",
+            "web": "https://www.pegelonline.nlwkn.niedersachsen.de",
+            "area": [
+                {"areaDesc": "Lkr. Celle"},
+                {"areaDesc": "Lkr. Heidekreis"},
+                {"areaDesc": "Lkr. Celle"}
+            ]
+        }
+    ]
+}

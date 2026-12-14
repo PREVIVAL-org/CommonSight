@@ -176,9 +176,14 @@
                 "key": "source.bbk-mowas.hazard.flood"
             },
             "severity": "Moderate",
-            "area": "",
+            "area": "Lkr. Celle, Lkr. Heidekreis",
             "onset": "2026-09-28T08:00:00Z",
-            "sections": [],
+            "sections": [
+                {
+                    "heading": "description",
+                    "text": "Die Pegel Celle/Aller und Marklendorf/Aller haben die Meldestufe 1 überschritten. Ausblick: Die Wasserstände steigen weiter."
+                }
+            ],
             "category": "flood"
         },
         {
