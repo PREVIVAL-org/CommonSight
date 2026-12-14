@@ -37,7 +37,7 @@ final class IssueCollector
             SourceState::Unconfigured => [new Msg('issue.sourceUnconfigured', $params)],
             SourceState::Failed => [new Msg('issue.sourceFailed', $params)],
             SourceState::Pending => [new Msg('issue.sourcePending', $params)],
-            SourceState::Succeeded => $this->deficitIssues($result),
+            SourceState::Succeeded => $result->kept ? [new Msg('issue.sourceKept', $params)] : $this->deficitIssues($result),
         };
     }
 

@@ -15,6 +15,7 @@ use CommonSight\Model\Item\ItemCommon;
 use CommonSight\Model\Item\MeasurementItem;
 use CommonSight\Model\Msg;
 use CommonSight\Model\Value\Scope;
+use CommonSight\Model\Value\UtcInstant;
 use CommonSight\Sdk\Plugin\Attribution;
 use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
@@ -31,19 +32,94 @@ final class OutcomeArchiveTest extends TestCase
     {
         $store = new InMemoryOutcomes();
         $plan = $this->plan();
-        $item = new MeasurementItem(new ItemCommon('m:1', 'Station', 'https://example.org/'), new CatalogTerm('waterLevel'), 1.5, 'm', new Msg('reference.gaugeZero'), Assessment::byLayer());
-        (new OutcomeArchive($store, 'r1'))->save($plan, SourceResult::success($plan->source->description, [$item], [], new ParseStatistics(1, 0, 0), null));
+        $item = $this->item();
+        (new OutcomeArchive($store, 'r1'))->save($plan, $this->success([$item]), $this->at(0));
 
         $loaded = (new OutcomeArchive($store, 'r1'))->load($plan);
         self::assertNotNull($loaded);
         self::assertSame(SourceState::Succeeded, $loaded->outcome);
         self::assertEquals([$item], $loaded->items);
+        self::assertFalse($loaded->kept);
         self::assertNull((new OutcomeArchive($store, 'r2'))->load($plan), 'written by another release');
 
         $store->outcomes['demo-DE'] = 'O:8:"stdClass":0:{}';
         self::assertNull((new OutcomeArchive($store, 'r1'))->load($plan), 'not an outcome');
+        $store->outcomes['demo-DE'] = serialize(['release' => 'r1', 'result' => $this->success([$item])]);
+        self::assertNull((new OutcomeArchive($store, 'r1'))->load($plan), 'written in an older format by the same release');
         $store->outcomes['demo-DE'] = 'broken';
         self::assertNull((new OutcomeArchive($store, 'r1'))->load($plan), 'unreadable');
+    }
+
+    public function testAFailureShowsTheLastGoodOutcomeForFourHours(): void
+    {
+        $archive = new OutcomeArchive(new InMemoryOutcomes(), 'r1');
+        $plan = $this->plan();
+        $archive->save($plan, $this->success([$this->item()]), $this->at(0));
+        $archive->save($plan, SourceResult::failure($plan->source->description, 'timeout: no answer'), $this->at(600));
+        $archive->save($plan, SourceResult::failure($plan->source->description, 'timeout: no answer'), $this->at(1200));
+
+        $kept = $archive->lastGood($plan, $this->at(OutcomeArchive::KEEP_AFTER_FAILURE_SEC));
+        self::assertNotNull($kept);
+        self::assertSame([SourceState::Succeeded, true, 1], [$kept->outcome, $kept->kept, count($kept->items)], 'counted from the last success, not from the failures');
+
+        self::assertNull($archive->lastGood($plan, $this->at(OutcomeArchive::KEEP_AFTER_FAILURE_SEC + 1)), 'after four hours the failure shows');
+        self::assertSame(SourceState::Failed, $archive->load($plan)?->outcome, 'the latest result stays the failure');
+    }
+
+    public function testNothingIsKeptForADisabledSourceOrWithoutAnEarlierSuccess(): void
+    {
+        $archive = new OutcomeArchive(new InMemoryOutcomes(), 'r1');
+        $plan = $this->plan();
+        $archive->save($plan, SourceResult::failure($plan->source->description, 'timeout'), $this->at(0));
+        self::assertNull($archive->lastGood($plan, $this->at(0)), 'no success yet');
+
+        $archive->save($plan, $this->success([$this->item()]), $this->at(60));
+        $archive->save($plan, SourceResult::disabled($plan->source->description), $this->at(120));
+        $archive->save($plan, SourceResult::failure($plan->source->description, 'timeout'), $this->at(180));
+        self::assertNull($archive->lastGood($plan, $this->at(180)), 'switching off forgets the last good outcome');
+    }
+
+    public function testAnEmptyOutcomeWhereEmptyMeansFailureIsNoLastGood(): void
+    {
+        $archive = new OutcomeArchive(new InMemoryOutcomes(), 'r1');
+        $plan = $this->plan();
+        $archive->save($plan, $this->success([$this->item()]), $this->at(0));
+        $archive->save($plan, $this->success([]), $this->at(60));
+        $empty = $archive->lastGood($plan, $this->at(60));
+        self::assertSame([true, 1], [$empty?->kept, count($empty->items ?? [])], 'the empty answer itself counts as failure');
+
+        $archive->save($plan, SourceResult::failure($plan->source->description, 'timeout'), $this->at(120));
+        $kept = $archive->lastGood($plan, $this->at(120));
+        self::assertSame([true, 1], [$kept?->kept, count($kept->items ?? [])], 'the measurements before the empty answer');
+    }
+
+    public function testASuccessAfterTheFailureIsShownAsSuch(): void
+    {
+        $archive = new OutcomeArchive(new InMemoryOutcomes(), 'r1');
+        $plan = $this->plan();
+        $archive->save($plan, $this->success([$this->item()]), $this->at(0));
+        $archive->save($plan, SourceResult::failure($plan->source->description, 'timeout'), $this->at(60));
+        $archive->save($plan, $this->success([$this->item(), $this->item('m:2')]), $this->at(120));
+
+        $loaded = $archive->load($plan);
+        self::assertSame([false, 2], [$loaded?->kept, count($loaded->items ?? [])]);
+        self::assertNull($archive->lastGood($plan, $this->at(120)), 'nothing to stand in for');
+    }
+
+    /** @param list<MeasurementItem> $items */
+    private function success(array $items): SourceResult
+    {
+        return SourceResult::success($this->plan()->source->description, $items, [], new ParseStatistics(count($items), 0, 0), null);
+    }
+
+    private function item(string $id = 'm:1'): MeasurementItem
+    {
+        return new MeasurementItem(new ItemCommon($id, 'Station', 'https://example.org/'), new CatalogTerm('waterLevel'), 1.5, 'm', new Msg('reference.gaugeZero'), Assessment::byLayer());
+    }
+
+    private function at(int $seconds): UtcInstant
+    {
+        return UtcInstant::fromTimestamp(1_797_235_200 + $seconds);
     }
 
     private function plan(): SourcePlan

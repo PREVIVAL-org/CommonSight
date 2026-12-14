@@ -21,7 +21,7 @@ final class SnapshotAssembler
     /** @param list<SourceResult> $results one per source of the layer; none = data access not set up (setup) */
     public function assemble(LayerDefinition $layer, array $results, UtcInstant $now): Assembly
     {
-        $usable = array_values(array_filter($results, fn(SourceResult $r): bool => $this->isUsable($r)));
+        $usable = array_values(array_filter($results, static fn(SourceResult $r): bool => $r->isUsable()));
         $issues = $this->issues->collect($results);
         $status = $this->status($results, $usable, $issues);
         if ($status === FeedStatus::Error) {
@@ -43,14 +43,6 @@ final class SnapshotAssembler
             $items,
             array_values(array_filter(array_map(static fn(SourceResult $r): ?Msg => $r->coverage, $usable))),
         ));
-    }
-
-    private function isUsable(SourceResult $result): bool
-    {
-        if ($result->outcome !== SourceState::Succeeded) {
-            return false;
-        }
-        return !$result->expectations->emptyIsFailure || $result->items !== [];
     }
 
     /**

@@ -1,5 +1,6 @@
 {
   "issue.sourceFailed": "{source} ist derzeit nicht erreichbar.",
+  "issue.sourceKept": "{source} ist derzeit nicht erreichbar; angezeigt wird der zuletzt abgerufene Stand.",
   "issue.sourceDisabled": "{source} ist vorübergehend abgeschaltet.",
   "issue.sourceUnconfigured": "{source}: der Datenzugang ist noch nicht eingerichtet.",
   "issue.sourcePending": "{source}: noch keine Daten abgerufen.",

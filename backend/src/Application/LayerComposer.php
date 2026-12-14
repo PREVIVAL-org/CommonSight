@@ -14,7 +14,9 @@ use CommonSight\Model\Value\UtcInstant;
 
 /**
  * Assembles a layer from the latest outcome of each of its sources, also of sources in other lanes; a source without an
- * outcome yet counts as pending (concept: sources as plugins, 6). Needs no network.
+ * outcome yet counts as pending. While other sources of the layer succeed, a failed one shows its last good outcome for
+ * a while (OutcomeArchive), so that one source down does not empty the layer; when all fail, the layer fails and its
+ * last snapshot stays (concept: sources as plugins, 6). Needs no network.
  */
 final class LayerComposer
 {
@@ -31,6 +33,13 @@ final class LayerComposer
             fn(SourcePlan $plan): SourceResult => $this->outcomes->load($plan) ?? SourceResult::pending($plan->source->description),
             $plans,
         );
+        if (array_filter($results, static fn(SourceResult $r): bool => $r->isUsable()) !== []) {
+            $results = array_map(
+                fn(SourcePlan $plan, SourceResult $result): SourceResult => $result->isUsable() ? $result : ($this->outcomes->lastGood($plan, $now) ?? $result),
+                $plans,
+                $results,
+            );
+        }
 
         return $this->assembler->assemble($this->catalog->get($target->layer, $target->scope), $results, $now);
     }

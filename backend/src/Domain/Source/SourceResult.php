@@ -34,6 +34,8 @@ final readonly class SourceResult
         public ?int $retryAfterSec = null,
         /** what the source covers in this scope (L-D7) */
         public ?Msg $coverage = null,
+        /** the last good outcome, shown again because the latest run of the source failed */
+        public bool $kept = false,
     ) {}
 
     /**
@@ -43,6 +45,18 @@ final readonly class SourceResult
     public static function success(SourceDescription $source, array $items, array $deficits, ParseStatistics $statistics, ?UtcInstant $sourceUpdatedAt, ?Msg $coverage = null): self
     {
         return new self($source->id, $source->name, $source->expectations, SourceState::Succeeded, $items, $deficits, $statistics, $sourceUpdatedAt, null, null, $coverage);
+    }
+
+    /** Succeeded with items the layer can show: what may stand in for a later failure. */
+    public function isUsable(): bool
+    {
+        return $this->outcome === SourceState::Succeeded && (!$this->expectations->emptyIsFailure || $this->items !== []);
+    }
+
+    /** This outcome shown again in place of a failed run: same items, marked so that the layer reports the failure. */
+    public function keptAfterFailure(): self
+    {
+        return new self($this->sourceId, $this->sourceName, $this->expectations, $this->outcome, $this->items, [], $this->statistics, $this->sourceUpdatedAt, null, null, $this->coverage, true);
     }
 
     /**

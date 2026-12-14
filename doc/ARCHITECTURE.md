@@ -496,7 +496,7 @@ The **source** in one scope is the unit of scheduling (V21); the **layer** is as
 2. Run the plugin isolated (`PluginRunner`): switched off or without its secrets -> not run; too little memory -> skipped; any `\Throwable` -> failure `internal` of this source only. The requests of a plugin run in parallel via `curl_multi`.
 3. Keep the outcome for the assembly (`OutcomeArchive`, `cache/sources/<id>-<scope>.bin`) and record the health (`HealthRecorder`, `state/sources/<id>-<scope>.json`): on success failures and backoff are cleared, on failure the backoff is set (`BackoffPolicy`: 1 min doubling to 30 min, a `Retry-After` honoured up to a day).
 4. When the sources of a run are done, reassemble every layer that got a new outcome (`LayerPublisher`), under the lock of the layer (`locks/layer-<scope>-<layer>.lock`):
-   - compose from the latest outcome of **each** of its sources, also of other lanes; a source without outcome counts as pending (`LayerComposer`);
+   - compose from the latest outcome of **each** of its sources, also of other lanes; a source without outcome counts as pending (`LayerComposer`). While at least one source of the layer succeeds, a failed one (or one with an empty answer where empty means failure) shows its **last good outcome** for up to 4 hours after that success (`OutcomeArchive::KEEP_AFTER_FAILURE_SEC`), reported as `issue.sourceKept` instead of `issue.sourceFailed`, so that one source down does not empty the layer; expired messages still drop out by the pipeline. When all sources fail, the layer fails and its last snapshot stays (below);
    - apply the pipeline steps and decide on `ok`/`partial`/`error`/`setup` (`SnapshotAssembler`);
    - compute the shortest interval of its active sources and the time from which the layer is stale (`LayerSchedule`, V1);
    - **success** (`ok`, `partial`, `setup`): if the content hash is new, write the snapshot (`SnapshotFileWriter`, 4.6); in any case update the status file (`StateFileWriter`);
@@ -566,7 +566,7 @@ Per source and scope (not public):
 | File | Content |
 |---|---|
 | `state/sources/<id>-<scope>.json` | health: last attempt and success, failures in a row, backoff until, last cause, item count, typical duration of a run (moving average), release of the stored outcome |
-| `cache/sources/<id>-<scope>.bin` | the latest outcome of the source (items, deficits, numbers), for the assembly of its layer; readable only by the release that wrote it, so after an update every source is fetched again in its lane |
+| `cache/sources/<id>-<scope>.bin` | the latest outcome of the source (items, deficits, numbers) and its last good one with its time, for the assembly of its layer; readable only by the release that wrote it, so after an update every source is fetched again in its lane |
 | `state/sources/running-<process>.txt` | the source a lane (`<lane>`) or the fallback of a layer (`fallback-<layer>`) is running right now; left behind only if the process died (self-healing, 4.3, 6.3) |
 
 **Backoff of a source:** after the 1st failure 1 min, then doubled up to at most 30 min, with a random component; a `Retry-After` of the provider is honoured up to a day. A failed source is due again as soon as its backoff has ended. Reset after a success.

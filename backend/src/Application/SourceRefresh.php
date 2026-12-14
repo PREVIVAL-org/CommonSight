@@ -81,7 +81,7 @@ final class SourceRefresh
     private function keep(SourcePlan $plan, SourceResult $result, UtcInstant $now, int $durationMs): void
     {
         try {
-            $this->outcomes->save($plan, $result);
+            $this->outcomes->save($plan, $result, $now);
         } catch (\Throwable $e) {
             $this->log->log('critical', 'source.unstorable', ['source' => $plan->id(), 'scope' => $plan->scope->value, 'error' => $e::class . ': ' . $e->getMessage()]);
             $result = SourceResult::failure($plan->source->description, 'internal: outcome not storable');
