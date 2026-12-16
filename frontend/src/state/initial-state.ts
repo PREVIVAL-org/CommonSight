@@ -104,5 +104,6 @@ export function createInitialState(config: StartConfig): AppState {
       toasts: [],
       commands: { locate: 0, fullscreen: 0, resetView: 0, retryOutline: 0 },
     },
+    actions: { byKey: {}, dialog: null },
   };
 }

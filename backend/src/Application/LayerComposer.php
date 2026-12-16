@@ -14,8 +14,8 @@ use CommonSight\Model\Value\UtcInstant;
 
 /**
  * Assembles a layer from the latest outcome of each of its sources, also of sources in other lanes; a source without an
- * outcome yet counts as pending. While other sources of the layer succeed, a failed one shows its last good outcome for
- * a while (OutcomeArchive), so that one source down does not empty the layer; when all fail, the layer fails and its
+ * outcome yet counts as pending. While other sources of the layer succeed, a failed or pending one shows its last good
+ * outcome for a while (OutcomeArchive, also from before an update), so that one source down does not empty the layer; when all fail, the layer fails and its
  * last snapshot stays (concept: sources as plugins, 6). Needs no network.
  */
 final class LayerComposer

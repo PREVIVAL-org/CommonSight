@@ -11,6 +11,7 @@ import { DataSync } from './application/data-sync';
 import type { ErrorReporter } from './application/error-reporter';
 import { createErrorReporter } from './application/error-reporter';
 import { startDeviceCommands } from './application/device-commands';
+import { startActionSync } from './application/action-sync';
 import { startEnvironmentSync } from './application/environment-sync';
 import { startNewEntriesNotifier } from './application/new-entries-notifier';
 import { RefreshScheduler } from './application/refresh-scheduler';
@@ -41,6 +42,7 @@ import { HttpSnapshotApi } from './infrastructure/snapshot-api';
 import { HttpStatusApi } from './infrastructure/status-api';
 import { createSystemTheme } from './infrastructure/system-theme';
 import { createViewport } from './infrastructure/viewport';
+import { HttpActionApi } from './infrastructure/action-api';
 import { systemClock, systemTimer } from './infrastructure/timer';
 import { createInitialState } from './state/initial-state';
 import { createSelectors } from './state/selectors';
@@ -144,6 +146,7 @@ function startApplication(
     }),
     startChangeNotifier(store, emit),
     startSheetHistory(store, actions, createBrowserHistory(win, dom.host)),
+    startActionSync(store, actions, new HttpActionApi(config.baseUrl, fetchFn, systemTimer)),
     ...(config.routing ? [startRouteSync(store, createBrowserLocation(win))] : []),
     onScriptError(win, config.assetBaseUrl, (error) => reporter.report({ kind: 'script-error', ...error })),
   ];

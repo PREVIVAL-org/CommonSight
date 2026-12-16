@@ -8,12 +8,14 @@ parameters:
         - src
         - bin
         - public
-        # The plugins' code (concept: sources as plugins); their tests and tools like tests/ of the core are not analysed.
+        # The plugins' code (concept: sources as plugins); their tests and tools like tests/ of the core are not analysed,
+        # nor the code an integration brings for its other system (forum-package/: WoltLab, runs in the forum).
         - ../plugins
     excludePaths:
         analyse:
             - ../plugins/*/*/tests/*
             - ../plugins/*/*/tools/*
+            - ../plugins/*/*/forum-package/*
     tmpDir: .phpstan.cache
     treatPhpDocTypesAsCertain: false
     cognitive_complexity:

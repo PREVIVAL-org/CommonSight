@@ -88,6 +88,11 @@ return [
     // error with browser, system and graphics card to api/report.php, which keeps it in logs/client-YYYY-MM-DD.log.
     // With auth only from admitted members. Off by default; mention it in the privacy notice before switching it on.
     // 'clientReports' => ['enabled' => true, 'keepDays' => 30],
+    // Actions in other systems (doc/CONFIGURATION.md, integrations), e.g. a forum thread about a warning. Each
+    // integration checks its own settings; 'placeholder' => [] only says that no plugin is available.
+    // 'integrations' => [
+    //     'example-forum' => ['settings' => ['url' => 'https://forum.example.org/']],
+    // ],
     // Situation level per country for a box of another site, e.g. the forum (doc/CONFIGURATION.md, situation): the
     // origins that may read api/situation.php in the browser. A subdomain is another origin too.
     // 'situation' => ['allowOrigins' => ['https://forum.example.org']],

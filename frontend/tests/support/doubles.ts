@@ -35,6 +35,11 @@ export class ManualTimer implements Timer {
     due.forEach((entry) => entry.callback());
   }
 
+  /** The delays of the one-shot timers not fired yet. */
+  get timeoutDelays(): number[] {
+    return [...this.timeouts].map((entry) => entry.ms);
+  }
+
   get activeIntervals(): number {
     return this.intervals.size;
   }

@@ -11,6 +11,9 @@ The core discovers the packages at build time, runs the sources, isolates their 
 - `news/`: the sources of news feeds
 - `providers/`: all other sources, the data providers
 - `auth/`: the authentication providers, which decide who may see the start page (`internal/ACCESS-AND-BRANDING.md`); first: `woltlab`
+- `integrations/`: actions in other systems (REQUIREMENTS 13), described in each `INTEGRATION.md`: `placeholder`, `woltlab-thread`
+
+An integration may bring code that runs in its other system, e.g. the WoltLab package of `woltlab-thread`. That code lies in `forum-package/` of the integration. It is not CommonSight code: autoloader, phpstan, deptrac and php-cs-fixer leave it out, and the release copies only `backend/` and `data/` of a package.
 
 ## Package layout
 

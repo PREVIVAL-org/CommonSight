@@ -73,7 +73,7 @@ The result is `build/commonsight-<release>.tar.gz` with:
    ```sh
    cp -a app <APP>/releases/<release>
    ln -sfn releases/<release> <APP>/current
-   sed -i 's#@APP@#<APP>#g' web/api/status.php web/api/report.php web/api/situation.php web/gate.php
+   sed -i 's#@APP@#<APP>#g' web/api/status.php web/api/report.php web/api/situation.php web/api/action.php web/gate.php
    cp -a web/. <WEBROOT>/
    cp -rn custom <WEBROOT>/
    ```
@@ -99,7 +99,7 @@ The result is `build/commonsight-<release>.tar.gz` with:
    The check runs the new release against the existing `config.php` while the old one still serves everything. Only when it passes (adjust `config.php` first, see step 3), switch and then copy the web part: the new backend first, so that the new start page never meets the old one. The path in `status.php` is set in the package before copying, so no request meets the placeholder; map assets and licenses are replaced as a whole:
    ```sh
    ln -sfn releases/<release> <APP>/current.new && mv -T <APP>/current.new <APP>/current
-   sed -i 's#@APP@#<APP>#g' web/api/status.php web/api/report.php web/api/situation.php web/gate.php
+   sed -i 's#@APP@#<APP>#g' web/api/status.php web/api/report.php web/api/situation.php web/api/action.php web/gate.php
    rm -rf <WEBROOT>/map <WEBROOT>/licenses
    cp -a web/. <WEBROOT>/
    cp -rn custom <WEBROOT>/

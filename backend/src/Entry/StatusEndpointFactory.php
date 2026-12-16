@@ -35,7 +35,7 @@ final class StatusEndpointFactory
 
         return new StatusQuery(
             $fetcher->stateReader(),
-            new StatusView($this->stalenessPolicy(), 'data/v1/', Vicinity::km($this->config, $this->data)),
+            new StatusView($this->stalenessPolicy(), 'data/v1/', Vicinity::km($this->config, $this->data), $this->actions()),
             new ConditionalResponse(),
             $this->data->layerMetas(),
         );
@@ -54,6 +54,16 @@ final class StatusEndpointFactory
         );
 
         return new SituationEndpoint($query, $this->config->situation);
+    }
+
+    /**
+     * The actions of the active integrations, named in the status for the browser (X-01).
+     *
+     * @return list<\CommonSight\Sdk\Integration\IntegrationAction>
+     */
+    private function actions(): array
+    {
+        return $this->config->integrations === [] ? [] : (new IntegrationLoader($this->data->plugins()))->actions($this->config->integrations);
     }
 
     public function stalenessPolicy(): StalenessPolicy

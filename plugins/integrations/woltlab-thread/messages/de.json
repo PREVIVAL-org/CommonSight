@@ -1,0 +1,8 @@
+{
+  "integration.woltlab-thread.label": "Thema im Forum erstellen",
+  "integration.woltlab-thread.confirm": "Im Forum posten",
+  "integration.woltlab-thread.created": "Das Thema wurde im Forum erstellt.",
+  "integration.woltlab-thread.open": "Zum Thema im Forum",
+  "integration.woltlab-thread.refused.permission": "Du darfst in diesem Forum keine Themen erstellen.",
+  "integration.woltlab-thread.refused.limit": "Zu viele Aktionen. Bitte später erneut versuchen."
+}

@@ -36,21 +36,12 @@ final class ClientReportEndpoint
             // A report sent from a foreign site, with the visitor's cookies; old browsers without the header pass.
             $site !== null && $site !== 'same-origin' => 403,
             strlen($body) > self::MAX_BYTES => 413,
-            default => match ($this->intake->take(VisitorRequest::of($cookies, self::pageUrl($request)), $body)) {
+            default => match ($this->intake->take(VisitorRequest::of($cookies, PageAddress::of($request)), $body)) {
                 ClientReportOutcome::Accepted => 204,
                 ClientReportOutcome::Refused => 403,
                 ClientReportOutcome::Invalid => 400,
                 ClientReportOutcome::Full => 429,
             },
         };
-    }
-
-    /** The start page of the site (one level above api/), for a provider that looks at it. */
-    private static function pageUrl(Decoded $request): string
-    {
-        $https = $request->get('HTTPS')->string() === 'on' || $request->get('REQUEST_SCHEME')->string() === 'https';
-        $path = (string) strtok($request->get('REQUEST_URI')->string() ?? '/', '?');
-
-        return ($https ? 'https' : 'http') . '://' . ($request->get('HTTP_HOST')->string() ?? 'localhost') . rtrim(dirname($path, 2), '/') . '/';
     }
 }

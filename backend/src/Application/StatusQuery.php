@@ -41,7 +41,7 @@ final class StatusQuery
         $layers = $this->view->layers($candidates, $now, $border);
         // The border snapshots also take part in the fallback (the most stale layer is reloaded).
         $candidates = [...$candidates, ...$border];
-        $etag = $this->conditional->etag($layers);
+        $etag = $this->conditional->etag($this->view->versioned($layers));
         if ($this->conditional->isNotModified($ifNoneMatch, $etag)) {
             return new StatusAnswer(304, $etag, '', $candidates);
         }

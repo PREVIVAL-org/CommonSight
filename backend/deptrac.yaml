@@ -6,9 +6,10 @@ deptrac:
   paths:
     - ./src
     - ../plugins
-  # The plugins' tests and tools, like tests/ of the core, are not part of the dependency rules.
+  # The plugins' tests and tools, like tests/ of the core, are not part of the dependency rules, nor the code an
+  # integration brings for its other system (forum-package/: runs in the forum, not in CommonSight).
   exclude_files:
-    - '#/plugins/[^/]+/[^/]+/(tests|tools)/#'
+    - '#/plugins/[^/]+/[^/]+/(tests|tools|forum-package)/#'
   layers:
     - name: Model
       collectors:

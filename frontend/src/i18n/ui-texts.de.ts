@@ -260,6 +260,16 @@ export const uiTextsDe = {
   'note.region':
     'Region {region}: {matched} zugeordnete Einträge, {unassigned} ohne sichere Regionalzuordnung.',
 
+  'action.dialog.cancel': 'Abbrechen',
+  'action.dialog.loading': 'Vorschau wird geladen …',
+  'action.dialog.sending': 'Wird ausgeführt …',
+  'action.dialog.confirm': 'Absenden',
+  'action.dialog.done': 'Die Aktion wurde durchgeführt.',
+  'action.dialog.close': 'Schließen',
+  'action.error.failed': 'Aktion fehlgeschlagen. Bitte später erneut versuchen.',
+  'action.error.gone': 'Diese Meldung ist nicht mehr aktuell.',
+  'action.error.refused': 'Diese Aktion ist für dich nicht möglich.',
+
   'toast.region': 'Statusmeldungen',
   'toast.close': 'Meldung schließen',
   'toast.located': 'Karte auf deinen Standort zentriert',

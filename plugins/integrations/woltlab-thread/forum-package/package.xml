@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package name="org.commonsight.woltlab.thread" xmlns="http://www.woltlab.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.woltlab.com http://www.woltlab.com/XSD/2019/package.xsd">
+	<packageinformation>
+		<packagename>CommonSight: Foren-Thema zu einer Warnung</packagename>
+		<packagename language="en">CommonSight: forum thread for a warning</packagename>
+		<packagedescription>Lässt CommonSight im Namen eines angemeldeten Mitglieds ein Thema zu einer Warnung erstellen, ein Thema je Warnung.</packagedescription>
+		<packagedescription language="en">Lets CommonSight create a thread about a warning in the name of a logged-in member, one thread per warning.</packagedescription>
+		<version>1.0.0</version>
+		<date>2026-12-16</date>
+	</packageinformation>
+
+	<authorinformation>
+		<author>CommonSight</author>
+	</authorinformation>
+
+	<requiredpackages>
+		<requiredpackage minversion="6.0.0">com.woltlab.wcf</requiredpackage>
+		<requiredpackage minversion="6.0.0">com.woltlab.wbb</requiredpackage>
+	</requiredpackages>
+
+	<excludedpackages>
+		<excludedpackage version="7.0.0 Alpha 1">com.woltlab.wcf</excludedpackage>
+	</excludedpackages>
+
+	<instructions type="install">
+		<instruction type="file" />
+		<instruction type="database">acp/database/install_org.commonsight.woltlab.thread.php</instruction>
+		<instruction type="file" application="wbb">files_wbb.tar</instruction>
+		<instruction type="option" />
+		<instruction type="language" />
+	</instructions>
+</package>

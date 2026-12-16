@@ -3,7 +3,16 @@
  */
 import type { SavedMapView } from '../domain/map-camera';
 import type { GeoJSON } from 'geojson';
-import type { Country, LayerId, Msg, Snapshot, StatusResponse } from '../contract/types';
+import type {
+  ActionPreviewAnswer,
+  ActionRef,
+  ActionResult,
+  Country,
+  LayerId,
+  Msg,
+  Snapshot,
+  StatusResponse,
+} from '../contract/types';
 import type { CountryChoice } from '../domain/country-choice';
 import type { SnapshotKey } from '../domain/snapshot-key';
 import type { ListLayers, NewsTopic, SheetState, ViewId } from '../domain/selection';
@@ -111,10 +120,40 @@ export interface UiState {
   commands: Record<CommandName, number>;
 }
 
+/** State of an action for an item and this visitor (X-03); `loading` while it is asked. */
+export type ActionStatus =
+  | { state: 'loading' }
+  | { state: 'available' }
+  | { state: 'done'; result: ActionResult }
+  | { state: 'unavailable' };
+
+/** A message in the dialog: a text of the element or one of the integration. */
+export type ActionErrorText = { key: UiTextKey } | { message: Msg };
+
+/** The dialog of an action (X-04): preview, carrying out and its outcome. */
+export interface ActionDialog {
+  key: string;
+  /** counts the opened dialogs: a dialog opened anew for the same action is another one */
+  serial: number;
+  ref: ActionRef;
+  phase: 'loading' | 'ready' | 'sending' | 'done';
+  preview: ActionPreviewAnswer | null;
+  /** the result once done */
+  result: ActionResult | null;
+  error: ActionErrorText | null;
+}
+
+export interface ActionsState {
+  /** by actionKey (domain/item-actions) */
+  byKey: Record<string, ActionStatus>;
+  dialog: ActionDialog | null;
+}
+
 export interface AppState {
   selection: SelectionState;
   data: DataState;
   env: EnvironmentState;
   map: MapState;
   ui: UiState;
+  actions: ActionsState;
 }

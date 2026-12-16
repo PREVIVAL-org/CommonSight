@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://commonsight.org/schema/v1/action.schema.json",
+  "title": "Action",
+  "description": "Actions of the integrations (REQUIREMENTS X-01 to X-08): as the status names them, and the answers of api/action.php.",
+  "$defs": {
+    "actionDescription": {
+      "title": "ActionDescription",
+      "type": "object",
+      "properties": {
+        "integration": {
+          "type": "string",
+          "description": "id of the integration (plugins/integrations/<id>)"
+        },
+        "id": {
+          "type": "string",
+          "description": "id of the action, unique across the integrations"
+        },
+        "layer": {
+          "type": "string",
+          "description": "layer of the items the action applies to"
+        },
+        "kind": {
+          "type": "string",
+          "description": "kind of item (D-11) the action applies to"
+        },
+        "label": {
+          "$ref": "msg.schema.json"
+        },
+        "confirmLabel": {
+          "$ref": "msg.schema.json",
+          "description": "label of the confirm button of the dialog; without it the dialog says \"Absenden\""
+        }
+      },
+      "required": [
+        "integration",
+        "id",
+        "layer",
+        "kind",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "actionStateAnswer": {
+      "title": "ActionStateAnswer",
+      "description": "state of an action for an item and the visitor (X-03); also the answer of carrying out successfully",
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "available",
+            "done",
+            "unavailable"
+          ]
+        },
+        "confirmationMessage": {
+          "$ref": "msg.schema.json",
+          "description": "only with state done: the confirmation message of the result; without it the dialog says \"Die Aktion wurde durchgeführt.\""
+        },
+        "resultLink": {
+          "type": "string",
+          "pattern": "^[hH][tT][tT][pP][sS]?://",
+          "description": "only with state done: address of the result (http or https)"
+        },
+        "linkText": {
+          "$ref": "msg.schema.json",
+          "description": "only with state done: text of the result link; without it the link shows the address"
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "actionPreviewAnswer": {
+      "title": "ActionPreviewAnswer",
+      "description": "what the action will do, shown in its dialog (X-04)",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "runnable": {
+          "const": false,
+          "description": "there is nothing to carry out: the dialog shows only the preview and \"Schließen\""
+        }
+      },
+      "required": [
+        "title",
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "actionErrorAnswer": {
+      "title": "ActionErrorAnswer",
+      "description": "why a call failed (X-05, X-08): gone 404, unknown 404, invalid 400, refused 403 (with a message of the integration, if any), failed 502",
+      "type": "object",
+      "properties": {
+        "error": {
+          "enum": [
+            "gone",
+            "unknown",
+            "invalid",
+            "refused",
+            "failed"
+          ]
+        },
+        "message": {
+          "$ref": "msg.schema.json"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

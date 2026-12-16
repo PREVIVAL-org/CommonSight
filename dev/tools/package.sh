@@ -51,6 +51,7 @@ assemble() {
     printf '<?php\nrequire %s;\n' "'@APP@/current/public/gate.php'" > "$PACKAGE/web/gate.php"
     printf '<?php\nrequire %s;\n' "'@APP@/current/public/report.php'" > "$PACKAGE/web/api/report.php"
     printf '<?php\nrequire %s;\n' "'@APP@/current/public/situation.php'" > "$PACKAGE/web/api/situation.php"
+    printf '<?php\nrequire %s;\n' "'@APP@/current/public/action.php'" > "$PACKAGE/web/api/action.php"
     # Start page at the root of the webroot: assets from app/<release>/, the element finds the backend itself.
     sed -E "s#\./(favicon\.svg|fonts/|commonsight\.js)#app/$RELEASE/\1#g" "$ROOT/frontend/dist/index.html" > "$PACKAGE/web/index.html"
     # The release keeps its start page too, for a rollback (INSTALLATION.md).

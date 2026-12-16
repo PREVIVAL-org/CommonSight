@@ -14,7 +14,7 @@ final readonly class Config
     /** What config.php may set per source (sources.<id>). */
     private const SOURCE_KEYS = ['enabled', 'reason', 'lane', 'intervalSec', 'order', 'secrets'];
     /** The sections of config.php; the former ones (assessment, budgets, memberGate) are refused with a hint of their own. */
-    private const TOP_KEYS = ['paths', 'http', 'lanes', 'staleFactor', 'triggerMinIntervalSec', 'vicinityKm', 'layers', 'sources', 'drift', 'auth', 'clientReports', 'situation', 'notify', 'languageModel', 'assessment', 'budgets', 'memberGate'];
+    private const TOP_KEYS = ['paths', 'http', 'lanes', 'staleFactor', 'triggerMinIntervalSec', 'vicinityKm', 'layers', 'sources', 'drift', 'auth', 'clientReports', 'situation', 'notify', 'languageModel', 'integrations', 'assessment', 'budgets', 'memberGate'];
     private const HTTP_KEYS = ['connectTimeoutSec', 'requestTimeoutSec', 'maxBytes', 'maxBytesBySource', 'requestTimeoutBySource', 'perHostConcurrency', 'totalConcurrency', 'caFile', 'contact'];
     private const LANE_KEYS = ['budgetSec', 'fallbackSec', 'everySec'];
 
@@ -42,6 +42,8 @@ final readonly class Config
         public ?NotifySettings $notify = null,
         /** null: no language model, the plugins work without one (news by keywords) */
         public ?LanguageModelSettings $languageModel = null,
+        /** @var list<IntegrationSettings> the active integrations (X-01); empty: no action anywhere */
+        public array $integrations = [],
     ) {
         $this->sourceSwitches = array_map(static fn(SourceSettings $s): bool => $s->enabled, $sources);
     }
@@ -70,6 +72,7 @@ final readonly class Config
                 self::situation($data->get('situation')),
                 self::notify($data->get('notify')),
                 self::languageModel($data->get('languageModel')),
+                self::integrations($data->get('integrations')),
             );
         } catch (\InvalidArgumentException $e) {
             throw new ConfigError($e->getMessage(), 0, $e);
@@ -263,6 +266,35 @@ final readonly class Config
             self::positiveInt($section->get('timeoutSec'), 30, 'languageModel.timeoutSec'),
             self::positiveInt($section->get('maxRequestsPerDay'), 1000, 'languageModel.maxRequestsPerDay'),
         );
+    }
+
+    /**
+     * The active integrations: `['<id>' => ['settings' => [...]]]`; their settings are checked by the integration.
+     *
+     * @return list<IntegrationSettings>
+     */
+    private static function integrations(Decoded $section): array
+    {
+        if ($section->isNull()) {
+            return [];
+        }
+        if (!$section->isArray()) {
+            throw new ConfigError('integrations must be an array of integration => [\'settings\' => [...]]');
+        }
+        $integrations = [];
+        foreach ($section->entries() as $id => $integration) {
+            if (!$integration->isArray()) {
+                throw new ConfigError(sprintf('integrations.%s must be an array with settings', $id));
+            }
+            self::refuseUnknown($integration, ['settings'], 'integrations.' . $id);
+            $settings = $integration->get('settings');
+            if (!$settings->isNull() && !$settings->isArray()) {
+                throw new ConfigError(sprintf('integrations.%s.settings must be an array', $id));
+            }
+            $integrations[] = new IntegrationSettings((string) $id, $settings->array());
+        }
+
+        return $integrations;
     }
 
     private static function smtp(Decoded $smtp): SmtpSettings

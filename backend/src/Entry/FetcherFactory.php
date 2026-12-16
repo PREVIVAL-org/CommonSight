@@ -231,7 +231,8 @@ final class FetcherFactory
         return new PluginLoader($this->data, PluginLoader::pluginsDir(dirname(__DIR__, 2)), $this->config, new SafeXmlReader(), new SystemClock());
     }
 
-    private function http(): CurlHttpClient
+    /** The HTTP client of the core with the limits of the sources, e.g. for the integrations (X-01). */
+    public function http(): CurlHttpClient
     {
         return new CurlHttpClient($this->pluginLoader()->httpLimits(), new CurlHandleFactory(), $this->deadline);
     }

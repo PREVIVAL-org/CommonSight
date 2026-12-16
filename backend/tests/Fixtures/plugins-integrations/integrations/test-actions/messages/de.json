@@ -1,0 +1,6 @@
+{
+  "integration.test-actions.note.label": "Testaktion",
+  "integration.test-actions.note.confirm": "Ausführen",
+  "integration.test-actions.note.done": "Testaktion erledigt",
+  "integration.test-actions.note.open": "Zur Testaktion"
+}

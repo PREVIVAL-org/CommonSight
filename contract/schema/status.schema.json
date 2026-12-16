@@ -13,6 +13,11 @@
       "exclusiveMinimum": 0,
       "description": "radius (\"Umkreis\") around the selected country or region within which items count as its vicinity, in km (config.php vicinityKm, ADR 0038); missing in answers of older releases"
     },
+    "actions": {
+      "type": "array",
+      "description": "the actions of the active integrations (REQUIREMENTS X-01): the detail sheet of a matching item shows their button; missing without an active integration",
+      "items": { "$ref": "action.schema.json#/$defs/actionDescription" }
+    },
     "layers": {
       "type": "object",
       "propertyNames": { "$ref": "common.schema.json#/$defs/layerId" },

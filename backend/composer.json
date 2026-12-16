@@ -32,7 +32,8 @@
         ],
         "exclude-from-classmap": [
             "../plugins/*/*/tests/",
-            "../plugins/*/*/tools/"
+            "../plugins/*/*/tools/",
+            "../plugins/*/*/forum-package/"
         ]
     },
     "autoload-dev": {

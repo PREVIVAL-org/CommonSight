@@ -6,6 +6,7 @@ namespace CommonSight\Entry;
 
 use CommonSight\Config\Config;
 use CommonSight\Config\ConfigError;
+use CommonSight\Config\IntegrationSettings;
 use CommonSight\Config\LanguageModelSettings;
 use CommonSight\Domain\Layer\LayerCatalog;
 use CommonSight\Domain\Schedule\SourcePlan;
@@ -13,6 +14,7 @@ use CommonSight\Domain\Schedule\SourcePlans;
 use CommonSight\Infrastructure\Contract\GeneratedData;
 use CommonSight\Model\Value\LayerId;
 use CommonSight\Port\SourceHealthStore;
+use CommonSight\Sdk\Integration\IntegrationAction;
 use CommonSight\Sdk\Layer\LayerDescription;
 use CommonSight\Sdk\Layer\LayerSetting;
 
@@ -53,6 +55,7 @@ final class EnvironmentCheck
         $results[] = self::clientReports($config);
         $results[] = self::notifications($config);
         $results[] = $this->languageModelApi($config, $data) ?? self::languageModel($config->languageModel);
+        $results[] = $this->integrations($config, $data);
         foreach ($config->lanes->names() as $lane) {
             $results[] = $this->lane($lane, $config->lanes->budget($lane), $plans->inLane($lane), $health);
         }
@@ -242,6 +245,28 @@ final class EnvironmentCheck
             $settings->timeoutSec,
             $settings->maxRequestsPerDay,
         )];
+    }
+
+    /**
+     * The active integrations (X-01.AC03): an unknown one or settings it refuses fail the check; never a value of a
+     * setting, they hold secrets.
+     *
+     * @return array{bool, string}
+     */
+    private function integrations(Config $config, GeneratedData $data): array
+    {
+        if ($config->integrations === []) {
+            return [true, 'Integrations: none, no action buttons (integrations)'];
+        }
+        try {
+            $catalog = (new IntegrationLoader($data->plugins(), new NoRequests()))->catalog($config->integrations);
+        } catch (ConfigError $e) {
+            return [false, 'Integrations: ' . $e->getMessage()];
+        }
+        $actions = array_map(static fn(IntegrationAction $a): string => $a->integration . ':' . $a->action->id, $catalog->descriptions());
+        $ids = array_map(static fn(IntegrationSettings $i): string => $i->id, $config->integrations);
+
+        return [true, sprintf('Integrations: %s; actions %s', implode(', ', $ids), implode(', ', $actions))];
     }
 
     /**

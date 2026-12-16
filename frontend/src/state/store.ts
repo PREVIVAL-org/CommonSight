@@ -2,6 +2,8 @@
  * Creates the state with zustand/vanilla and provides the actions that change it (V4); no input/output.
  */
 import { createStore } from 'zustand/vanilla';
+import type { ActionActions } from './action-actions';
+import { createActionActions } from './action-actions';
 import type { AppState } from './app-state';
 import type { DataActions } from './data-actions';
 import { createDataActions } from './data-actions';
@@ -17,7 +19,12 @@ import { createUiActions } from './ui-actions';
 
 export type { AppStore } from './patch';
 
-export type AppActions = SelectionActions & DataActions & EnvironmentActions & MapActions & UiActions;
+export type AppActions = SelectionActions &
+  DataActions &
+  EnvironmentActions &
+  MapActions &
+  UiActions &
+  ActionActions;
 
 export interface AppStoreBundle {
   store: AppStore;
@@ -32,6 +39,7 @@ export function createAppStore(initial: AppState): AppStoreBundle {
     ...createEnvironmentActions(store),
     ...createMapActions(store),
     ...createUiActions(store),
+    ...createActionActions(store),
   };
   return { store, actions };
 }

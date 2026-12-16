@@ -9,6 +9,7 @@ use CommonSight\Model\Layer\LayerTarget;
 use CommonSight\Model\State\LayerState;
 use CommonSight\Model\Value\Scope;
 use CommonSight\Model\Value\UtcInstant;
+use CommonSight\Sdk\Integration\IntegrationAction;
 
 /**
  * Assembles the status endpoint response per schema from the state files of a country, the global layers and the
@@ -24,6 +25,8 @@ final class StatusView
         private readonly StalenessPolicy $staleness,
         private readonly string $dataUrlPrefix = 'data/v1/',
         private readonly float $vicinityKm = 200.0,
+        /** @var list<IntegrationAction> the actions of the active integrations (X-01); none: the section is left out */
+        private readonly array $actions = [],
     ) {}
 
     /**
@@ -61,7 +64,21 @@ final class StatusView
      */
     public function response(Scope $scope, array $layers, UtcInstant $now): array
     {
-        return ['schema' => 1, 'serverTime' => $now->toIso(), 'scope' => $scope->value, 'vicinityKm' => $this->vicinityKm] + $layers;
+        $response = ['schema' => 1, 'serverTime' => $now->toIso(), 'scope' => $scope->value, 'vicinityKm' => $this->vicinityKm] + $layers;
+
+        return $this->actions === [] ? $response : $response + ['actions' => $this->actions];
+    }
+
+    /**
+     * What the ETag of the response depends on: the layers and the actions, so that switching an integration on or
+     * off is not answered with 304 and an old body.
+     *
+     * @param array<string, mixed> $layers
+     * @return array<string, mixed>
+     */
+    public function versioned(array $layers): array
+    {
+        return $this->actions === [] ? $layers : $layers + ['actions' => $this->actions];
     }
 
     /** @return array<string, mixed> */

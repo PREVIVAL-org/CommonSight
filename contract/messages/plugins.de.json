@@ -1,4 +1,11 @@
 {
+  "integration.placeholder.label": "Aktion",
+  "integration.woltlab-thread.confirm": "Im Forum posten",
+  "integration.woltlab-thread.created": "Das Thema wurde im Forum erstellt.",
+  "integration.woltlab-thread.label": "Thema im Forum erstellen",
+  "integration.woltlab-thread.open": "Zum Thema im Forum",
+  "integration.woltlab-thread.refused.limit": "Zu viele Aktionen. Bitte später erneut versuchen.",
+  "integration.woltlab-thread.refused.permission": "Du darfst in diesem Forum keine Themen erstellen.",
   "layer.air.name": "Luftqualität",
   "layer.air.note": "Modellwerte (CAMS) für ausgewählte Orte, mindestens ein Modellpunkt je Bundesland bzw. Kanton. Punktwerte, keine regionalen Mittelwerte oder Stationsmessungen. Daten: Open-Meteo, CC BY 4.0. Kostenlose Schnittstelle für nichtkommerzielle Nutzung.",
   "layer.air.tile.title": "Luft",

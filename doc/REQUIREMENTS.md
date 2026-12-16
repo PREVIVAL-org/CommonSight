@@ -1,6 +1,6 @@
 # Requirements: CommonSight
 
-As of: 2026-12-16 (wind direction and gusts of the weather places: Q-WE-06; wind line in the tooltip: Q-WE-07, changes to D-16, K-07); before: 2026-12-13 (language model for the topics of the news: F-21 to F-23, Q-NE-08 to Q-NE-11, changes to Q-NE-04, Q-NE-07)
+As of: 2026-12-16 (integrations, forum thread for a warning: X-01 to X-08, X-WT-01 to X-WT-08; wind direction and gusts of the weather places: Q-WE-06; wind line in the tooltip: Q-WE-07, changes to D-16, K-07); before: 2026-12-13 (language model for the topics of the news: F-21 to F-23, Q-NE-08 to Q-NE-11, changes to Q-NE-04, Q-NE-07)
 This document describes the **functional scope** of CommonSight.
 
 ---
@@ -10,7 +10,7 @@ This document describes the **functional scope** of CommonSight.
 ### 0.1 Scope
 
 - This document describes **what** CommonSight must do functionally. The **how** (fetchers, snapshots, MapLibre/PMTiles, custom element, React as UI layer) is described in `ARCHITECTURE.md` and is only picked up here where it changes requirements.
-- The domain logic that had to be checked explicitly (marked [approved]) was approved on 2026-09-28; Q-NE-05 (changed), Q-NE-07 and U-85 on 2026-12-13; F-21 to F-23, Q-NE-08 to Q-NE-11 and the changes to Q-NE-04 and Q-NE-07 (language model) also on 2026-12-13, as was Q-NE-10.AC07 (failing plugin store); Q-WE-06 (wind direction and gusts), Q-WE-07 and the changes to D-16 and K-07 (wind line in the tooltip) on 2026-12-16.
+- The domain logic that had to be checked explicitly (marked [approved]) was approved on 2026-09-28; Q-NE-05 (changed), Q-NE-07 and U-85 on 2026-12-13; F-21 to F-23, Q-NE-08 to Q-NE-11 and the changes to Q-NE-04 and Q-NE-07 (language model) also on 2026-12-13, as was Q-NE-10.AC07 (failing plugin store); Q-WE-06 (wind direction and gusts), Q-WE-07 and the changes to D-16 and K-07 (wind line in the tooltip) on 2026-12-16, as were X-01 to X-08 and X-WT-01 to X-WT-08 (integrations) and their change (the plugin tells only the label; result of an action: X-01, X-03, X-04, X-WT-01).
 - General requirements on the architecture are in section 12.
 
 ### 0.2 Markings
@@ -23,7 +23,7 @@ This document describes the **functional scope** of CommonSight.
 | **[approved]** | Domain logic that had to be checked functionally in particular; approved functionally on the date named in 0.1 and to be implemented as described here |
 | **[draft]** | New or changed requirement, not yet approved; acceptance criteria (`<ID>.AC<nn>`) are listed below its table. No test cases or implementation are derived before it is approved |
 
-Requirement IDs: `D-` data model, `Q-` sources/layers, `B-` assessment, `F-` fetcher, `A-` delivery, `U-` user interface, `K-` map, `T-` theming, `I-` i18n, `E-` embedding/host page, `R-` legal/attribution, `N-` non-functional.
+Requirement IDs: `D-` data model, `Q-` sources/layers, `B-` assessment, `F-` fetcher, `A-` delivery, `U-` user interface, `K-` map, `T-` theming, `I-` i18n, `E-` embedding/host page, `R-` legal/attribution, `N-` non-functional, `X-` integrations (actions in other systems).
 
 ### 0.3 Terms
 
@@ -36,6 +36,8 @@ Requirement IDs: `D-` data model, `Q-` sources/layers, `B-` assessment, `F-` fet
 | **Item** | an element of a snapshot (warning, station, place, notice, index) |
 | **Assessment** | classification of a measured value (`normal`, `elevated`, `high`, `unknown`) |
 | **Language model** | an external AI model reached through its API (F-21), e.g. Claude Haiku via the Anthropic API; used to assign news to topics (Q-NE-08) |
+| **Integration** | a plugin that connects CommonSight to another system and offers **actions** there for single items, e.g. a forum thread for a warning (X-01) |
+| **Action** | something an integration does in the other system for one item on behalf of the visitor, started with a button in the detail sheet (X-02) |
 
 ---
 
@@ -655,6 +657,100 @@ Apply to backend and frontend. The concrete rules and how they are checked are i
 | N-04 | **No catch-all classes.** No classes or modules that bundle several sources, layers or tasks. | MUST |
 | N-05 | **Isolated testability.** Every building block of the domain logic can be tested without network, file system and clock, and is tested that way. | MUST |
 | N-06 | **Checkable and checked.** Compliance with N-01 to N-05 is checked automatically in the build where possible and otherwise in code review; a violation prevents acceptance. | MUST |
+
+---
+
+## 13. Integrations
+
+Concept: an integration plugin offers actions in another system for single items; the first one creates a thread for a warning in a WoltLab forum (previval.org). Decided with the product owner on 2026-12-16; approved on 2026-12-16.
+
+### 13.1 Integration API (generic)
+
+| ID | Requirement | Prio |
+|---|---|---|
+| X-01 | **Integration plugins:** a further kind of plugin in `plugins/integrations/<id>/` declares one or more actions, each with an id, the items it applies to (layer and kind of item), the label of its button and the label once done (German texts of the plugin). The operator activates an integration with its settings in `config.php` (`integrations`); without an active integration no button appears anywhere *(changed and approved 2026-12-16: an action declares only the label of its button and, optionally, the label of its confirm button; no label once done. Look and typography of button, link and dialog are CommonSight's, AC04)* | MUST [approved] |
+| X-02 | **Button in the detail sheet:** for an item an active action applies to, the detail sheet shows a button with the label of the action, only for visitors the start page admits. Which button shows depends on the state of the action for this item and this visitor (X-03), asked when the detail sheet opens; until the answer there is no button | MUST [approved] |
+| X-03 | **State of an action** for an item and a visitor: `available` (button with the label of the action, X-04), `done` with an address (button with the label once done, opens the address in a new tab), `unavailable` (no button, e.g. the visitor may not do it). If the state cannot be determined, there is no button *(changed and approved 2026-12-16: `done` carries the result of the action, X-04: confirmation message, result link and link text, each optional. The detail sheet shows a link only when the result has a result link: its link text, or without one the complete address, opened in a new tab; without a result link it shows neither button nor link. AC03 to AC05 replace AC01)* | MUST [approved] |
+| X-04 | **Carrying out with preview:** the button opens a dialog with the content the action will create (preview from the plugin) and an optional comment of the visitor (plain text, at most 1,000 characters), and the buttons "Abbrechen" (cancel) and the confirm label of the action. Confirmed: on success the state becomes `done` with its address and the dialog shows "Erledigt" with the link; on failure the dialog stays open with the message of X-08 *(changed and approved 2026-12-16: the confirm button carries the confirm label of the plugin, "Absenden" (send) if it declares none. On success the plugin returns the result: `confirmationMessage`, `resultLink` (http or https), `linkText`, each optional, texts of the plugin. The dialog shows the confirmation message, "Die Aktion wurde durchgeführt." (the action was carried out) if there is none; below it the result link with its link text, or without one the complete address; without a result link no link. The state becomes `done` with this result (X-03). A refusal keeps its message of the plugin. AC05 to AC09 replace AC01 and AC02)* *(changed 2026-12-16 by decision of the product owner: no comment field, in no action; the dialog shows the preview and the two buttons only, the browser sends no comment; AC03 retired, AC10 replaces AC05)* *(added 2026-12-16 by decision of the product owner: the preview of the plugin can say that there is nothing to carry out; the dialog then shows the preview and "Schließen" (close) only, and the server refuses carrying it out without asking the plugin to, AC11)* | MUST [approved] |
+| X-05 | **Endpoint** `api/action.php`: asking the state, the preview and carrying out. Protected like the error reports (A-08): only visitors the start page admits (`403`), not from a foreign site (`403`), carrying out only with `POST` (`405`), at most 16 KB (`413`). The browser sends only layer, scope, item id, action id and the comment; the server takes the item from its **current snapshot** (an item no longer there: `404`) *(changed 2026-12-16 by decision of the product owner: no comment field, in no action; the dialog shows the preview and the two buttons only, the browser sends no comment)* | MUST [approved] |
+| X-06 | **Identity of the visitor:** the auth provider (section 8 of PLUGIN-DEVELOPMENT) names the visitor it admits (id and name in the community); an action acts in that identity. Without an identity (no auth provider, or it names none) every action is `unavailable` *(changed and approved 2026-12-16: **no identity in the core.** CommonSight manages no identity and no permissions of visitors; besides the start page gate (an auth provider plugin) it knows nothing about who a visitor is, and the integration interface has no visitor. The core hands the integration the cookies of the request and the address of the start page; whether an action needs to know the visitor, and how it learns it, is the plugin's business, e.g. `woltlab-thread` from the forum session, X-WT-01. A plugin that cannot learn what it needs answers `unavailable`. AC02, AC03 replace AC01)* | MUST [approved] |
+| X-07 | (retired) **Limit:** a visitor carries out at most 10 actions per hour (`429` beyond, message "Zu viele Aktionen. Bitte später erneut versuchen." (too many actions, try again later)) *(retired 2026-12-16: a limit per visitor needs to tell visitors apart, which the core does not, X-06; a plugin that needs a limit keeps its own, e.g. X-WT-09)* | SHOULD [approved] |
+| X-08 | **Failures:** the other system unreachable or refusing: "Aktion fehlgeschlagen. Bitte später erneut versuchen." (action failed, try again later); item no longer in the snapshot: "Diese Meldung ist nicht mehr aktuell." (this item is no longer current). The log gets action, layer, item id, outcome and cause, never the comment, name or id of the visitor *(changed 2026-12-16 by decision of the product owner: no comment field, in no action; the dialog shows the preview and the two buttons only, the browser sends no comment: the log gets nothing of the request)* | MUST [approved] |
+
+**Acceptance criteria X-01 to X-08**
+
+- **X-01.AC01** Given no integration in `config.php`, when a visitor opens the detail sheet of a warning, then it has no action button and the browser asks `api/action.php` nothing.
+- **X-01.AC02** Given an active integration whose action applies to layer `warnings`, kind `warning`, when a visitor opens the detail sheet of a gauge (layer `water`), then it has no action button.
+- **X-01.AC03** Given an integration with an invalid setting, when `fetcher.php check` runs, then it reports the setting as a configuration error.
+- **X-01.AC04** Given the action `note` declared with label "Testaktion" and no confirm label, when the status lists the actions, then the action carries its label and no other text.
+- **X-02.AC01** Given an active action for warnings and an admitted visitor for whom it is `available`, when the visitor opens the detail sheet of a warning, then it shows one button with the label of the action.
+- **X-02.AC02** Given the same, while the state has not been answered yet, then the detail sheet shows no button.
+- **X-03.AC01** (retired 2026-12-16: replaced by AC03 to AC05) Given the state `done` with address `https://forum.example/thread/1`, when the detail sheet opens, then the button carries the label once done and opens that address in a new tab.
+- **X-03.AC02** Given the state `unavailable`, or `api/action.php` answers with an error or not within 10 s, when the detail sheet opens, then it has no action button.
+- **X-03.AC03** Given the state `done` with result link `https://forum.example/thread/1` and link text "Zum Thema im Forum", when the detail sheet opens, then it shows the link "Zum Thema im Forum" to that address, opening in a new tab, and no action button.
+- **X-03.AC04** Given the state `done` with result link `https://forum.example/thread/1` and no link text, when the detail sheet opens, then the link reads "https://forum.example/thread/1".
+- **X-03.AC05** Given the state `done` without result link, when the detail sheet opens, then it shows neither an action button nor a link.
+- **X-04.AC01** (retired 2026-12-16: replaced by AC05, AC06) Given an `available` action, when the visitor presses its button, then a dialog shows the title and text of the preview, an empty comment field, "Abbrechen" and the confirm label.
+- **X-04.AC02** (retired 2026-12-16: replaced by AC07 to AC09) Given the dialog with the comment "Bei uns schon Hagel", when the visitor confirms and the action succeeds, then the dialog shows "Erledigt" with the link to the result, and the button in the detail sheet changes to the label once done.
+- **X-04.AC03** (retired 2026-12-16: no comment field) Given a comment of 1,001 characters, then the confirm button is disabled and the field says "Höchstens 1.000 Zeichen" (at most 1,000 characters); the server refuses such a comment with `400`.
+- **X-04.AC04** Given the dialog, when the visitor presses "Abbrechen", then nothing is sent and the state stays `available`.
+- **X-04.AC05** (retired 2026-12-16: replaced by AC10, no comment field) Given an `available` action with confirm label "Ausführen", when the visitor presses its button, then a dialog shows the title and text of the preview, an empty comment field, "Abbrechen" and "Ausführen".
+- **X-04.AC06** Given an action without confirm label, when the dialog opens, then its confirm button reads "Absenden".
+- **X-04.AC07** Given the dialog, when the visitor confirms and the plugin returns confirmation message "Thema erstellt", result link `https://forum.example/thread/7` and link text "Öffnen", then the dialog shows "Thema erstellt" and the link "Öffnen" to that address, and the detail sheet shows the link "Öffnen" instead of the button.
+- **X-04.AC08** Given the plugin returns a result without confirmation message and without result link, when the visitor confirms, then the dialog shows "Die Aktion wurde durchgeführt." and no link, and the detail sheet shows neither button nor link.
+- **X-04.AC10** Given an `available` action with confirm label "Ausführen", when the visitor presses its button, then a dialog shows the title and text of the preview, "Abbrechen" and "Ausführen", and no comment field.
+- **X-04.AC11** Given an action whose preview says that there is nothing to carry out, when the visitor presses its button, then the dialog shows the preview and "Schließen", no confirm button and no "Abbrechen"; a request to carry it out is answered `403` and the plugin does not carry out.
+- **X-04.AC09** Given the plugin returns result link `https://forum.example/thread/7` without link text, when the visitor confirms, then the dialog shows the link "https://forum.example/thread/7".
+- **X-05.AC01** Given a visitor the start page does not admit, when they post to `api/action.php`, then the answer is `403` and nothing is carried out.
+- **X-05.AC02** Given a request with `Sec-Fetch-Site: cross-site`, then the answer is `403`.
+- **X-05.AC03** Given carrying out with `GET`, then the answer is `405` with `Allow: POST`.
+- **X-05.AC04** Given a body of more than 16 KB, then the answer is `413`.
+- **X-05.AC05** Given a request for an item id that is not in the current snapshot of the layer and scope, then the answer is `404` and the dialog shows "Diese Meldung ist nicht mehr aktuell."
+- **X-05.AC06** Given a request that also sends a title or text, then the server ignores them and uses only the item from its snapshot (also a field `comment`, 2026-12-16).
+- **X-06.AC01** (retired 2026-12-16: replaced by AC02, AC03) Given an auth provider that admits but names no identity (or no auth provider at all), then every action is `unavailable`.
+- **X-06.AC02** Given no auth provider and an action whose plugin needs to know nothing about the visitor, when a visitor opens the detail sheet of a warning, then the button shows and the action can be carried out.
+- **X-06.AC03** Given a request with the cookie `forum_session=abc123`, when the state of an action is asked, its preview loaded or it is carried out, then the plugin receives that cookie with the call.
+- **X-07.AC01** (retired 2026-12-16, with X-07) Given a visitor who carried out 10 actions within the last hour, when they confirm an eleventh, then the answer is `429` and the dialog shows "Zu viele Aktionen. Bitte später erneut versuchen."
+- **X-08.AC01** Given the other system answers with an error, when the visitor confirms, then the dialog stays open with "Aktion fehlgeschlagen. Bitte später erneut versuchen.", and the log line holds action, layer, item id, outcome and cause, and nothing of the request (no cookie).
+
+### 13.2 Integration `woltlab-thread`: forum thread for a warning (previval.org)
+
+| ID | Requirement | Prio |
+|---|---|---|
+| X-WT-01 | **Scope:** the integration `woltlab-thread` offers for every warning (layer `warnings`, kind `warning`, DE, AT, CH) the action "Thema im Forum erstellen" (create a thread in the forum), once done "Zum Thema im Forum" (to the thread in the forum), confirm label "Im Forum posten" (post in the forum) *(changed and approved 2026-12-16: "Zum Thema im Forum" is the link text of its result, X-04, with the confirmation message "Das Thema wurde im Forum erstellt." (the thread was created in the forum) and the address of the thread as result link; the state `done` carries the same link text and link)*. Settings: address of the forum, id of the board (previval.org: 69, "Warnmeldungen DE/AT/CH"), shared secret. It needs the auth provider `woltlab` of the same forum (X-06) *(changed and approved 2026-12-16: it no longer depends on the auth provider. It learns the user itself: from the forum's session cookie (setting: name of the cookie), which it hands to the forum package; the package resolves the session to the user. Without a session of a user its action is `unavailable`. AC02 retired)* | MUST [approved] |
+| X-WT-02 | **Forum package:** a WoltLab package (part of the integration, installed in the forum by its administrator) offers the forum side: it creates the thread with the means of the forum itself, so that counters, notifications and search index stay right, in the name of the given user in the configured board, and answers the state (X-03). CommonSight calls it server to server; every call is signed with the shared secret and a time stamp, the package refuses calls without a valid signature or older than 5 minutes | MUST [approved] |
+| X-WT-03 | **Who may:** the action is `available` only for a user who exists in the forum, is not banned and may start threads in the board; otherwise `unavailable`. The package checks this again when carrying out | MUST [approved] |
+| X-WT-04 | **One thread per warning:** the key of a warning is scope, layer and item id (stable per D-10, also across updates of the warning). If a thread for the key exists in the board, the state is `done` with its address for every user. If that thread was deleted, the key is free again. Two users at the same time get one thread: the second gets `done` with the thread of the first | MUST [approved] |
+| X-WT-05 | **Title:** "<level> <hazard>: <area>" in the wording of the box (U-83), e.g. "Orange Gewitter: Wien, Niederösterreich", cut to 255 characters with "…" *(changed 2026-12-16 by decision of the product owner: the plugin keeps its own German texts for level, hazard and source, as the core resolves no texts on the server; a hazard it does not know is replaced by the title of the warning, a warning without colour level takes its severity, e.g. "Schwer")* | MUST [approved] |
+| X-WT-06 | **First post:** the comment of the visitor (if any) as its own paragraph first, then: level and hazard, area, validity, the text of the warning (description and instructions as delivered), "Quelle: <source>" with the link of the warning (D-10 `url`), and "In CommonSight ansehen" with a link to the start page with country and region of the warning in the view "Warnungen & Ereignisse" (U-62). The comment goes in as plain text: markup in it is shown, not interpreted *(changed 2026-12-16 by decision of the product owner: no comment; the first post starts with level and hazard. AC02 retired, AC01 without the comment)* | MUST [approved] |
+| X-WT-07 | **Preview:** the dialog (X-04) shows exactly the title and first post that will be posted (without the comment, which follows from the field) *(changed 2026-12-16: there is no comment)* | MUST [approved] |
+| X-WT-09 | **Limit** *(added and approved 2026-12-16, replaces X-07 for this integration)*: the forum package lets a user create at most 10 threads per hour through CommonSight; beyond it the action is refused with the message "Zu viele Aktionen. Bitte später erneut versuchen." | SHOULD [approved] |
+| X-WT-08 | **Failures:** forum package not reachable, signature refused or other error: message of X-08; the user cannot start threads (any more): state `unavailable` and the message "Du darfst in diesem Forum keine Themen erstellen." (you may not create threads in this forum) | MUST [approved] |
+
+**Acceptance criteria X-WT-01 to X-WT-08**
+
+- **X-WT-01.AC01** Given the integration with forum `https://previval.org/forum/`, board 69, a secret and the name of the forum's session cookie, when a logged-in member who may post opens the detail sheet of an AT warning without a thread, then the button "Thema im Forum erstellen" shows. *(changed 2026-12-16 by decision of the product owner: without the auth provider, as X-WT-01 no longer depends on it; the criterion checks the same)*
+- **X-WT-01.AC02** (retired 2026-12-16: no dependency on the auth provider) Given the integration but the auth provider of another forum or none, then `fetcher.php check` reports a configuration error.
+- **X-WT-02.AC01** Given a call to the forum package with a wrong signature, or with a time stamp 6 minutes old, then the package refuses it and creates nothing.
+- **X-WT-02.AC02** Given a valid call to create, then the forum has a new thread in board 69 whose author is the user, the board's thread and post counters rose by one, and the thread is found by the forum search.
+- **X-WT-03.AC01** Given a banned user, or a user whose groups may not start threads in board 69, then the state is `unavailable` and there is no button.
+- **X-WT-03.AC02** Given a user who loses the permission between opening the dialog and confirming, then nothing is created and the dialog shows "Du darfst in diesem Forum keine Themen erstellen."
+- **X-WT-04.AC01** Given a thread created for warning `dwd:2.49.0.0.276.0.DWD.PVW.1734.1` (scope DE), when another user opens the detail sheet of that warning, then the button is "Zum Thema im Forum" and opens that thread.
+- **X-WT-04.AC02** Given the warning was updated (same id, new end time), then the state is still `done` with the same thread.
+- **X-WT-04.AC03** Given the thread was deleted in the forum, when the detail sheet opens, then the state is `available` again.
+- **X-WT-04.AC04** Given two users who confirm for the same warning at the same time, then exactly one thread exists and both end with `done` and its address.
+- **X-WT-05.AC01** Given the AT warning level orange, hazard "Gewitter", area "Wien, Niederösterreich", then the title is "Orange Gewitter: Wien, Niederösterreich".
+- **X-WT-05.AC02** Given an area of 300 characters, then the title has 255 characters and ends with "…".
+- **X-WT-06.AC01** Given this warning, then the first post starts with "Warnstufe Orange · Gewitter", followed by "Wien, Niederösterreich", "Gültig ab 28.09., 12:00 bis 29.09., 08:00", the warning text, "Quelle: GeoSphere Austria" with the link of the warning, and "In CommonSight ansehen" linking to `<start page>?country=AT&region=AT-9&view=events`.
+- **X-WT-06.AC02** (retired 2026-12-16: no comment) Given the comment `<b>fett</b> [url=https://x.example]x[/url]`, then the post shows these characters literally, without bold text or link.
+- **X-WT-06.AC03** (retired 2026-12-16: same as AC01 without comment) Given no comment, then the first post starts with "Warnstufe Orange · Gewitter".
+- **X-WT-07.AC01** Given the dialog for this warning, then its preview shows the same title and lines as X-WT-05.AC01 and X-WT-06.AC01.
+- **X-WT-09.AC01** Given a user who created 10 threads through CommonSight within the last hour, when they confirm an eleventh, then nothing is created and the dialog shows "Zu viele Aktionen. Bitte später erneut versuchen."
+- **X-WT-08.AC01** Given the forum package does not answer within 10 s, when the user confirms, then the dialog shows "Aktion fehlgeschlagen. Bitte später erneut versuchen." and no thread exists.
+
+*Change approved 2026-12-16, decided with the product owner: the plugin tells only the label (and optionally the confirm label, default "Absenden"); look and typography are CommonSight's; the result of an action is confirmation message (default "Die Aktion wurde durchgeführt."), result link and link text, each optional; a refusal keeps the message of the plugin. Assumed without asking: the texts of a result are German texts of the plugin (keys of its `messages/de.json`, with parameters, as all plugin texts, I-01); the detail sheet shows only the link of a done action, not its confirmation message.*
+
+*Approved 2026-12-16. Decided with the product owner: a forum package with a server call (no direct database write, no pre-filled form), one thread per warning with a link to it, preview with an optional comment, the template of X-WT-05/06. Assumed without asking: the integration is a general WoltLab one with previval.org as its configuration; the limit of 10 actions per hour (X-07); a comment of at most 1,000 characters; the link goes to country and region of the warning, as a link to a single warning does not exist yet (U-62); the log keeps nothing about the visitor (as A-08); the labels "Thema im Forum erstellen", "Zum Thema im Forum", "Im Forum posten".*
 
 ---
 

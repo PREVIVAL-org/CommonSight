@@ -946,3 +946,67 @@
   font-family: var(--_font-family);
   font-size: var(--_font-size-sm);
 }
+
+/* Integration actions in the detail sheet and their dialog (X-02 to X-04) */
+.item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--_space-2);
+}
+
+/* A link without link text shows its whole address. */
+.item-actions .button,
+.action-dialog a {
+  overflow-wrap: anywhere;
+}
+
+.action-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: var(--_overlay);
+}
+
+.action-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 71;
+  display: flex;
+  flex-direction: column;
+  gap: var(--_space-3);
+  width: min(520px, calc(100vw - 2 * var(--_space-4)));
+  max-height: calc(100vh - 2 * var(--_space-4));
+  padding: var(--_space-4);
+  overflow-y: auto;
+  border-radius: var(--_radius);
+  background: var(--_surface-raised);
+  color: var(--_text);
+  box-shadow: var(--_shadow-raised);
+  font-family: var(--_font-family);
+  font-size: var(--_font-size);
+  line-height: var(--_line-height);
+  transform: translate(-50%, -50%);
+}
+
+.action-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_space-1);
+  padding: var(--_space-2) var(--_space-3);
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius);
+  overflow-wrap: anywhere;
+}
+
+.action-preview p {
+  margin: 0;
+}
+
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--_space-2);
+}

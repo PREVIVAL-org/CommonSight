@@ -425,6 +425,23 @@ The key is a secret like a password: it appears in no log, no check output and n
 
 Cost with Claude Haiku 5.5: about 300 new notices a day, each asked once, cost well under 1 USD a month; the limit of 1000 requests a day keeps it below about 3 USD even in the worst case. `modelScope` `'keywordMatches'` lowers it further.
 
+## `integrations` – actions in other systems
+
+An integration connects CommonSight with another system, e.g. a forum (REQUIREMENTS section 13). It offers actions on items, e.g. "Im Forum besprechen" on a warning: a button in the detail sheet opens a preview, and on confirmation the integration carries it out in the other system, e.g. creates a thread, then the sheet links to the result. The integrations are packages in `plugins/integrations/`; without this section no button appears anywhere.
+
+| Key | Type, default | Meaning |
+|---|---|---|
+| `<id>` | the id of an integration package | activates it |
+| `<id>.settings` | array, `[]` | settings of the integration, checked by it (see its `INTEGRATION.md`) |
+
+```php
+'integrations' => [
+    'example-forum' => ['settings' => ['url' => 'https://forum.example.org/']],
+],
+```
+
+Actions are offered to every visitor the start page admits (with `auth` only to those the provider admits). CommonSight knows nothing else about a visitor: whether an action needs to know who acts, and whether it limits how often, is the business of the integration (see its `INTEGRATION.md`). To try the buttons without a real integration, activate `'placeholder' => []`: it only says that no plugin is available. The log (`logs/fetcher.log`, events `action.done`, `action.refused`, `action.failed`) names integration, action, layer and item, never anything of the request. `fetcher.php check` creates each integration and lists its actions; an unknown id or settings it refuses fail the check.
+
 ## `situation` – the situation level for other sites
 
 `api/situation.php` answers per country the situation level from 1 (nothing) to 5 (massive situation), formed only from the official warnings (concept in `internal/SITUATION-LEVEL.md`), e.g. for a box in a forum (INSTALLATION, "Situation box in a forum"). The data is public like the snapshots; a page of another site may read it in the browser only when its origin is named here (CORS). A subdomain is another origin too: a forum at `https://example.org` reading CommonSight at `https://lagezentrum.example.org` needs its entry.

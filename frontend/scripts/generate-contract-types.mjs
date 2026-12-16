@@ -46,13 +46,16 @@ async function prepareWorkCopy() {
 
 const root = {
   title: 'ContractRoot',
-  description: 'Collective root only for generation; refers to the two entry schemas.',
+  description: 'Collective root only for generation; refers to the entry schemas and the answers of the actions.',
   type: 'object',
   properties: {
     snapshot: { $ref: 'snapshot.schema.json' },
     status: { $ref: 'status.schema.json' },
+    actionState: { $ref: 'action.schema.json#/$defs/actionStateAnswer' },
+    actionPreview: { $ref: 'action.schema.json#/$defs/actionPreviewAnswer' },
+    actionError: { $ref: 'action.schema.json#/$defs/actionErrorAnswer' },
   },
-  required: ['snapshot', 'status'],
+  required: ['snapshot', 'status', 'actionState', 'actionPreview', 'actionError'],
   additionalProperties: false,
 };
 

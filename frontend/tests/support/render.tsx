@@ -9,20 +9,22 @@ import type { ReactElement } from 'react';
 import { createSelectors } from '../../src/state/selectors';
 import type { AppStoreBundle } from '../../src/state/store';
 import { MapContainerContext, PortalContainerContext, ServicesContext } from '../../src/ui/services';
+import type { Translator } from '../../src/i18n/translator';
 import { formats, t } from './deps';
 import { createTestStore } from './store';
 
 export function renderWithServices(
   ui: ReactElement,
   bundle: AppStoreBundle = createTestStore(),
+  translator: Translator = t,
 ): RenderResult & { bundle: AppStoreBundle } {
   const portal = document.createElement('div');
   document.body.append(portal);
   const mapContainer = document.createElement('div');
   const services = {
     ...bundle,
-    selectors: createSelectors({ t, format: formats }, new Intl.Collator('de')),
-    t,
+    selectors: createSelectors({ t: translator, format: formats }, new Intl.Collator('de')),
+    t: translator,
   };
   const result = render(
     <ServicesContext.Provider value={services}>

@@ -25,7 +25,10 @@ use CommonSight\Sdk\Source\SourceExpectations;
 use CommonSight\Tests\Support\InMemoryOutcomes;
 use PHPUnit\Framework\TestCase;
 
-/** Concept "sources as plugins", 6: the latest outcome of a source is kept for its layer, readable by its release only. */
+/**
+ * Concept "sources as plugins", 6: the latest outcome of a source is kept for its layer, readable by its release only;
+ * its last good outcome also survives an update (F-05).
+ */
 final class OutcomeArchiveTest extends TestCase
 {
     public function testKeepsTheOutcomeForTheSameReleaseOnly(): void
@@ -104,6 +107,40 @@ final class OutcomeArchiveTest extends TestCase
         $loaded = $archive->load($plan);
         self::assertSame([false, 2], [$loaded?->kept, count($loaded->items ?? [])]);
         self::assertNull($archive->lastGood($plan, $this->at(120)), 'nothing to stand in for');
+    }
+
+    public function testTheLastGoodOutcomeSurvivesAnUpdate(): void
+    {
+        $store = new InMemoryOutcomes();
+        $plan = $this->plan();
+        $old = new OutcomeArchive($store, 'r1');
+        $old->save($plan, $this->success([$this->item()]), $this->at(0));
+        $new = new OutcomeArchive($store, 'r2');
+
+        $pending = $new->lastGood($plan, $this->at(60));
+        self::assertSame([false, 1], [$pending?->kept, count($pending->items ?? [])], 'not run in the new release yet, its last run fine: shown as it is, not as unreachable');
+        self::assertNull($new->load($plan), 'the latest result stays with its release');
+
+        $old->save($plan, SourceResult::failure($plan->source->description, 'timeout'), $this->at(120));
+        $failedBefore = $new->lastGood($plan, $this->at(180));
+        self::assertSame([true, 1], [$failedBefore?->kept, count($failedBefore->items ?? [])], 'failed just before the update, still in its backoff: kept, reported as unreachable');
+
+        $new->save($plan, SourceResult::failure($plan->source->description, 'timeout'), $this->at(240));
+        $failedAfter = $new->lastGood($plan, $this->at(300));
+        self::assertSame([true, 1], [$failedAfter?->kept, count($failedAfter->items ?? [])], 'the first run of the new release fails too');
+        self::assertNull($new->lastGood($plan, $this->at(OutcomeArchive::KEEP_AFTER_FAILURE_SEC + 1)), 'still four hours from the last success');
+
+        $new->save($plan, $this->success([$this->item(), $this->item('m:2')]), $this->at(360));
+        self::assertNull($new->lastGood($plan, $this->at(360)), 'answered again: nothing to stand in for');
+    }
+
+    public function testALastGoodOutcomeOfAnotherFormatIsSkipped(): void
+    {
+        $store = new InMemoryOutcomes();
+        $plan = $this->plan();
+        $store->outcomes['demo-DE'] = serialize(['format' => 1, 'release' => 'r1', 'result' => $this->success([$this->item()]), 'lastGood' => ['result' => $this->success([$this->item()]), 'at' => $this->at(0)->timestamp]]);
+
+        self::assertNull((new OutcomeArchive($store, 'r2'))->lastGood($plan, $this->at(60)));
     }
 
     /** @param list<MeasurementItem> $items */

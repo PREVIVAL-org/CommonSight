@@ -25,6 +25,7 @@ Ids are unique across both kinds and equal the folder name. The kind of a packag
 | `plugins/providers/` | all other sources: the data providers (`pegelonline`, `dwd-warnings`, `open-meteo-pollen`, …) |
 | `plugins/auth/` | the authentication providers of the start page (`woltlab`); see section 8 |
 | `plugins/models/` | the APIs of language models (`claude`); see section 9 |
+| `plugins/integrations/` | integrations with other systems that offer actions on items; see section 10 |
 
 The build refuses a package in the wrong group, in an unknown group or directly in `plugins/`.
 
@@ -770,3 +771,62 @@ final class ExampleApi implements ModelApi
 ```
 
 A source that uses the model for all records of a run at once does it in a `RecordStep` (`SourceParts::$records`), between parser and mapper. It returns the records and its diagnostics and must not throw: whatever fails, the records still go to the mapper. See `ModelTopicAssignment` of the news sources.
+
+## 10. Integrations
+
+A fifth kind of plugin connects another system, e.g. a forum, and offers actions on items: a button in the detail sheet, a preview, and on confirmation something carried out in the other system (REQUIREMENTS section 13, `doc/ARCHITECTURE.md` 6.8). Its package lies in `plugins/integrations/<id>/`: `plugin.php` returns an `IntegrationFactory`, `backend/` holds its code, `messages/de.json` the labels, `tests/` its tests, `INTEGRATION.md` what it creates, what it sends and which settings it reads. It has no frontend part: the core shows the buttons and the dialog, with its own look and texts; the plugin tells only the label of its button, optionally the label of the confirm button, and the result of carrying out (confirmation message, result link, link text, each optional). The detail sheet shows a done action as a link to its result, and nothing when the result has no link.
+
+```php
+final class ExampleForumFactory implements IntegrationFactory
+{
+    public function describe(): IntegrationDescription
+    {
+        return new IntegrationDescription('example-forum', 'Example forum', [
+            new ActionDescription(
+                'discuss',            // unique across all integrations
+                'warnings',           // layer
+                'warning',            // kind of item
+                new Msg('integration.example-forum.discuss.label'),    // button
+                new Msg('integration.example-forum.discuss.confirm'),  // confirm button, optional: default "Absenden"
+            ),
+        ]);
+    }
+
+    /** Settings from config.php (`integrations.<id>.settings`); invalid ones throw \InvalidArgumentException starting with the name of the setting. */
+    public function create(IntegrationEnvironment $environment): Integration
+    {
+        $url = $environment->settings->get('url')->string() ?? throw new \InvalidArgumentException('url: required');
+
+        return new ExampleForum($url, $environment->http);
+    }
+}
+
+final class ExampleForum implements Integration
+{
+    /** Available, done with its result, or unavailable; asked whenever the sheet opens the item. */
+    public function state(string $action, ActionSubject $subject): ActionState
+    {
+        $url = $this->findThread($subject->item->get('id')->string());
+
+        return $url === null ? ActionState::available() : ActionState::done($url, new Msg('integration.example-forum.discuss.open'));
+    }
+
+    /** What will be created: a title and the lines of the text, shown before the visitor confirms. */
+    public function preview(string $action, ActionSubject $subject): ActionPreview
+    {
+        return new ActionPreview($subject->item->get('title')->string() ?? '', ['Quelle: ' . $subject->pageUrl]);
+    }
+
+    /** Creates it as $subject->visitor; a refusal is unavailable with a message, a failure of the system ActionFailure. */
+    public function run(string $action, ActionSubject $subject): ActionState
+    {
+        return ActionState::done(
+            $this->createThread($subject),                              // result link, http(s)
+            new Msg('integration.example-forum.discuss.open'),           // link text; without it the address shows
+            new Msg('integration.example-forum.discuss.created'),        // confirmation; default "Die Aktion wurde durchgeführt."
+        );
+    }
+}
+```
+
+The core checks before it calls the integration: the start page admits the visitor, the item is taken from the current snapshot (never from the browser). It knows nothing else about the visitor: an integration that needs to know who acts learns it itself from the cookies in `ActionSubject::$cookies` (e.g. the session cookie of its forum), and one that needs a limit keeps its own; without what it needs it answers `ActionState::unavailable()`. A preview with `runnable: false` says that there is nothing to carry out (e.g. no plugin set up yet): the dialog then shows only the preview and "Schließen", and the core refuses carrying it out without calling `run()`. The package `plugins/integrations/placeholder` is the smallest integration. Rules: keep and log nothing about the visitor, put nothing of the request into an `ActionFailure` message, and return a result link only as http(s). The operator activates an integration with `'integrations' => ['<id>' => ['settings' => [...]]]`; `fetcher.php check` creates it and reports invalid settings.

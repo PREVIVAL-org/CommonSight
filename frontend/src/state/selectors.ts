@@ -1,6 +1,8 @@
 /**
  * Provides all derived values of the state as memoized selectors (Architecture 9.2).
  */
+import type { ActionSelectors } from './selectors/action-selectors';
+import { createActionSelectors } from './selectors/action-selectors';
 import type { HeaderSelectors } from './selectors/header-selectors';
 import { createHeaderSelectors } from './selectors/header-selectors';
 import type { ItemSelectors, TextServices } from './selectors/item-selectors';
@@ -21,7 +23,8 @@ export type Selectors = ItemSelectors &
   HeaderSelectors &
   OverviewSelectors &
   ListSelectors &
-  SheetSelectors;
+  SheetSelectors &
+  ActionSelectors;
 
 export function createSelectors(texts: TextServices, collator: Intl.Collator): Selectors {
   const items = createItemSelectors(texts);
@@ -33,5 +36,6 @@ export function createSelectors(texts: TextServices, collator: Intl.Collator): S
     ...createOverviewSelectors(items),
     ...createListSelectors(items, layers),
     ...createSheetSelectors(items, layers),
+    ...createActionSelectors(texts),
   };
 }
