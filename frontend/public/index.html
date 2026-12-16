@@ -38,7 +38,11 @@
         min-height: 100%;
         font-family: 'Open Sans', sans-serif;
       }
-      /* The element decides light or dark itself; the page behind it follows the system setting. */
+      /*
+       * The page behind the element (visible below short content) follows the theme in effect, which the element
+       * mirrors on itself as data-theme, also when chosen with its light/dark switch. Until the element has started,
+       * the system setting applies.
+       */
       body {
         background: #fafafa;
       }
@@ -46,6 +50,12 @@
         body {
           background: #1a1d21;
         }
+      }
+      body:has(commonsight-map[data-theme='light']) {
+        background: #fafafa;
+      }
+      body:has(commonsight-map[data-theme='dark']) {
+        background: #1a1d21;
       }
       commonsight-map {
         display: block;
