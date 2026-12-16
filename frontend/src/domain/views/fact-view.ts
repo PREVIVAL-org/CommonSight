@@ -7,6 +7,8 @@ import type { ViewDeps } from './view-deps';
 export interface FactView {
   label: string;
   value: string;
+  /** also shown in the map tooltip (D-16, K-07) */
+  tooltip: boolean;
 }
 
 export function toFactViews(facts: readonly Fact[], deps: ViewDeps): FactView[] {
@@ -15,6 +17,7 @@ export function toFactViews(facts: readonly Fact[], deps: ViewDeps): FactView[] 
     return {
       label: deps.t.msg(fact.label),
       value: fact.unit === undefined ? value : `${value} ${fact.unit}`,
+      tooltip: fact.tooltip === true,
     };
   });
 }

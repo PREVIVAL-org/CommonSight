@@ -59,7 +59,8 @@
       "properties": {
         "label": { "$ref": "msg.schema.json" },
         "value": { "type": ["number", "string"] },
-        "unit": { "type": "string" }
+        "unit": { "type": "string" },
+        "tooltip": { "const": true, "description": "also shown in the map tooltip (K-07); absent when not" }
       },
       "required": ["label", "value"],
       "additionalProperties": false

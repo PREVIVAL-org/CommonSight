@@ -1,5 +1,7 @@
 {
   "source.open-meteo-weather.fact.wind": "Wind",
+  "source.open-meteo-weather.fact.windDirection": "Richtung",
+  "source.open-meteo-weather.fact.gusts": "Böen",
   "source.open-meteo-weather.fact.humidity": "Luftfeuchte",
   "source.open-meteo-weather.fact.precipitation": "Niederschlag",
   "source.open-meteo-weather.summary.weather.clear": "Klar",

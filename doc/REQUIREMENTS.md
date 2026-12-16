@@ -1,6 +1,6 @@
 # Requirements: CommonSight
 
-As of: 2026-12-13 (language model for the topics of the news: F-21 to F-23, Q-NE-08 to Q-NE-11, changes to Q-NE-04, Q-NE-07)
+As of: 2026-12-16 (wind direction and gusts of the weather places: Q-WE-06; wind line in the tooltip: Q-WE-07, changes to D-16, K-07); before: 2026-12-13 (language model for the topics of the news: F-21 to F-23, Q-NE-08 to Q-NE-11, changes to Q-NE-04, Q-NE-07)
 This document describes the **functional scope** of CommonSight.
 
 ---
@@ -10,7 +10,7 @@ This document describes the **functional scope** of CommonSight.
 ### 0.1 Scope
 
 - This document describes **what** CommonSight must do functionally. The **how** (fetchers, snapshots, MapLibre/PMTiles, custom element, React as UI layer) is described in `ARCHITECTURE.md` and is only picked up here where it changes requirements.
-- The domain logic that had to be checked explicitly (marked [approved]) was approved on 2026-09-28; Q-NE-05 (changed), Q-NE-07 and U-85 on 2026-12-13; F-21 to F-23, Q-NE-08 to Q-NE-11 and the changes to Q-NE-04 and Q-NE-07 (language model) also on 2026-12-13, as was Q-NE-10.AC07 (failing plugin store).
+- The domain logic that had to be checked explicitly (marked [approved]) was approved on 2026-09-28; Q-NE-05 (changed), Q-NE-07 and U-85 on 2026-12-13; F-21 to F-23, Q-NE-08 to Q-NE-11 and the changes to Q-NE-04 and Q-NE-07 (language model) also on 2026-12-13, as was Q-NE-10.AC07 (failing plugin store); Q-WE-06 (wind direction and gusts), Q-WE-07 and the changes to D-16 and K-07 (wind line in the tooltip) on 2026-12-16.
 - General requirements on the architecture are in section 12.
 
 ### 0.2 Markings
@@ -87,7 +87,7 @@ The contract is defined **as JSON Schema**. The TypeScript types of the frontend
 |---|---|---|
 | D-10 | Common fields of every item: `kind` (kind, D-11), `id` (stable, unique per layer), `title`, `url` (original source, only `http`/`https`), `source` (short name, if different from the layer default), `time` (measurement or report time), location (`lat`/`lon` and/or `geometry` as GeoJSON), `regionIds` | MUST |
 | D-11 | Every item has exactly one **kind** (`kind`) with its own defined fields. Mandatory fields of a kind are really mandatory; fields of other kinds do not occur. Kinds and fields see table below | MUST |
-| D-16 | **Additional values** (e.g. wind, humidity, PM2.5, discharge, water temperature, depth) are delivered structured as a list `facts`: label (key), value, unit. They do not appear as a finished sentence in a description | MUST |
+| D-16 | **Additional values** (e.g. wind, humidity, PM2.5, discharge, water temperature, depth) are delivered structured as a list `facts`: label (key), value, unit. They do not appear as a finished sentence in a description. *(Added and approved 2026-12-16: a fact may be marked `tooltip: true`; marked facts also appear in the map tooltip, K-07)* | MUST |
 | D-17 | Peculiarities of individual sources (e.g. eHYD code, BAFU level, PEGELONLINE status) are expressed through the fields of the kind (`sourceValue` of the assessment, `facts`), not through source-specific fields | MUST |
 
 **Kinds of items**
@@ -186,6 +186,33 @@ For all layers:
 | Q-WE-03 | Weather text from WMO code: 0 "Klar" (clear), 1-3 "Bewölkt" (cloudy), up to 48 "Nebel" (fog), up to 67 "Regen" (rain), up to 77 "Schneefall" (snowfall), up to 82 "Regenschauer" (rain showers), up to 86 "Schneeschauer" (snow showers), above that "Gewitter" (thunderstorm); missing "Wetterdaten" (weather data) | MUST |
 | Q-WE-04 | Value missing for individual places -> `partial` | MUST |
 | Q-WE-05 | Notice: model values for N selected places, at least one model point per state/canton, point values, no regional averages or station measurements; CC BY 4.0; free interface for non-commercial use | MUST |
+| Q-WE-06 | **Wind direction and gusts:** the request of Q-WE-01 additionally asks for the current values `wind_direction_10m` (degrees, direction the wind comes from) and `wind_gusts_10m` (km/h). Each place carries two more additional values (D-16) directly after wind: "Richtung" (direction) as one of the 8 German compass points `N`, `NO`, `O`, `SO`, `S`, `SW`, `W`, `NW` without unit, and "Böen" (gusts) in km/h. A compass point covers 45° centred on its direction; a value exactly on a boundary belongs to the next point clockwise. The direction is shown at any wind speed, also at 0 km/h. A missing direction or gust value, or a direction outside 0-360°, leaves only that additional value out; it does not make the layer `partial` (Q-WE-04 concerns the temperature only) | MUST [approved] |
+
+**Acceptance criteria Q-WE-06**
+
+- **Q-WE-06.AC01** Given any scope, when the request of the weather source is built, then its parameter `current` contains `wind_direction_10m` and `wind_gusts_10m` in addition to the values of Q-WE-01.
+- **Q-WE-06.AC02** Given a place with `wind_speed_10m` 14.8, `wind_direction_10m` 225, `wind_gusts_10m` 31.3, `relative_humidity_2m` 37 and `precipitation` 0.0, when it is mapped, then its facts are, in this order: "Wind" 14.8 km/h, "Richtung" `SW` (no unit), "Böen" 31.3 km/h, "Luftfeuchte" 37 %, "Niederschlag" 0.0 mm.
+- **Q-WE-06.AC03** Given the directions 0, 22, 22.5, 45, 67.4, 90, 135, 180, 202.4, 202.5, 270, 315, 337.4, 337.5 and 360°, when they are mapped, then the compass points are `N`, `N`, `NO`, `NO`, `NO`, `O`, `SO`, `S`, `S`, `SW`, `W`, `NW`, `NW`, `N` and `N`.
+- **Q-WE-06.AC04** Given a place with `wind_speed_10m` 0.0 and `wind_direction_10m` 0, when it is mapped, then it carries "Richtung" `N`.
+- **Q-WE-06.AC05** Given a place whose response has no `wind_direction_10m`, when it is mapped, then it has no fact "Richtung", keeps "Wind" and "Böen", and the place counts as valid (no rejection, layer not `partial` because of it).
+- **Q-WE-06.AC06** Given a place whose response has no `wind_gusts_10m`, when it is mapped, then it has no fact "Böen", keeps "Wind" and "Richtung", and the place counts as valid.
+- **Q-WE-06.AC07** Given a place with `wind_direction_10m` -5 or 400, when it is mapped, then it has no fact "Richtung" and keeps its other facts.
+
+*Approved 2026-12-16. Decided with the product owner: compass text instead of an arrow, gusts as their own fact, direction also at calm, missing values only leave the fact out. Assumed without asking (AC07): a direction outside 0-360° is treated as missing rather than normalised.*
+
+| ID | Requirement | Prio |
+|---|---|---|
+| Q-WE-07 | **Wind in the tooltip:** of the additional values of a place, "Wind", "Richtung" and "Böen" are marked for the tooltip (D-16, K-07); "Luftfeuchte" and "Niederschlag" are not. No other layer marks additional values so far | MUST [approved] |
+
+**Acceptance criteria Q-WE-07 and the changes to D-16, K-07**
+
+- **Q-WE-07.AC01** Given a place with the values of Q-WE-06.AC02, when it is mapped, then the facts "Wind", "Richtung" and "Böen" carry `tooltip: true`, and "Luftfeuchte" and "Niederschlag" carry no `tooltip`.
+- **Q-WE-07.AC02** Given this place in the snapshot, when the pointer rests on it on the map, then the tooltip shows the lines "Wien", "23,6 °C · Klar", "Wind 14,8 km/h · Richtung SW · Böen 31,3 km/h", "Modellwert, keine Messung" and the source line, in this order.
+- **Q-WE-07.AC03** Given a place without "Richtung" (Q-WE-06.AC05), when its tooltip is shown, then the wind line is "Wind 14,8 km/h · Böen 31,3 km/h".
+- **Q-WE-07.AC04** Given an item without any fact marked for the tooltip (e.g. a weather snapshot written before this change, or an air quality place), when its tooltip is shown, then it has no additional line and is otherwise unchanged.
+- **Q-WE-07.AC05** Given a marked fact whose text value is `<b>SW</b>`, when its tooltip is shown, then the text appears escaped, not as markup.
+
+*Approved 2026-12-16, asked for by the product owner: only the wind line for weather in the tooltip. The line uses the labels of the box ("Richtung SW") instead of a sentence ("aus SW"), so that tooltip and box keep the same wording (U-83). Label of the direction shortened from "Windrichtung" to "Richtung" on the same day (wording only, same criteria).*
 
 ### 3.3 `air` - air quality (model values)
 
@@ -481,7 +508,7 @@ Technology: MapLibre GL with PMTiles, map style from the theming variables.
 | K-04 | **Weather** as a label at the place: place name and rounded temperature | MUST |
 | K-05 | **Measuring points** (gauges, radiation, earthquakes, traffic, air) as circles in layer color or assessment color: `elevated` `#f97316`, `high` `#ef4444`, `unknown` `#94a3b8`. `high` and `elevated` larger, with a light border and **always in the foreground**; `unknown` semi-transparent and dashed (MapLibre circles cannot be dashed: drawn hollow with a gray outline instead, ARCHITECTURE 9.4, to be confirmed in the acceptance of T-08) | MUST |
 | K-06 | Lines and areas of other layers (e.g. ÖAMTC routes, MoWaS areas) are drawn | MUST |
-| K-07 | **Tooltip** on hover: the core details of the item's box (U-83), i.e. title, value with unit, for warnings area and validity, source and data status, assessment with justification. All content from sources is escaped | MUST |
+| K-07 | **Tooltip** on hover: the core details of the item's box (U-83), i.e. title, value with unit, for warnings area and validity, source and data status, assessment with justification. All content from sources is escaped. *(Added and approved 2026-12-16: the additional values marked for the tooltip, D-16, follow the value as one line `Label Wert · Label Wert …`, in the order and wording of the box, U-83; without marked values there is no such line)* | MUST |
 | K-08 | **Click** on an object opens the detail sheet of the item | MUST |
 | K-09 | "Auf Karte anzeigen" (show on map) from lists and detail sheet: activates the layer, switches to the map view, zooms to the geometry (at most zoom 11) or flies to the point (at least zoom 9) | MUST |
 | K-10 | The map is only drawn for active layers; not for `space` and layers with status `error` | MUST |

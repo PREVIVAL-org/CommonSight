@@ -83,7 +83,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 1.4,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -164,7 +165,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 1.1,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -247,7 +249,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 3.8,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -314,7 +317,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 7.1,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -395,7 +399,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 2.4,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -474,7 +479,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 11.2,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -555,7 +561,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 12.9,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -637,7 +644,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 2.9,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -718,7 +726,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 5.2,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -798,7 +807,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 5.5,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -881,7 +891,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 8.7,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -960,7 +971,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 5.0,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -1040,7 +1052,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 0.8,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -1121,7 +1134,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 5.1,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -1198,7 +1212,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 4.2,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -1279,7 +1294,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 3.6,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -1360,7 +1376,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 1.6,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -1443,7 +1460,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 8.0,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -1523,7 +1541,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 4.7,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -1605,7 +1624,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 6.4,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -1685,7 +1705,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 6.1,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -1766,7 +1787,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 2.5,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -1847,7 +1869,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 4.7,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -1921,7 +1944,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 9.1,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -2000,7 +2024,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 7.6,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {
@@ -2080,7 +2105,8 @@
                         "key": "source.open-meteo-weather.fact.wind"
                     },
                     "value": 4.0,
-                    "unit": "km/h"
+                    "unit": "km/h",
+                    "tooltip": true
                 },
                 {
                     "label": {

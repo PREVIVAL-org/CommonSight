@@ -15,10 +15,21 @@ use CommonSight\Sdk\Source\ItemMapper;
 use CommonSight\Sdk\Source\ParseContext;
 use CommonSight\Sdk\Source\RecordType;
 
-/** Maps the current weather values of a place to a model value: temperature, weather text, wind, humidity, precipitation (Q-WE-02). */
+/**
+ * Maps the current weather values of a place to a model value: temperature, weather text, wind, wind direction, gusts,
+ * humidity, precipitation (Q-WE-02, Q-WE-06). A missing value leaves only its fact out; the wind values are marked
+ * for the tooltip (Q-WE-07).
+ */
 final class WeatherMapper implements ItemMapper
 {
-    private const FACTS = [['wind_speed_10m', 'source.open-meteo-weather.fact.wind', 'km/h'], ['relative_humidity_2m', 'source.open-meteo-weather.fact.humidity', '%'], ['precipitation', 'source.open-meteo-weather.fact.precipitation', 'mm']];
+    private const DIRECTION = 'wind_direction_10m';
+    private const FACTS = [
+        ['wind_speed_10m', 'source.open-meteo-weather.fact.wind', 'km/h', true],
+        [self::DIRECTION, 'source.open-meteo-weather.fact.windDirection', null, true],
+        ['wind_gusts_10m', 'source.open-meteo-weather.fact.gusts', 'km/h', true],
+        ['relative_humidity_2m', 'source.open-meteo-weather.fact.humidity', '%', false],
+        ['precipitation', 'source.open-meteo-weather.fact.precipitation', 'mm', false],
+    ];
 
     public function __construct(private readonly WeatherCodeSummary $summary) {}
 
@@ -26,10 +37,13 @@ final class WeatherMapper implements ItemMapper
     {
         $record = RecordType::expect($record, CurrentValues::class);
         $facts = [];
-        foreach (self::FACTS as [$name, $label, $unit]) {
+        foreach (self::FACTS as [$name, $label, $unit, $tooltip]) {
             $value = $record->value($name);
+            if ($value !== null && $name === self::DIRECTION) {
+                $value = CompassPoint::of($value);
+            }
             if ($value !== null) {
-                $facts[] = new Fact(new Msg($label), $value, $unit);
+                $facts[] = new Fact(new Msg($label), $value, $unit, $tooltip);
             }
         }
 

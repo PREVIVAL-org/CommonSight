@@ -70,7 +70,7 @@ describe('measurement view', () => {
       dashed: true,
     });
     expect(dresden?.assessment.previous).toBe('Letzte Einordnung: HSW erreicht / überschritten');
-    expect(dresden?.facts).toEqual([{ label: 'Abfluss', value: '1.234,5 m³/s' }]);
+    expect(dresden?.facts).toEqual([{ label: 'Abfluss', value: '1.234,5 m³/s', tooltip: false }]);
   });
 
   it('keeps the backend label for unknown assessments and shows the previous one', () => {
@@ -98,7 +98,7 @@ describe('model value view', () => {
     expect(vienna?.value).toBe('18,5 °C');
     expect(vienna?.shortValue).toBe('18°');
     expect(vienna?.summary).toBe('Bewölkt');
-    expect(vienna?.facts[0]).toEqual({ label: 'Wind', value: '12,3 km/h' });
+    expect(vienna?.facts[0]).toEqual({ label: 'Wind', value: '12,3 km/h', tooltip: false });
     expect(vienna?.modelHint).toBe('Modellwert, keine Messung');
   });
 
