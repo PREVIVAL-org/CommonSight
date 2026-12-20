@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://commonsight.org/schema/v1/situation.schema.json",
   "title": "SituationResponse",
-  "description": "Response of the situation endpoint (concept: situation level, L-D4): the situation level of every country from its official warnings, e.g. for a box in a forum; and the advisories on IT security of all countries together (Q-IT-15).",
+  "description": "Response of the situation endpoint (concept: situation level, L-D4): the situation level of every country from its official warnings, e.g. for a box in a forum; and the advisories on IT security of all countries together (Q-IT-15). Every situation level in it is a PREVCON level in a field named level, null = unknown (E-08).",
   "type": "object",
   "properties": {
     "schema": { "const": 1 },
@@ -50,6 +50,10 @@
       "description": "The advisories on IT security of DE, AT and CH together (Q-IT-15); not related to a country. All figures null = unknown (no country has current data): no all-clear",
       "type": "object",
       "properties": {
+        "level": {
+          "description": "PREVCON level of IT security (Q-IT-17), on the scale of the countries: from the highest level among the advisories, 1 = none or the lowest; never 5; null = unknown (no country has current data): no all-clear",
+          "oneOf": [{ "type": "integer", "minimum": 1, "maximum": 4 }, { "type": "null" }]
+        },
         "count": { "description": "advisories shown (last 30 days)", "oneOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
         "recent": { "description": "those of the last 7 days", "oneOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
         "highest": {
@@ -83,7 +87,7 @@
           "type": "boolean"
         }
       },
-      "required": ["count", "recent", "highest", "categories", "newest", "incomplete"],
+      "required": ["level", "count", "recent", "highest", "categories", "newest", "incomplete"],
       "additionalProperties": false
     }
   }

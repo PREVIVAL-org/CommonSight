@@ -54,7 +54,7 @@ final class SituationAdvisoriesTest extends TestCase
 
         self::assertSame(
             ['count' => 4, 'recent' => 3, 'highest' => 4, 'categories' => self::DE_AND_AT, 'newest' => '2026-12-19T09:00:00Z', 'incomplete' => false],
-            $this->block(),
+            $this->figures(),
         );
     }
 
@@ -111,7 +111,7 @@ final class SituationAdvisoriesTest extends TestCase
     {
         self::assertSame(
             ['count' => null, 'recent' => null, 'highest' => null, 'categories' => null, 'newest' => null, 'incomplete' => false],
-            $this->block(),
+            $this->figures(),
         );
     }
 
@@ -153,6 +153,15 @@ final class SituationAdvisoriesTest extends TestCase
         self::assertIsArray($data);
 
         return $data;
+    }
+
+    /** @return array<string, mixed> the figures of Q-IT-15, without the level that Q-IT-17 added to the block */
+    private function figures(): array
+    {
+        $block = $this->block();
+        unset($block['level']);
+
+        return $block;
     }
 
     /** @return array<string, mixed> */

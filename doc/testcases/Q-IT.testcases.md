@@ -300,3 +300,40 @@ Data as before: CB1 is `WID-SEC-2026-5413`, "Apple iOS: Mehrere Schwachstellen",
 | Q-IT-16.AC05.TC01 | AC05 | automated, backend: 10 per run | 12 critical advisories `WID-SEC-2026-5401` to `-5412`, all "Apple iOS: Mehrere Schwachstellen", of 18 December, each with a document | fetch DE | 10 requests for documents; 12 items, 10 with `summary`, 2 without |
 | Q-IT-16.AC01.TC02 | AC01 | manual: live | development environment | run the fetcher, open "IT-Security" for DE | the CERT-Bund entries show a short text as on their page of `wid.cert-bund.de` |
 
+# Test cases for change 8 to 3.11: PREVCON level of IT security in the situation answer
+
+| Field | Value |
+|---|---|
+| Status | Accepted |
+| Derived from | "Change 8 to 3.11: PREVCON level of IT security in the situation answer", approved 2026-12-20 (`doc/REQUIREMENTS.md`) |
+| Accepted by | thomas, 2026-12-20 |
+
+Now is `2026-12-20T10:00:00Z`. Overviews as in the test cases for change 5: "overview of DE" (`count` 3, `highest` 4), "overview of AT" (`count` 1, `highest` `null`), "empty overview" (`count` 0, `highest` `null`). "Overview of DE with `highest` n" is the overview of DE with that value for `highest` and nothing else changed. Unless stated, all three countries are `ok` and were checked at `2026-12-20T09:58:00Z`.
+
+| ID | Criterion | Method | Initial state | Input / action | Expected result |
+|---|---|---|---|---|---|
+| Q-IT-17.AC01.TC01 | AC01 | automated, backend: highest rank 4 | layer `itsecurity`: DE with the overview of DE, AT with the overview of AT, CH with the empty overview | ask `api/situation.php` | `itsecurity`: `highest` 4, `level` 4, `incomplete` `false` |
+| Q-IT-17.AC02.TC01 | AC02 | automated, backend: rank 3 | DE with the overview of DE with `highest` 3, AT with the overview of AT, CH with the empty overview | ask | `highest` 3, `level` 3 |
+| Q-IT-17.AC02.TC02 | AC02 | automated, backend: rank 2 | as before, DE with `highest` 2 | ask | `highest` 2, `level` 2 |
+| Q-IT-17.AC02.TC03 | AC02 | automated, backend: rank 1 | as before, DE with `highest` 1 | ask | `highest` 1, `level` 1 |
+| Q-IT-17.AC02.TC04 | AC02 | automated, backend: the highest of two countries | DE with the overview of DE with `highest` 2, AT with the overview of AT with `highest` 3, CH with the empty overview | ask | `highest` 3, `level` 3 |
+| Q-IT-17.AC03.TC01 | AC03 | automated, backend: advisories without a level | DE with the overview of DE with `highest` `null`, AT with the overview of AT, CH with the empty overview | ask | `count` 4, `highest` `null`, `level` 1 |
+| Q-IT-17.AC03.TC02 | AC03 | automated, backend: no advisories | DE, AT and CH each with the empty overview | ask | `count` 0, `highest` `null`, `level` 1 |
+| Q-IT-17.AC04.TC01 | AC04 | automated, backend: no snapshot | as Q-IT-17.AC01.TC01, but CH has no state of the layer | ask | `level` 4; `incomplete` `true` |
+| Q-IT-17.AC04.TC02 | AC04 | automated, backend: failed | as Q-IT-17.AC01.TC01, but CH has the status `error` | ask | the same |
+| Q-IT-17.AC04.TC03 | AC04 | automated, backend: outdated | as Q-IT-17.AC01.TC01, but the layer of CH is outdated since `2026-12-20T09:00:00Z` | ask | the same |
+| Q-IT-17.AC04.TC04 | AC04 | automated, backend: the country with the level does not count | as Q-IT-17.AC01.TC01, but DE has the status `error` | ask | figures of AT and CH: `count` 1, `highest` `null`, `level` 1; `incomplete` `true` |
+| Q-IT-17.AC05.TC01 | AC05 | automated, backend: nothing known | no country has a state of the layer `itsecurity` | ask | `itsecurity`: `level` `null`, as `count` and `highest`; `incomplete` `false` |
+| Q-IT-17.AC06.TC01 | AC06 | automated, backend: the other figures stay | as Q-IT-17.AC01.TC01 | ask | `count` 4, `recent` 3, `highest` 4, `categories` `browser` 2, `mobile` 1, `network` 1, the other five 0, `newest` `2026-12-19T09:00:00Z`, `incomplete` `false`: the expected result of Q-IT-15.AC01.TC01 |
+| Q-IT-17.AC06.TC02 | AC06 | automated, backend: countries untouched | warnings of DE, AT, CH as in the tests of the situation level; once without and once with the layer `itsecurity` as in Q-IT-17.AC01.TC01 | ask twice | `countries` is identical in both answers |
+| E-08.AC01.TC01 | AC01 | automated, backend: answer | warnings of DE (level 2), AT and CH as in the tests of the situation level, and the layer `itsecurity` as in Q-IT-17.AC01.TC01 | ask | DE, AT, CH and `itsecurity` each carry `level`, a whole number from 1 to 5 |
+| E-08.AC01.TC02 | AC01 | automated, backend: unknown | no layer has a state | ask | DE, AT, CH and `itsecurity` each carry `level` `null` |
+| E-08.AC01.TC03 | AC01 | automated, contract: description | `contract/schema/situation.schema.json` | read the description of a country and of the block `itsecurity` | both require `level` as `null` or a whole number; for a country 1 to 5, for `itsecurity` 1 to 4 |
+| E-08.AC01.TC04 | AC01 | automated, contract: answers fit | the answers of Q-IT-17.AC01.TC01 and Q-IT-17.AC05.TC01 | check each against `contract/schema/situation.schema.json` | both are valid; an `itsecurity` block without `level`, or with `level` 5, is not |
+| Q-IT-17.AC01.TC02 | AC01 | manual: live | production after the deploy, forum box switched to `itsecurity.level` | open `https://lagezentrum.previval.org/api/situation.php` and `https://previval.org/forum/` | the block carries `level`; the tile "IT-Security" of the box shows "PREVCON" with that number and its colour |
+
+## Not covered, and why
+
+- E-08 "a future topic gets its level by a rule of its own on this scale": a rule for whoever writes the next requirement, not something a test of today's answer can show.
+- E-08 "whoever shows the answer reads the level from it": the box of previval.org lives in the forum, outside the repository; covered by the manual case Q-IT-17.AC01.TC02.
+- Q-IT-17 "there is no 5": covered by E-08.AC01.TC03 and TC04 (the description of the answer refuses 5 for the block).

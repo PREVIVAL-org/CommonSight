@@ -16,9 +16,15 @@ use CommonSight\Model\Value\UtcInstant;
  * together, because a vulnerability is not regional. A country counts while its layer is current, by the rules of the
  * situation level; one that does not count, or rests on a part of its sources, marks the block incomplete. Without
  * any country the figures are null: unknown, not zero.
+ *
+ * `level` is the PREVCON level of IT security (Q-IT-17, E-08): the highest rank among the advisories on the scale of the
+ * countries, 1 without any rank; never 5, because the extra step of a country comes from the share of its regions.
  */
 final class AdvisorySituationView
 {
+    private const LOWEST_LEVEL = 1;
+    private const HIGHEST_LEVEL = 4;
+
     public function __construct(private readonly StalenessPolicy $staleness) {}
 
     /**
@@ -50,10 +56,16 @@ final class AdvisorySituationView
             }
         }
         if ($counted === 0) {
-            return ['count' => null, 'recent' => null, 'highest' => null, 'categories' => null, 'newest' => null, 'incomplete' => false];
+            return ['level' => null, 'count' => null, 'recent' => null, 'highest' => null, 'categories' => null, 'newest' => null, 'incomplete' => false];
         }
 
-        return ['count' => $count, 'recent' => $recent, 'highest' => $highest, 'categories' => $categories, 'newest' => $newest, 'incomplete' => $incomplete];
+        return ['level' => self::level($highest), 'count' => $count, 'recent' => $recent, 'highest' => $highest, 'categories' => $categories, 'newest' => $newest, 'incomplete' => $incomplete];
+    }
+
+    /** Rank 1 to 4 is level 1 to 4; without any rank the level is 1 (Q-IT-17). */
+    private static function level(?int $highest): int
+    {
+        return max(self::LOWEST_LEVEL, min(self::HIGHEST_LEVEL, $highest ?? self::LOWEST_LEVEL));
     }
 
     private function counts(?LayerState $state, UtcInstant $now): bool

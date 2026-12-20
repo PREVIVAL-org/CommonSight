@@ -614,6 +614,31 @@ Changed by this: Q-IT-11 no longer says "no `summary`"; Q-IT-11.AC01 holds for a
 
 *Assumed without asking: the note "Angriff" and not "Produktbeschreibung" (it says what can happen, like the short text of the Bürger-CERT); the text is shown under the BSI terms as the Bürger-CERT short text is (quoting with the source; the documents are marked TLP:WHITE); 10 documents per run.*
 
+#### Change 8 to 3.11: PREVCON level of IT security in the situation answer
+
+> **Status: Approved by the product owner on 2026-12-20.** Written after the product owner's instructions of 2026-12-20 ("Use Prevcon schema"; "Move the PREVCON rule for IT security into the situation API"; "Just stay with the prevcon schema. Maybe this should be added somewhere for the future").
+
+The forum box shows IT security as a fourth tile beside the countries, with a PREVCON level like theirs. So far the box worked the level out itself from `highest`; from now on `api/situation.php` tells it, so that every reader of the answer gets the same level.
+
+| ID | Requirement | Prio |
+|---|---|---|
+| Q-IT-17 | **Level of the block `itsecurity`:** the block of Q-IT-15 gets `level`, the PREVCON level of IT security as a whole number from 1 to 4, from the highest `rank` among all delivered advisories of the countries that count (`highest`): no rank or rank 1 ("Gering") is 1, rank 2 ("Mäßig") is 2, rank 3 ("Schwer") is 3, rank 4 ("Extrem") is 4. There is no 5: the extra step of the countries comes from the share of affected states or cantons (E-07), and a vulnerability is not regional. When no country counts, `level` is `null`: unknown, never 1. While only some countries count, or a layer is `partial` or stale, the level is given and `incomplete` is `true`, because it may be too low | MUST |
+| E-08 | **One scheme for every situation level:** whatever `api/situation.php` tells as a situation level, for a country or for a topic beside the countries such as IT security, is a PREVCON level: a whole number on the scale 1 (NORMAL) to 5 (CRITICAL) of E-07, in a field named `level`, with `null` for unknown. A future topic gets its level by a rule of its own on this scale, not a scale of its own, and whoever shows the answer (the forum box) reads the level from it and does not work one out | MUST |
+
+**Acceptance criteria of change 8** (countries and advisories as in change 5)
+
+- **Q-IT-17.AC01** Given the block of Q-IT-15.AC01 (`highest` 4), then its `level` is 4.
+- **Q-IT-17.AC02** Given all three countries current and `ok`, and the highest rank among their advisories is 3, or 2, or 1, then `level` is 3, or 2, or 1.
+- **Q-IT-17.AC03** Given all three countries current and `ok` and no advisory carries a level, or no country delivers an advisory, then `highest` is `null` and `level` is 1.
+- **Q-IT-17.AC04** Given the layer of CH has no snapshot yet, or has failed, or is outdated, and DE and AT as in Q-IT-15.AC01, then `level` is 4 and `incomplete` is `true`.
+- **Q-IT-17.AC05** Given no country has a snapshot of the layer, then `level` is `null`, like the other figures of the block.
+- **Q-IT-17.AC06** Given any state of the layer `itsecurity`, then `highest` and the other figures of the block are as without this change, and `countries` is the same as without the block.
+- **E-08.AC01** Given the answer of `api/situation.php`, then every country and the block `itsecurity` carry `level`, each either `null` or a whole number from 1 to 5, and the published description of the answer (`contract/schema/situation.schema.json`) says so for both.
+
+Changed by this: Q-IT-15 gets the field `level`; its other fields and criteria stay. The note of change 5 "the forum box does not show the block yet" no longer holds: the box of previval.org shows it since 2026-12-20.
+
+*Assumed without asking: all delivered advisories decide the level, not only those of the last 7 days (as proposed in the review and confirmed); the answer keeps `schema` 1, because a field is added and nothing changes; `highest` stays; the forum box of previval.org is switched to `itsecurity.level` after the deploy and shows "Nicht verfügbar" for `null`; `box/situation.js` of the repository is not changed. To expect: the level is 4 most of the time, because only the critical CERT-Bund advisories carry a level (note of change 5).*
+
 ## 4. Assessment logic (classification of measured values)
 
 Principle: these are **display categories, not an official cross-country warning scale**. The logic is a pure function without side effects and gets unit tests.
