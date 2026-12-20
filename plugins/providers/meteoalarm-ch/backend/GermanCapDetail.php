@@ -43,8 +43,9 @@ final class GermanCapDetail implements DetailSource
     {
         $record = RecordType::expect($record, CapEntry::class);
 
+        // The API answers text/xml but refuses (406) an Accept header that names only XML types; it needs */*.
         return str_starts_with($record->id, self::API)
-            ? new HttpRequest($record->id, 'application/cap+xml, application/xml;q=0.9, text/xml;q=0.8', MeteoAlarmRequest::SOURCE_ID, $record->id)
+            ? new HttpRequest($record->id, 'application/cap+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.1', MeteoAlarmRequest::SOURCE_ID, $record->id)
             : null;
     }
 

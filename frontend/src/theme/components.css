@@ -954,6 +954,18 @@
   gap: var(--_space-2);
 }
 
+/* The actions stand out from the secondary buttons of the sheet. */
+.item-actions .button {
+  border-color: var(--_action-bg);
+  background: var(--_action-bg);
+  color: var(--_action-text);
+}
+
+.item-actions .button:hover {
+  border-color: var(--_action-hover);
+  background: var(--_action-hover);
+}
+
 /* A link without link text shows its whole address. */
 .item-actions .button,
 .action-dialog a {

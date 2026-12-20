@@ -22,8 +22,8 @@ pack_dir() { pack "$1" -C "$2" $(ls -A "$2"); }
 
 pack_dir "$WORK/files.tar" "$SOURCE/files"
 pack_dir "$WORK/files_wbb.tar" "$SOURCE/files_wbb"
-cp -a "$SOURCE/package.xml" "$SOURCE/option.xml" "$SOURCE/language" "$WORK/"
+cp -a "$SOURCE/package.xml" "$SOURCE/option.xml" "$SOURCE/fileDelete.xml" "$SOURCE/language" "$WORK/"
 
 mkdir -p "$TARGET"
-pack "$TARGET/org.commonsight.woltlab.thread.tar" -C "$WORK" package.xml option.xml language files.tar files_wbb.tar
+pack "$TARGET/org.commonsight.woltlab.thread.tar" -C "$WORK" package.xml option.xml fileDelete.xml language files.tar files_wbb.tar
 echo "$TARGET/org.commonsight.woltlab.thread.tar"

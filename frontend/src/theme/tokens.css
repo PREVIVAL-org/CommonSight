@@ -122,6 +122,10 @@
   --_header-bg: var(--cs-header-bg, #245a82);
   --_header-text: var(--cs-header-text, #ffffff);
   --_header-line: var(--cs-header-line, #f2a23a);
+  /* 2.12 Integration actions in the detail sheet: the orange of the header line, dark text on it (at least 4.5:1) */
+  --_action-bg: var(--cs-action-bg, var(--_header-line));
+  --_action-text: var(--cs-action-text, #1f1a12);
+  --_action-hover: var(--cs-action-hover, color-mix(in srgb, var(--_action-bg) 85%, #000000));
   color-scheme: light;
 }
 

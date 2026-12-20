@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<data xmlns="http://www.woltlab.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.woltlab.com http://www.woltlab.com/XSD/6.0/fileDelete.xsd">
+	<!-- 1.0.0 installed its classes as *.php; the forum loads classes only from *.class.php. -->
+	<delete>
+		<file application="wbb">lib/action/CommonsightThreadAction.php</file>
+		<file application="wbb">lib/system/commonsight/CallRefused.php</file>
+		<file application="wbb">lib/system/commonsight/SessionUser.php</file>
+		<file application="wbb">lib/system/commonsight/SignedCall.php</file>
+		<file application="wbb">lib/system/commonsight/ThreadKeeper.php</file>
+	</delete>
+</data>
