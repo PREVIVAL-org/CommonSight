@@ -11,3 +11,6 @@ build/
 dev/.env
 # Server of deploy.sh (host, port, socket); stays on the machine that deploys.
 deploy.local
+
+# The global ignore file of a developer may exclude lib/; the forum package keeps its classes there.
+!plugins/integrations/*/forum-package/**/lib/
