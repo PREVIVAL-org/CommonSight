@@ -1,0 +1,14 @@
+{
+  "DE": {
+    "name": "BSI",
+    "url": "https://www.bsi.bund.de/"
+  },
+  "AT": {
+    "name": "CERT.at",
+    "url": "https://www.cert.at/de/warnungen/"
+  },
+  "CH": {
+    "name": "BACS",
+    "url": "https://www.bacs.admin.ch/de/aktuelle-vorfaelle"
+  }
+}

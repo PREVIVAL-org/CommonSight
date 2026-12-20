@@ -2,6 +2,8 @@
  * Selects the view model of an item's kind; a new kind without a view model breaks the type check (U-84).
  */
 import type { Item } from '../../contract/types';
+import type { AdvisoryView } from './advisory-view';
+import { toAdvisoryView } from './advisory-view';
 import type { EarthquakeView } from './earthquake-view';
 import { toEarthquakeView } from './earthquake-view';
 import type { IndexView } from './index-view';
@@ -19,7 +21,14 @@ import type { WarningView } from './warning-view';
 import { toWarningView } from './warning-view';
 
 export type ItemView =
-  WarningView | MeasurementView | ModelValueView | EarthquakeView | TrafficNoticeView | IndexView | NewsView;
+  | WarningView
+  | MeasurementView
+  | ModelValueView
+  | EarthquakeView
+  | TrafficNoticeView
+  | IndexView
+  | NewsView
+  | AdvisoryView;
 
 export function assertNever(value: never): never {
   throw new Error(`unhandled kind: ${JSON.stringify(value)}`);
@@ -41,6 +50,8 @@ export function toItemView(item: Item, context: LayerContext, deps: ViewDeps): I
       return toIndexView(item, context, deps);
     case 'news':
       return toNewsView(item, context, deps);
+    case 'advisory':
+      return toAdvisoryView(item, context, deps);
     default:
       return assertNever(item);
   }

@@ -410,7 +410,7 @@ final class PollenLayerFactory implements LayerPluginFactory
             icon: 'flower-2',         // a lucide icon name; the build fails for an unknown one
             onMap: true,              // needs frontend/map.ts
             regionFilter: true,       // items can be filtered by region
-            view: 'measurements',     // list view: 'measurements', 'events' or null
+            view: 'measurements',     // list view: 'measurements', 'events', 'itsecurity' (a view of its own, not in the layer list) or null
             defaultActive: false,
             order: 35,                // position in the layer list        );
     }
@@ -462,7 +462,7 @@ Steps run in order on the merged items of all sources of the layer. The SDK brin
 
 A step of your own implements `PipelineStep::apply(array $items, UtcInstant $now): array`. In a country scope the core adds the nearby countries and regions itself.
 
-Key figures: `EmptyStatsBuilder` for none; otherwise a `StatsBuilder` of your own plus `schema/stats.schema.json` (see `plugins/layers/radiation`, `plugins/layers/space`).
+Key figures: `EmptyStatsBuilder` for none; otherwise a `StatsBuilder` of your own plus `schema/stats.schema.json` (see `plugins/layers/radiation`, `plugins/layers/space`). `build()` gets the items and the time of the assembly, for figures over a time window (see `plugins/layers/itsecurity`).
 
 ### 4.3 Settings
 

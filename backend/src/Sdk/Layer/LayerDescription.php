@@ -12,7 +12,7 @@ use CommonSight\Model\Value\Scope;
  */
 final readonly class LayerDescription
 {
-    public const VIEWS = ['measurements', 'events'];
+    public const VIEWS = ['measurements', 'events', 'itsecurity'];
 
     /** @param list<LayerSetting> $settings */
     public function __construct(
@@ -28,7 +28,7 @@ final readonly class LayerDescription
         public bool $onMap,
         /** items can be filtered by region (U-13) */
         public bool $regionFilter,
-        /** list view the layer belongs to: measurements, events or none */
+        /** list view the layer belongs to: measurements, events, itsecurity (a view of its own, U-37) or none */
         public ?string $view,
         public bool $defaultActive,
         /** position in the layer list and the registry */

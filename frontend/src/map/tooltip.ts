@@ -46,6 +46,8 @@ function coreLines(view: ItemView): (string | null)[] {
       return [`${view.value} · ${view.scaleText}`];
     case 'news':
       return [`${view.topic} · ${view.feed}`];
+    case 'advisory':
+      return [view.reference, view.summary];
     default:
       return assertNever(view);
   }

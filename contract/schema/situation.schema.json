@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://commonsight.org/schema/v1/situation.schema.json",
   "title": "SituationResponse",
-  "description": "Response of the situation endpoint (concept: situation level, L-D4): the situation level of every country from its official warnings, e.g. for a box in a forum.",
+  "description": "Response of the situation endpoint (concept: situation level, L-D4): the situation level of every country from its official warnings, e.g. for a box in a forum; and the advisories on IT security of all countries together (Q-IT-15).",
   "type": "object",
   "properties": {
     "schema": { "const": 1 },
@@ -16,9 +16,10 @@
       },
       "required": ["DE", "AT", "CH"],
       "additionalProperties": false
-    }
+    },
+    "itsecurity": { "$ref": "#/$defs/itSecuritySituation" }
   },
-  "required": ["schema", "serverTime", "countries"],
+  "required": ["schema", "serverTime", "countries", "itsecurity"],
   "additionalProperties": false,
   "$defs": {
     "countrySituation": {
@@ -43,6 +44,46 @@
         }
       },
       "required": ["level", "status", "stale", "incomplete", "generatedAt", "checkedAt", "regionCount", "grades"],
+      "additionalProperties": false
+    },
+    "itSecuritySituation": {
+      "description": "The advisories on IT security of DE, AT and CH together (Q-IT-15); not related to a country. All figures null = unknown (no country has current data): no all-clear",
+      "type": "object",
+      "properties": {
+        "count": { "description": "advisories shown (last 30 days)", "oneOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
+        "recent": { "description": "those of the last 7 days", "oneOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
+        "highest": {
+          "description": "the highest level among them, 4 the highest; null = none has a level, or unknown",
+          "oneOf": [{ "type": "integer", "minimum": 1, "maximum": 4 }, { "type": "null" }]
+        },
+        "categories": {
+          "description": "number of advisories by what is affected",
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "mobile": { "type": "integer", "minimum": 0 },
+                "browser": { "type": "integer", "minimum": 0 },
+                "computer": { "type": "integer", "minimum": 0 },
+                "network": { "type": "integer", "minimum": 0 },
+                "smarthome": { "type": "integer", "minimum": 0 },
+                "payment": { "type": "integer", "minimum": 0 },
+                "accounts": { "type": "integer", "minimum": 0 },
+                "apps": { "type": "integer", "minimum": 0 }
+              },
+              "required": ["mobile", "browser", "computer", "network", "smarthome", "payment", "accounts", "apps"],
+              "additionalProperties": false
+            },
+            { "type": "null" }
+          ]
+        },
+        "newest": { "description": "time of the newest advisory", "oneOf": [{ "$ref": "common.schema.json#/$defs/utcInstant" }, { "type": "null" }] },
+        "incomplete": {
+          "description": "a country is missing, or rests on a part of its sources: the figures may be too low; false with unknown figures",
+          "type": "boolean"
+        }
+      },
+      "required": ["count", "recent", "highest", "categories", "newest", "incomplete"],
       "additionalProperties": false
     }
   }

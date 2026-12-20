@@ -8,6 +8,7 @@ export type {
   ActionErrorAnswer,
   ActionPreviewAnswer,
   ActionStateAnswer,
+  AdvisoryItem,
   Assessment,
   EarthquakeItem,
   Fact,

@@ -16,6 +16,8 @@ export function searchableText(item: Item): string {
       return [item.title, item.place].join(' ');
     case 'news':
       return [item.title, item.feed].join(' ');
+    case 'advisory':
+      return [item.title, item.summary, item.reference].filter((part) => part !== undefined).join(' ');
     case 'measurement':
     case 'modelValue':
     case 'index':

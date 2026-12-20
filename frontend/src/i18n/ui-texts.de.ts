@@ -42,7 +42,16 @@ export const uiTextsDe = {
   'view.tabs': 'Ansicht wählen',
   'view.overview': 'Lagekarte',
   'view.measurements': 'Messwerte',
-  'view.events': 'Warnungen & Ereignisse',
+  'view.events': 'Warnungen',
+  'view.itsecurity': 'IT-Security',
+  'advisory.category.mobile': 'Smartphone & Tablet',
+  'advisory.category.computer': 'Computer & Betriebssystem',
+  'advisory.category.browser': 'Browser',
+  'advisory.category.apps': 'Apps & Programme',
+  'advisory.category.network': 'Router & Heimnetz',
+  'advisory.category.smarthome': 'Smart Home',
+  'advisory.category.payment': 'Online-Banking & Bezahlen',
+  'advisory.category.accounts': 'Konten & Online-Dienste',
 
   'region.whole': 'Ganz {country}',
   'region.matched': {

@@ -6,6 +6,7 @@ namespace CommonSight\Tests\Application;
 
 use CommonSight\Application\SituationQuery;
 use CommonSight\Domain\Schedule\StalenessPolicy;
+use CommonSight\Domain\Status\AdvisorySituationView;
 use CommonSight\Domain\Status\ConditionalResponse;
 use CommonSight\Domain\Status\SituationView;
 use CommonSight\Model\FeedStatus;
@@ -16,6 +17,8 @@ use CommonSight\Model\Value\UtcInstant;
 use CommonSight\Tests\Support\InMemorySnapshots;
 use CommonSight\Tests\Support\InMemoryStates;
 use CommonSight\Tests\Support\SnapshotContract;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 /** L-D4: the situation level per country from the warnings snapshots; unknown, never 1, without a current one. */
@@ -29,7 +32,7 @@ final class SituationQueryTest extends TestCase
     {
         $this->states = new InMemoryStates();
         $this->snapshots = new InMemorySnapshots();
-        $this->query = new SituationQuery($this->states, $this->snapshots, new SituationView(new StalenessPolicy()), new ConditionalResponse(), LayerId::from('warnings'));
+        $this->query = new SituationQuery($this->states, $this->snapshots, new SituationView(new StalenessPolicy()), new ConditionalResponse(), LayerId::from('warnings'), new AdvisorySituationView(new StalenessPolicy()), LayerId::from('itsecurity'));
     }
 
     public function testLevelPerCountryAndUnknownWithoutACurrentOne(): void
@@ -83,11 +86,37 @@ final class SituationQueryTest extends TestCase
         self::assertSame([null, null, false], [$outdated['level'], $outdated['grades'], $outdated['incomplete']], 'no source is current any more');
     }
 
-    private function store(Scope $scope, FeedStatus $status, string $json, int $outdatedAfterSec = 600): void
+    /** @return iterable<string, array{int}> */
+    public static function levels(): iterable
     {
-        $file = $this->snapshots->write(LayerId::from('warnings'), $scope, 'a1b2c3d4', $json);
+        yield 'Q-IT-01.AC02.TC01 no warnings' => [1];
+        yield 'Q-IT-01.AC02.TC02 with warnings' => [3];
+    }
+
+    /** Q-IT-01: advisories of the layer itsecurity do not change the situation level. */
+    #[Group('Q-IT-01.AC02.TC01')]
+    #[Group('Q-IT-01.AC02.TC02')]
+    #[DataProvider('levels')]
+    public function testAdvisoriesDoNotChangeTheLevel(int $level): void
+    {
+        $this->store(Scope::DE, FeedStatus::Ok, '{"stats":{"situation":{"level":' . $level . ',"regionCount":16,"grades":{}}}}');
+        $without = json_decode($this->query->answer($this->at('12:01:00'), null)->body, true)['countries']['DE'];
+
+        $advisories = '{"stats":{},"items":['
+            . '{"kind":"advisory","id":"https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315732-1032_bits.html","title":"Version 1.0: Microsoft Internet Information Services (IIS) - Neue Schwachstelle wird aktiv ausgenutzt","url":"https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315732-1032_bits.html","source":"BSI","time":"2026-12-11T11:25:00Z","regionIds":[],"regionMatch":"none"},'
+            . '{"kind":"advisory","id":"WID-TW-2026-0413","title":"DrayTek Vigor: Mehrere Schwachstellen","url":"https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=ebc4a292-5318-41ee-b336-31c5a5bb0e68","source":"BSI Bürger-CERT","time":"2026-12-18T12:40:46Z","regionIds":[],"regionMatch":"none","reference":"WID-TW-2026-0413"}]}';
+        $this->store(Scope::DE, FeedStatus::Ok, $advisories, layer: 'itsecurity');
+        $with = json_decode($this->query->answer($this->at('12:01:00'), null)->body, true)['countries']['DE'];
+
+        self::assertSame($level, $with['level']);
+        self::assertSame($without, $with);
+    }
+
+    private function store(Scope $scope, FeedStatus $status, string $json, int $outdatedAfterSec = 600, string $layer = 'warnings'): void
+    {
+        $file = $this->snapshots->write(LayerId::from($layer), $scope, 'a1b2c3d4', $json);
         $at = $this->at('12:00:00');
-        $this->states->write(new LayerState(LayerId::from('warnings'), $scope, 'a1b2c3d4', $file, $status, $at, $at, $at, 1, [], null, 0, null, 60, $at->plusSeconds(600), $at->plusSeconds($outdatedAfterSec)));
+        $this->states->write(new LayerState(LayerId::from($layer), $scope, 'a1b2c3d4', $file, $status, $at, $at, $at, 1, [], null, 0, null, 60, $at->plusSeconds(600), $at->plusSeconds($outdatedAfterSec)));
     }
 
     private function at(string $time): UtcInstant

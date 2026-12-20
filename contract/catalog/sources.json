@@ -20,6 +20,91 @@
     }
   },
   {
+    "id": "bacs",
+    "name": "BACS · Aktuelle Vorfälle",
+    "layer": "itsecurity",
+    "scopes": [
+      "CH"
+    ],
+    "order": 10,
+    "attribution": {
+      "text": "IT security: Bundesamt für Cybersicherheit BACS",
+      "url": "https://www.bacs.admin.ch/de/aktuelle-vorfaelle",
+      "license": {
+        "name": "Legal notice of the federal authorities: reproduction only with prior written consent",
+        "url": "https://www.admin.ch/de/rechtliches"
+      }
+    }
+  },
+  {
+    "id": "bsi-warnings",
+    "name": "BSI · Cyber-Sicherheitswarnungen",
+    "layer": "itsecurity",
+    "scopes": [
+      "DE"
+    ],
+    "order": 10,
+    "attribution": {
+      "text": "IT security: Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+      "url": "https://www.bsi.bund.de/",
+      "license": {
+        "name": "BSI terms of use: non-commercial use serving IT security, source named",
+        "url": "https://www.bsi.bund.de/DE/Service/Nutzungsbedingungen/Nutzungsbedingungen_node.html"
+      }
+    }
+  },
+  {
+    "id": "cert-at",
+    "name": "CERT.at · Warnungen",
+    "layer": "itsecurity",
+    "scopes": [
+      "AT"
+    ],
+    "order": 10,
+    "attribution": {
+      "text": "IT security: CERT.at",
+      "url": "https://www.cert.at/de/warnungen/",
+      "license": {
+        "name": "no terms for reuse published (all rights reserved)",
+        "url": "https://www.cert.at/de/ueber-uns/impressum"
+      }
+    }
+  },
+  {
+    "id": "bsi-buergercert",
+    "name": "BSI · Bürger-CERT",
+    "layer": "itsecurity",
+    "scopes": [
+      "DE"
+    ],
+    "order": 20,
+    "attribution": {
+      "text": "IT security: BSI Bürger-CERT (Warn- und Informationsdienst)",
+      "url": "https://wid.cert-bund.de/",
+      "license": {
+        "name": "BSI terms of use: non-commercial use serving IT security, source named",
+        "url": "https://www.bsi.bund.de/DE/Service/Nutzungsbedingungen/Nutzungsbedingungen_node.html"
+      }
+    }
+  },
+  {
+    "id": "cert-bund",
+    "name": "BSI · CERT-Bund",
+    "layer": "itsecurity",
+    "scopes": [
+      "DE"
+    ],
+    "order": 30,
+    "attribution": {
+      "text": "IT security: CERT-Bund (BSI Warn- und Informationsdienst)",
+      "url": "https://wid.cert-bund.de/portal/wid/securityadvisory",
+      "license": {
+        "name": "BSI terms of use: non-commercial use serving IT security, source named",
+        "url": "https://www.bsi.bund.de/DE/Service/Nutzungsbedingungen/Nutzungsbedingungen_node.html"
+      }
+    }
+  },
+  {
     "id": "usgs",
     "name": "USGS",
     "layer": "nature",

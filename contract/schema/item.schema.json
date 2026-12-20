@@ -10,7 +10,8 @@
     { "$ref": "#/$defs/earthquakeItem" },
     { "$ref": "#/$defs/trafficNoticeItem" },
     { "$ref": "#/$defs/indexItem" },
-    { "$ref": "#/$defs/newsItem" }
+    { "$ref": "#/$defs/newsItem" },
+    { "$ref": "#/$defs/advisoryItem" }
   ],
   "$defs": {
     "itemBase": {
@@ -202,6 +203,33 @@
         }
       },
       "required": ["kind", "category", "feed", "matches"],
+      "unevaluatedProperties": false
+    },
+    "advisoryItem": {
+      "title": "AdvisoryItem",
+      "description": "Advisory of an authority, e.g. on IT security (Q-IT-02); no location.",
+      "allOf": [{ "$ref": "#/$defs/itemBase" }],
+      "properties": {
+        "kind": { "const": "advisory" },
+        "summary": { "type": "string", "minLength": 1, "description": "short text of the source, plain text (D-14)" },
+        "reference": { "type": "string", "minLength": 1, "description": "the number the issuer gives the advisory, e.g. WID-TW-2026-0413" },
+        "category": {
+          "description": "what of a private person the advisory concerns (Q-IT-12); the layer sets it and delivers no advisory without one, a source alone gives none",
+          "type": "string",
+          "enum": ["mobile", "computer", "browser", "apps", "network", "smarthome", "payment", "accounts"]
+        },
+        "level": {
+          "description": "the level the issuer gives the advisory, on its own scale (Q-IT-02)",
+          "type": "object",
+          "properties": {
+            "rank": { "type": "integer", "minimum": 1, "maximum": 4, "description": "4 is the highest" },
+            "label": { "type": "string", "minLength": 1, "description": "the issuer's own term, e.g. Kritikalität 2; the display words the rank" }
+          },
+          "required": ["rank", "label"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["kind"],
       "unevaluatedProperties": false
     }
   }

@@ -108,5 +108,16 @@
     "view": null,
     "defaultActive": false,
     "border": false
+  },
+  {
+    "id": "itsecurity",
+    "scope": "country",
+    "color": "#5b6b8c",
+    "icon": "shield-alert",
+    "onMap": false,
+    "regionFilter": false,
+    "view": "itsecurity",
+    "defaultActive": false,
+    "border": false
   }
 ]

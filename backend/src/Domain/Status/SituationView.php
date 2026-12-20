@@ -48,10 +48,11 @@ final class SituationView
 
     /**
      * @param array<string, array<string, mixed>> $countries by country code
+     * @param array<string, mixed> $itSecurity the block on IT security (Q-IT-15)
      * @return array<string, mixed>
      */
-    public function response(array $countries, UtcInstant $now): array
+    public function response(array $countries, array $itSecurity, UtcInstant $now): array
     {
-        return ['schema' => 1, 'serverTime' => $now->toIso(), 'countries' => $countries];
+        return ['schema' => 1, 'serverTime' => $now->toIso(), 'countries' => $countries, 'itsecurity' => $itSecurity];
     }
 }

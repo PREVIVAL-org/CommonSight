@@ -1,6 +1,7 @@
 /**
- * Derives the lists of the views "Messwerte" and "Warnungen & Ereignisse" (U-30 to U-36).
+ * Derives the lists of the views "Messwerte", "Warnungen" and "IT-Security" (U-30 to U-37).
  */
+import type { ListViewId } from '../../contract/master-data';
 import { layerMeta, layerRegistry } from '../../contract/master-data';
 import type { Item, LayerId } from '../../contract/types';
 import type { EmptyReason } from '../../domain/empty-state';
@@ -16,7 +17,7 @@ import type { ItemSelectors, ViewIndex } from './item-selectors';
 import { viewsFor } from './item-selectors';
 import type { LayerSelectors } from './layer-selectors';
 
-export type ListViewId = 'measurements' | 'events';
+export type { ListViewId };
 
 export interface LayerOption {
   layer: LayerId;
@@ -65,10 +66,19 @@ function optionsFor(view: ListViewId, deps: ViewDeps): LayerOption[] {
     .map((meta) => ({ layer: meta.id, name: deps.t.layer(meta.id) }));
 }
 
+/**
+ * Newest first across countries: with "Alle Länder" the items come country after country, each newest first, and the
+ * advisories have no place that would tell them apart (Q-IT-07). The order within one country stays as delivered.
+ */
+function newestFirst(items: Item[]): Item[] {
+  return [...items].sort((a, b) => (b.time ?? '').localeCompare(a.time ?? ''));
+}
+
 function buildList(key: string, ...inputs: ListInputs): ListModel {
   const [view, layer] = key.split('|') as [ListViewId, LayerId];
-  const [status, scopedTotal, unassigned, filtered, limit, index, deps, border, borderIndex, borderLimit] =
+  const [status, scopedTotal, unassigned, matching, limit, index, deps, border, borderIndex, borderLimit] =
     inputs;
+  const filtered = view === 'itsecurity' ? newestFirst(matching) : matching;
   const views = viewsFor(index, filtered.slice(0, limit));
   const borderViews = viewsFor(borderIndex, border.slice(0, borderLimit));
   return {

@@ -77,7 +77,7 @@ final class ThreadWriter
         }
     }
 
-    /** The start page with country and region of the warning in the view "Warnungen & Ereignisse" (U-62). */
+    /** The start page with country and region of the warning in the view "Warnungen" (U-62). */
     private function pageLink(ActionSubject $subject): string
     {
         $country = $subject->scope->value;

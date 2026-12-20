@@ -1,7 +1,7 @@
 /**
- * Views "Messwerte" (measurements) and "Warnungen & Ereignisse" (warnings & events): selection, status line,
- * cards or table, load more, layer note (U-30 to U-36); below the section "Grenzgebiet" (border area) with items
- * beyond the border near the selection.
+ * Views "Messwerte" (measurements), "Warnungen" (warnings & events) and "IT-Security" (IT
+ * security, U-37): selection, status line, cards or table, load more, layer note (U-30 to U-36); below the section
+ * "Grenzgebiet" (border area) with items beyond the border near the selection.
  */
 import type { ListModel, ListViewId } from '../../state/selectors/list-selectors';
 import { ItemCard } from '../cards/ItemCard';

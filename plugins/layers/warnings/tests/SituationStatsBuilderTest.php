@@ -11,6 +11,7 @@ use CommonSight\Model\Item\Severity;
 use CommonSight\Model\Item\WarningItem;
 use CommonSight\Model\Msg;
 use CommonSight\Model\Value\RegionId;
+use CommonSight\Model\Value\UtcInstant;
 use CommonSight\Plugin\WarningsLayer\SituationStatsBuilder;
 use PHPUnit\Framework\TestCase;
 
@@ -51,7 +52,7 @@ final class SituationStatsBuilderTest extends TestCase
     public function testHigherGradesCountForTheSpreadOfLowerOnes(): void
     {
         // Orange in one state and red in another: orange or more in a quarter, level 3 also from orange widespread.
-        $stats = (new SituationStatsBuilder($this->regions()))->build([$this->warning(Severity::Moderate, ['DE-BY']), $this->warning(Severity::Severe, ['DE-BW'])]);
+        $stats = (new SituationStatsBuilder($this->regions()))->build([$this->warning(Severity::Moderate, ['DE-BY']), $this->warning(Severity::Severe, ['DE-BW'])], UtcInstant::fromIso('2026-10-28T12:00:00Z'));
 
         self::assertSame(3, $stats->level);
         self::assertSame(['yellow' => 2, 'orange' => 2, 'red' => 1], $stats->regions);
@@ -72,7 +73,7 @@ final class SituationStatsBuilderTest extends TestCase
 
     public function testJsonHasEveryGrade(): void
     {
-        $stats = (new SituationStatsBuilder($this->regions()))->build([$this->warning(Severity::Minor, ['DE-BY'])]);
+        $stats = (new SituationStatsBuilder($this->regions()))->build([$this->warning(Severity::Minor, ['DE-BY'])], UtcInstant::fromIso('2026-10-28T12:00:00Z'));
 
         self::assertSame(['situation' => [
             'level' => 1,
@@ -89,7 +90,7 @@ final class SituationStatsBuilderTest extends TestCase
     /** @param list<WarningItem> $warnings */
     private function level(array $warnings): int
     {
-        return (new SituationStatsBuilder($this->regions()))->build($warnings)->level;
+        return (new SituationStatsBuilder($this->regions()))->build($warnings, UtcInstant::fromIso('2026-10-28T12:00:00Z'))->level;
     }
 
     /** @return list<RegionId> */

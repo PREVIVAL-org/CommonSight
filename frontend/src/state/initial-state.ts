@@ -2,6 +2,7 @@
  * Creates the initial state from the address of the page (where the element routes, Architecture 9.9), the host
  * page configuration, stored settings and environment values (U-10, U-20, U-60).
  */
+import type { ListViewId } from '../contract/master-data';
 import { LAYER_IDS, layerMeta, layerRegistry } from '../contract/master-data';
 import type { LayerId } from '../contract/types';
 import type { CountryChoice } from '../domain/country-choice';
@@ -14,7 +15,7 @@ import type { AppState, EnvironmentState, SelectionState } from './app-state';
  * The first layer of the registry with this list view; the list starts with it. Without one the view has no tab
  * (`LIST_VIEWS`), and any layer stands in so that the selection stays complete.
  */
-function firstLayerOf(view: 'measurements' | 'events'): LayerId {
+function firstLayerOf(view: ListViewId): LayerId {
   return LAYER_IDS.find((id) => layerMeta(id).view === view) ?? LAYER_IDS[0] ?? '';
 }
 
@@ -58,7 +59,11 @@ function initialSelection(config: StartConfig): SelectionState {
     ...startPlace(config),
     view: config.route?.view ?? 'overview',
     activeLayers: settings.activeLayers ?? DEFAULT_ACTIVE,
-    listLayers: { measurements: firstLayerOf('measurements'), events: firstLayerOf('events') },
+    listLayers: {
+      measurements: firstLayerOf('measurements'),
+      events: firstLayerOf('events'),
+      itsecurity: firstLayerOf('itsecurity'),
+    },
     query: '',
     listLimit: LIST_PAGE_SIZE,
     borderLimit: LIST_PAGE_SIZE,

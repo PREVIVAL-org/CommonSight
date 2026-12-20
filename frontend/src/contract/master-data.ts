@@ -11,7 +11,8 @@ import linksJson from '@contract/data/links.json';
 import regionsJson from '@contract/data/regions.json';
 import type { Country, LayerId } from './types';
 
-export type ListViewId = 'measurements' | 'events';
+/** The list views a layer can belong to; `itsecurity` is the view of one layer (U-37). */
+export type ListViewId = 'measurements' | 'events' | 'itsecurity';
 
 export interface LayerMeta {
   id: LayerId;

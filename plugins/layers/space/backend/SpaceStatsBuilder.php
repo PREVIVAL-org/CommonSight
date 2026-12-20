@@ -6,12 +6,13 @@ namespace CommonSight\Plugin\SpaceLayer;
 
 use CommonSight\Model\Item\IndexItem;
 use CommonSight\Model\Stats\LayerStats;
+use CommonSight\Model\Value\UtcInstant;
 use CommonSight\Sdk\Layer\StatsBuilder;
 
 /** Combines Kp with history and the NOAA scales G, R, S from the index items (Q-SP-04). */
 final class SpaceStatsBuilder implements StatsBuilder
 {
-    public function build(array $items): LayerStats
+    public function build(array $items, UtcInstant $now): LayerStats
     {
         $byId = [];
         foreach ($items as $item) {

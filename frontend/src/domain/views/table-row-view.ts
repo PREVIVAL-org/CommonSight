@@ -16,6 +16,11 @@ export interface TableRowView {
   hasLocation: boolean;
 }
 
+/** A value without a badge; empty where the item has none. */
+function plain(value: string | null): { value: string; badge: null } {
+  return { value: value ?? '', badge: null };
+}
+
 function valueAndBadge(view: ItemView): { value: string; badge: BadgeView | null } {
   switch (view.kind) {
     case 'measurement':
@@ -29,9 +34,11 @@ function valueAndBadge(view: ItemView): { value: string; badge: BadgeView | null
     case 'earthquake':
       return { value: view.magnitude, badge: null };
     case 'trafficNotice':
-      return { value: view.road ?? '', badge: null };
+      return plain(view.road);
     case 'news':
       return { value: view.topic, badge: null };
+    case 'advisory':
+      return { ...plain(view.reference), badge: view.levelBadge ?? view.badge };
     default:
       return assertNever(view);
   }

@@ -12,7 +12,7 @@ import { LAYER_IDS } from '../../src/contract/master-data';
 import type { LayerId } from '../../src/contract/types';
 import { OVERVIEW_LAYER_IDS } from '../../src/domain/layer-slots';
 
-const lists = { measurements: 'water', events: 'nature' } as const;
+const lists = { measurements: 'water', events: 'nature', itsecurity: 'itsecurity' } as const;
 
 describe('neededLayers', () => {
   it('overview needs the active layers plus those of map notice, tiles and side panel, in registry order', () => {

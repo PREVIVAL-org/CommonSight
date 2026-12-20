@@ -6,6 +6,7 @@ namespace CommonSight\Plugin\WarningsLayer;
 
 use CommonSight\Model\Item\WarningItem;
 use CommonSight\Model\Value\RegionId;
+use CommonSight\Model\Value\UtcInstant;
 use CommonSight\Sdk\Layer\StatsBuilder;
 
 /**
@@ -22,7 +23,7 @@ final class SituationStatsBuilder implements StatsBuilder
     /** @param list<RegionId> $regions the regions of the country */
     public function __construct(private readonly array $regions) {}
 
-    public function build(array $items): SituationStats
+    public function build(array $items, UtcInstant $now): SituationStats
     {
         $highest = null;
         $warnings = [];

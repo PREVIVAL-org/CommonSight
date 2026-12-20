@@ -1,0 +1,34 @@
+{
+    "schema": 1,
+    "layer": "itsecurity",
+    "scope": "CH",
+    "status": "ok",
+    "source": "BACS",
+    "sourceUrl": "https://www.bacs.admin.ch/de/aktuelle-vorfaelle",
+    "generatedAt": "2026-12-20T12:00:00Z",
+    "updatedAt": null,
+    "note": {
+        "key": "layer.itsecurity.note"
+    },
+    "coverage": [],
+    "issues": [],
+    "stats": {
+        "overview": {
+            "count": 0,
+            "recent": 0,
+            "highest": null,
+            "categories": {
+                "mobile": 0,
+                "browser": 0,
+                "computer": 0,
+                "network": 0,
+                "smarthome": 0,
+                "payment": 0,
+                "accounts": 0,
+                "apps": 0
+            },
+            "newest": null
+        }
+    },
+    "items": []
+}

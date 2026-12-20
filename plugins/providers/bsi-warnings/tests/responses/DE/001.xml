@@ -1,0 +1,199 @@
+<?xml version="1.0"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+<channel>
+<title>BSI RSS-Newsfeed BSI-IT-Sicherheitsmitteilungen (BITS</title>
+<link>https://www.bsi.bund.de</link>
+<atom:link href="https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.rss" rel="self" type="application/rss+xml"/>
+<description>BSI-IT-Sicherheitsmitteilungen (BITS)</description>
+<lastBuildDate>Sun, 20 Dec 2026 11:17:55 +0100</lastBuildDate>
+<language>de-de</language>
+<copyright>Copyright Bundesamt f&#xFC;r Sicherheit in der Informationstechnik. Alle Rechte vorbehalten</copyright>
+<managingEditor>oeffentlichkeitsarbeit@bsi.bund.de (&#xD6;ffentlichkeitsarbeit)</managingEditor>
+<webMaster>webmaster@bsi.bund.de (&#xD6;ffentlichkeitsarbeit)</webMaster>
+<category>Newspapers</category>
+<generator>Government Site Builder</generator>
+<image>
+<url>https://www.bsi.bund.de/cae/servlet/contentblob/416198/normal/Logo_BSI.jpg</url>
+<title>BSI RSS-Newsfeed BSI-IT-Sicherheitsmitteilungen (BITS</title>
+<link>https://www.bsi.bund.de</link>
+<description>RSS-Newsfeed BSI-IT-Sicherheitsmitteilungen (BITS) vom Bundesamt f&#xFC;r Sicherheit in der Informationstechnik</description>
+</image>
+<docs>http://blogs.law.harvard.edu/tech/rss</docs>
+<ttl>60</ttl>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315732-1032_bits.html</guid>
+<title>Version 1.0: Microsoft Internet Information Services (IIS) - Neue Schwachstelle wird aktiv ausgenutzt</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315732-1032_bits.html</link>
+<pubDate>Fri, 11 Dec 2026 12:25:00 +0100</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315601-1032_bits.html</guid>
+<title>Version 1.0: Cisco Secure Email Gateway - Aktiv ausgenutzte Zero-Day Schwachstelle geschlossen</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315601-1032_bits.html</link>
+<pubDate>Thu, 10 Dec 2026 14:05:00 +0100</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315468-1032_bits.html</guid>
+<title>Version 1.0: F5 BIG-IP APM - Zero-Day Schwachstelle wird aktiv ausgenutzt</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315468-1032_bits.html</link>
+<pubDate>Wed, 9 Dec 2026 17:30:00 +0100</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315340-1032_bits.html</guid>
+<title>Version 1.0: .NET Framework - Angriffe mittels NemesIIS-Schwachstelle beobachtet</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315340-1032_bits.html</link>
+<pubDate>Wed, 9 Dec 2026 15:00:00 +0100</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315204-1032_bits.html</guid>
+<title>Version 1.0: Microsoft Exchange - Zero-Day Schwachstelle in Outlook Web Access aktiv ausgenutzt</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315204-1032_bits.html</link>
+<pubDate>Mon, 7 Dec 2026 16:10:00 +0100</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-306960-1032_bits.html</guid>
+<title>Version 1.0: Drupal - Schwachstellen f&#xFC;r Angriffe auf Webseiten mit erreichbarem Installer ausgenutzt</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-306960-1032_bits.html</link>
+<pubDate>Thu, 26 Nov 2026 14:15:00 +0100</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-306805-1032_bits.html</guid>
+<title>Version 1.0: NGINX - Mehrere kritische Schwachstellen "NGINX2Root" bedrohen Webserver</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-306805-1032_bits.html</link>
+<pubDate>Thu, 19 Nov 2026 14:00:00 +0100</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-306673-1032_bits.html</guid>
+<title>Version 1.0: OpenJDK - Kritische Schwachstelle "Java4Shell" gef&#xE4;hrdet Java-Anwendungen</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-306673-1032_bits.html</link>
+<pubDate>Wed, 18 Nov 2026 13:00:00 +0100</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-306525-1032_bits.html</guid>
+<title>Version 1.1: Danfoss AK-SM800A &amp; Copeland XWEB EVO - Zero-Day-Schwachstellen in K&#xFC;hlungssteuerungen ver&#xF6;ffentlicht</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-306525-1032_bits.html</link>
+<pubDate>Tue, 17 Nov 2026 13:40:00 +0100</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-297981-1032_bits.html</guid>
+<title>Version 1.3: PHP - Kritische Schwachstellen bedrohen Webanwendungen weltweit</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-297981-1032_bits.html</link>
+<pubDate>Tue, 17 Nov 2026 10:00:00 +0100</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-306241-1032_bits.html</guid>
+<title>Version 1.0: OpenSSH - Schwachstelle gef&#xE4;hrdet Alpine Linux und weitere Produkte</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-306241-1032_bits.html</link>
+<pubDate>Fri, 6 Nov 2026 13:00:00 +0100</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-297832-1032_bits.html</guid>
+<title>Version 1.0: BeyondTrust Remote Support - Zero-Day Schwachstelle seit mindestens August ausgenutzt</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-297832-1032_bits.html</link>
+<pubDate>Fri, 16 Oct 2026 13:20:00 +0200</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-297701-1032_bits.html</guid>
+<title>Version 1.0: Cisco Secure Email Gateway - Zero-Day Schwachstelle wird aktiv ausgenutzt</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-297701-1032_bits.html</link>
+<pubDate>Thu, 15 Oct 2026 14:20:00 +0200</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-297569-1032_bits.html</guid>
+<title>Version 1.0: Ivanti Connect Secure - Aktive Ausnutzung mehrerer Zero-Day Schwachstellen</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-297569-1032_bits.html</link>
+<pubDate>Wed, 14 Oct 2026 12:00:00 +0200</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-289305-1032_bits.html</guid>
+<title>Version 1.1: Citrix NetScaler - Systeme werden &#xFC;ber ZeroDay-Schwachstellen angegriffen</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-289305-1032_bits.html</link>
+<pubDate>Thu, 1 Oct 2026 14:15:00 +0200</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-289157-1032_bits.html</guid>
+<title>Version 1.0: Check Point - Angreifer nutzen Schwachstellen seit Sommer aus</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-289157-1032_bits.html</link>
+<pubDate>Wed, 23 Sep 2026 15:15:00 +0200</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-289024-1032_bits.html</guid>
+<title>Version 1.0: F5 BIG-IP APM - Aktive Ausnutzug einer Zero-Day Schwachstelle</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-289024-1032_bits.html</link>
+<pubDate>Tue, 22 Sep 2026 17:35:00 +0200</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-288868-1032.html</guid>
+<title>Version 1.0: Cisco Secure Email Gateway - Aktive Ausnutzung einer Zero-Day-Schwachstelle</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-288868-1032.html</link>
+<pubDate>Tue, 15 Sep 2026 14:20:00 +0200</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-288736-1032.html</guid>
+<title>Version 1.0: GitLab - Schwachstellen bereits kurz nach Ver&#xF6;ffentlichung im Fokus von Angreifern</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-288736-1032.html</link>
+<pubDate>Mon, 14 Sep 2026 17:25:00 +0200</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-288588-1032_bits.html</guid>
+<title>Version 1.0: SAP - Kritische Schwachstellen bedrohen verschiedene Anwendungen</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-288588-1032_bits.html</link>
+<pubDate>Wed, 9 Sep 2026 16:25:00 +0200</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-287419-1032_bits.html</guid>
+<title>Version 1.0: Deutsche Institutionen &#xFC;ber TerminalFix-Kampagne kompromittiert</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-287419-1032_bits.html</link>
+<pubDate>Fri, 4 Sep 2026 09:55:00 +0200</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-288433-1032_bits.html</guid>
+<title>Version 1.0: SonicWall SMA1000 - Schwachstellen werden aktiv ausgenutzt</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-288433-1032_bits.html</link>
+<pubDate>Wed, 2 Sep 2026 15:15:00 +0200</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-271845-1032_bits.html</guid>
+<title>Version 1.2: SonicWall SMA1000 - Zero-Day Schwachstellen aktiv ausgenutzt</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-271845-1032_bits.html</link>
+<pubDate>Wed, 22 Jul 2026 11:15:00 +0200</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-271984-1032_bits.html</guid>
+<title>Version 1.1: WordPress - Schwachstellen erlauben Remote Code Execution</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-271984-1032_bits.html</link>
+<pubDate>Mon, 20 Jul 2026 14:05:00 +0200</pubDate>
+</item>
+<item>
+<guid isPermaLink="true">https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-271713-1032_bits.html</guid>
+<title>Version 1.0: Microsoft SharePoint - Zero-Day und kritische Schwachstellen geschlossen</title>
+<link>https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-271713-1032_bits.html</link>
+<pubDate>Tue, 14 Jul 2026 20:10:00 +0200</pubDate>
+</item>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</channel>
+</rss>

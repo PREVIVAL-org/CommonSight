@@ -1,0 +1,13 @@
+{
+    "recordedAt": "2026-12-20T10:22:42Z",
+    "requests": [
+        {
+            "signature": "GET https://wid.cert-bund.de/content/public/buergercert/rss",
+            "status": 200,
+            "headers": {
+                "contentType": "application/rss+xml;charset=UTF-8"
+            },
+            "file": "001.xml"
+        }
+    ]
+}

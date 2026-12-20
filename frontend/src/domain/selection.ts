@@ -1,9 +1,10 @@
 /**
  * Describes the user's domain selection (view, layers, detail sheet) as pure types.
  */
+import type { ListViewId } from '../contract/master-data';
 import type { LayerId, NewsCategory } from '../contract/types';
 
-export type ViewId = 'overview' | 'measurements' | 'events';
+export type ViewId = 'overview' | ListViewId;
 
 export type NewsTopic = 'all' | NewsCategory;
 
@@ -15,7 +16,5 @@ export type SheetState =
   /** Meaning of the measuring point colors (water gauges, radiation; U-25). */
   | { type: 'legend' };
 
-export interface ListLayers {
-  measurements: LayerId;
-  events: LayerId;
-}
+/** The layer each list view shows. */
+export type ListLayers = Record<ListViewId, LayerId>;

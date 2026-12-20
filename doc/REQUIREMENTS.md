@@ -1,6 +1,6 @@
 # Requirements: CommonSight
 
-As of: 2026-12-16 (integrations, forum thread for a warning: X-01 to X-08, X-WT-01 to X-WT-08; wind direction and gusts of the weather places: Q-WE-06; wind line in the tooltip: Q-WE-07, changes to D-16, K-07); before: 2026-12-13 (language model for the topics of the news: F-21 to F-23, Q-NE-08 to Q-NE-11, changes to Q-NE-04, Q-NE-07)
+As of: 2026-12-20 (IT security: layer `itsecurity`, view "IT-Security", Q-IT-01 to Q-IT-09, U-37, U-38, R-07, changes to U-02, U-20, U-62, U-80; and its changes 1 to 5 of the same day: level, CERT-Bund, categories for private persons, block `itsecurity` of the situation answer, Q-IT-10 to Q-IT-15; the views renamed on the product owner's instruction, so that the tabs do not wrap on a phone: "Warnungen & Ereignisse" is now "Warnungen", "IT-Sicherheit" is now "IT-Security", the same word in German and English); before: 2026-12-16 (integrations, forum thread for a warning: X-01 to X-08, X-WT-01 to X-WT-08; wind direction and gusts of the weather places: Q-WE-06; wind line in the tooltip: Q-WE-07, changes to D-16, K-07); before: 2026-12-13 (language model for the topics of the news: F-21 to F-23, Q-NE-08 to Q-NE-11, changes to Q-NE-04, Q-NE-07)
 This document describes the **functional scope** of CommonSight.
 
 ---
@@ -10,7 +10,7 @@ This document describes the **functional scope** of CommonSight.
 ### 0.1 Scope
 
 - This document describes **what** CommonSight must do functionally. The **how** (fetchers, snapshots, MapLibre/PMTiles, custom element, React as UI layer) is described in `ARCHITECTURE.md` and is only picked up here where it changes requirements.
-- The domain logic that had to be checked explicitly (marked [approved]) was approved on 2026-09-28; Q-NE-05 (changed), Q-NE-07 and U-85 on 2026-12-13; F-21 to F-23, Q-NE-08 to Q-NE-11 and the changes to Q-NE-04 and Q-NE-07 (language model) also on 2026-12-13, as was Q-NE-10.AC07 (failing plugin store); Q-WE-06 (wind direction and gusts), Q-WE-07 and the changes to D-16 and K-07 (wind line in the tooltip) on 2026-12-16, as were X-01 to X-08 and X-WT-01 to X-WT-08 (integrations) and their change (the plugin tells only the label; result of an action: X-01, X-03, X-04, X-WT-01).
+- The domain logic that had to be checked explicitly (marked [approved]) was approved on 2026-09-28; Q-NE-05 (changed), Q-NE-07 and U-85 on 2026-12-13; F-21 to F-23, Q-NE-08 to Q-NE-11 and the changes to Q-NE-04 and Q-NE-07 (language model) also on 2026-12-13, as was Q-NE-10.AC07 (failing plugin store); Q-WE-06 (wind direction and gusts), Q-WE-07 and the changes to D-16 and K-07 (wind line in the tooltip) on 2026-12-16, as were X-01 to X-08 and X-WT-01 to X-WT-08 (integrations) and their change (the plugin tells only the label; result of an action: X-01, X-03, X-04, X-WT-01); Q-IT-01 to Q-IT-09, U-37, U-38, R-07 and the changes to U-02, U-20, U-62 and U-80 (IT security) on 2026-12-20.
 - General requirements on the architecture are in section 12.
 
 ### 0.2 Markings
@@ -65,6 +65,7 @@ Guiding principles (**MUST**):
 | `nature` | "Naturgefahren (Erdbeben)" (natural hazards (earthquakes)) | USGS | USGS | USGS |
 | `traffic` | "Verkehr" (traffic) | Autobahn GmbH | ÖAMTC (GeoRSS) | **no data**, status "Zugang benötigt" (access required) |
 | `news` | "Nachrichten" (news) | tagesschau, ORF, SRF (country-independent, order per country) | <- | <- |
+| `itsecurity` | "IT-Security" (IT security; 2026-12-20, not on the map, Q-IT-01) | BSI (Cyber-Sicherheitswarnungen, Bürger-CERT) | CERT.at | BACS |
 
 ---
 
@@ -103,6 +104,7 @@ The contract is defined **as JSON Schema**. The TypeScript types of the frontend
 | `trafficNotice` | route/road, type of notice, start, description | traffic |
 | `index` | `value`, scale (minimum, maximum, label, e.g. Kp 0-9, G 0-5), history (optional) | space |
 | `news` | topic (`category`), feed name, keyword matches (`matches`, Q-NE-07) | news |
+| `advisory` | short text (`summary`, optional), number of the issuer (`reference`, optional); no location (Q-IT-02, 2026-12-20) | itsecurity |
 | D-12 | All timestamps are **absolute points in time in UTC**, stored and transmitted as ISO 8601 with `Z` and seconds (e.g. `2026-09-28T10:15:00Z`). No local time, no value with offset (`12:15:00+02:00`), no point in time without zone reference. Storage is thus independent of server, source and user time zone | MUST |
 | D-18 | Time values of the sources are converted to UTC using their **actual time zone**, including summer and winter time. If a source delivers local time without a zone (e.g. eHYD: Europe/Vienna), the source's zone is applied via the time zone database, not a fixed offset. In the hour that occurs twice when switching to winter time, the earlier option applies; the zone of each source is stated in its source profile (F-19) | MUST |
 | D-13 | Coordinates in WGS84, order as in GeoJSON (lon, lat) in `geometry`; `lat`/`lon` as separate numbers | MUST |
@@ -371,6 +373,224 @@ For all layers:
 | Q-PO-03 | No health classification: the model values are shown as they are; the notice says so and that they are point values of a model, not measurements | MUST |
 | Q-PO-04 | `partial` rule as for `weather`; inactive by default, list view measurements | MUST |
 
+### 3.11 `itsecurity` - IT security (advisories of the national authorities)
+
+> **Status: Approved by the product owner on 2026-12-20**, as were the criteria added while deriving the test cases (Q-IT-02.AC01, Q-IT-07.AC03, Q-IT-08.AC04, Q-IT-09.AC01).
+
+A layer like the others, with one difference: nothing of it is on the map. It is shown only in a view of its own, "IT-Security" (U-37).
+
+| ID | Requirement | Prio |
+|---|---|---|
+| Q-IT-01 | **Layer** `itsecurity`, display name "IT-Security", scopes DE, AT, CH. Not on the map, no region filter, no tile in "Messwerte im Überblick", no map notice, no short notice about new entries, no effect on the situation level (`api/situation.php`). It is not in the layer list (U-20) and not among the saved active layers (U-60) | MUST |
+| Q-IT-02 | **Kind `advisory`** (D-11): besides the common fields (D-10: `id`, `title`, `url`, `source`, `time`) the optional fields `summary` (short text of the source, plain text, D-14) and `reference` (the number the issuer gives the advisory, e.g. `WID-TW-2026-0413`). No location, `regionIds` empty | MUST |
+| Q-IT-03 | **DE, BSI Cyber-Sicherheitswarnungen** (RSS `https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml`): `id` = `guid`, `title` as delivered, `url` = `link`, `time` = `pubDate`, source "BSI"; no `summary` (the feed has none) | MUST |
+| Q-IT-04 | **DE, BSI Bürger-CERT** (RSS `https://wid.cert-bund.de/content/public/buergercert/rss`): `id` and `reference` = `id` of the entry, `title`, `summary` = `description`, `url` = `link`, `time` = `pubDate`, source "BSI Bürger-CERT" | MUST |
+| Q-IT-05 | **AT, CERT.at Warnungen** (RSS `https://www.cert.at/cert-at.de.warnings.rss_2.0.xml`): `id` = `guid`, `title`, `url` = `link`, `time` = `pubDate`, source "CERT.at". No `summary`: CERT.at publishes no terms for reuse, so only headline, link and time are shown (as for the news, 3.9) | MUST |
+| Q-IT-06 | **CH, BACS "Aktuelle Vorfälle"** (web page `https://www.bacs.admin.ch/de/aktuelle-vorfaelle`; the BACS offers no feed): per entry `title`, `url` = the address of the entry, `id` = that address, `time` = the date of the entry at 00:00 Europe/Zurich (D-18), source "BACS". No `summary`: the federal legal notice requires prior written consent for reproduction | MUST |
+| Q-IT-07 | Only advisories of the **last 30 days** (`time`), newest first; duplicate = same `id` (Q-03). An advisory has no end: Q-00 does not apply | MUST |
+| Q-IT-08 | **Failures:** DE has two sources: if one fails, DE is `partial` with the other (Q-01). A feed that cannot be read, or the BACS page without a single readable entry (its structure has changed), is a failed fetch; the last good state remains (F-05). A readable source without an advisory of the last 30 days is not a failure: the list is empty | MUST |
+| Q-IT-09 | **Intervals:** every source is fetched every 30 minutes, one request per run | SHOULD |
+| U-37 | **View "IT-Security":** a fourth tab after "Warnungen" (U-02), in the address `view=itsecurity` (U-62). It works like "Warnungen" (U-30 to U-36): text filter, status line, boxes, incremental loading, empty states, layer notice below the list; without the selection of a layer, as the view has one. The country selection applies, the region selection has no effect here | MUST |
+| U-38 | **Box of the kind `advisory`** (U-80 to U-84): header "IT-Security" and time, title, `summary` where the item has one, `reference` where it has one, source with the link to the original. No "Auf Karte anzeigen". Compact and detailed (detail sheet) show the same content | MUST |
+| R-07 | **Terms in the README:** the section "Terms of use of the data sources" lists the four sources with their plugin id, data, licence and terms and "Use allowed?": BSI (both feeds) "yes, under the terms" (non-commercial use serving IT security, source named; a commercial installation needs an agreement with the BSI), CERT.at "unclear" (no terms published), BACS "only with written consent" (federal legal notice). For CERT.at and BACS it tells the operator to ask the provider for consent before going live, or to switch the source off in `config.php` | MUST |
+
+**Changes to existing requirements (approved with this section, applied 2026-12-20)**
+
+- **1.1** matrix: row `itsecurity`, "IT-Security": DE BSI (Cyber-Sicherheitswarnungen, Bürger-CERT), AT CERT.at, CH BACS.
+- **D-11** table of kinds: row `advisory` (Q-IT-02), layer `itsecurity`.
+- **U-02**: fourth view "IT-Security" (layer `itsecurity`).
+- **U-20**: the layer list is without `news` and `itsecurity`; the counter "aktiv / gesamt" counts only the layers of the list.
+- **U-62**: `view` also takes `itsecurity`.
+- **U-80**: content of the box of the kind `advisory` (U-38).
+
+**Acceptance criteria Q-IT-01 to Q-IT-09, U-37, U-38, R-07**
+
+- **Q-IT-01.AC01** Given the layer `itsecurity` with advisories for DE, when a visitor opens "Lagekarte", then the layer list has no entry "IT-Security", the map shows nothing of the layer and "Messwerte im Überblick" has no tile for it.
+- **Q-IT-01.AC02** Given a new BSI advisory, when `api/situation.php` is asked for DE, then the situation level is the same as without it.
+- **Q-IT-03.AC01** Given the feed entry with `guid` and `link` `https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315732-1032_bits.html`, title "Version 1.0: Microsoft Internet Information Services (IIS) - Neue Schwachstelle wird aktiv ausgenutzt" and `pubDate` `Fri, 11 Dec 2026 12:25:00 +0100`, then DE has an item of kind `advisory` with that id, title and url, `time` `2026-12-11T11:25:00Z`, source "BSI" and no `summary`.
+- **Q-IT-04.AC01** Given the feed entry with `id` `WID-TW-2026-0413`, title "DrayTek Vigor: Mehrere Schwachstellen", a description and `pubDate` `Fri, 18 Dec 2026 12:40:46 GMT`, then DE has an item with id and `reference` `WID-TW-2026-0413`, that title, the description as `summary`, `time` `2026-12-18T12:40:46Z` and source "BSI Bürger-CERT".
+- **Q-IT-05.AC01** Given a CERT.at entry with title, link, `pubDate` `Thu, 10 Dec 2026 22:01:17 GMT` and a description of several paragraphs, then AT has an item with that title and link, `time` `2026-12-10T22:01:17Z`, source "CERT.at" and no `summary`.
+- **Q-IT-06.AC01** Given the BACS page with the entry "18. November 2026", title "Java4Shell: Kritische Schwachstelle in Java - Sicherheits-Updates sofort einspielen" and a summary, then CH has an item with that title, the address of the entry as url and id, `time` `2026-11-17T23:00:00Z`, source "BACS" and no `summary`.
+- **Q-IT-07.AC01** Given now is `2026-12-20T10:00:00Z` and advisories of `2026-11-20T10:00:01Z` and `2026-11-20T09:59:59Z`, then the first is delivered and the second is not.
+- **Q-IT-07.AC02** Given three advisories of 18, 11 and 14 December, then they are delivered in the order 18, 14, 11.
+- **Q-IT-08.AC01** Given the Bürger-CERT feed answers with an error and the Cyber-Sicherheitswarnungen feed is read, then DE has the status `partial` and the items of the second.
+- **Q-IT-08.AC02** Given the BACS page is delivered but no entry can be read from it, then the fetch of CH is failed and the items of the last good state remain.
+- **Q-IT-08.AC03** Given the CERT.at feed is read and its newest entry is 45 days old, then AT has the status `ok` and no items.
+- **Q-IT-02.AC01** (added and approved 2026-12-20 while deriving the test cases) Given a Bürger-CERT description `Mehrere &lt;b&gt;Schwachstellen&lt;/b&gt; in  Chrome &amp; Edge`, then the `summary` is "Mehrere Schwachstellen in Chrome & Edge".
+- **Q-IT-07.AC03** (added and approved 2026-12-20) Given now is `2026-12-20T10:00:00Z` and an advisory of exactly `2026-11-20T10:00:00Z`, then it is delivered.
+- **Q-IT-08.AC04** (added and approved 2026-12-20) Given a feed with three entries of which one has no title and one has the link `javascript:alert(1)`, then only the third is delivered and the fetch is not failed.
+- **Q-IT-09.AC01** (added and approved 2026-12-20) Given a source was fetched 29 minutes ago, when the fetcher runs, then it sends no request to it; given 30 minutes ago, then it sends exactly one.
+- **U-37.AC01** Given the layer `itsecurity`, then the page head shows the tabs "Lagekarte", "Messwerte", "Warnungen", "IT-Security" in this order.
+- **U-37.AC02** Given the address `?country=AT&view=itsecurity`, when the page opens, then the view "IT-Security" shows the advisories of AT, and no selection of a layer.
+- **U-37.AC03** Given country DE with region `DE-BY` selected, when the visitor opens "IT-Security", then the list shows all advisories of DE.
+- **U-37.AC04** Given advisories "DrayTek Vigor: Mehrere Schwachstellen" and "Google Chrome: Mehrere Schwachstellen", when the visitor types "chrome" into the text filter, then only the second is shown.
+- **U-37.AC05** Given AT without an advisory of the last 30 days, then the view shows the empty state "Keine Einträge im abgefragten Umfang" and the layer notice.
+- **U-38.AC01** Given the item of Q-IT-04.AC01, then its box shows "IT-Security", the time, the title, the summary, "WID-TW-2026-0413", "BSI Bürger-CERT" and the link to the original, and no "Auf Karte anzeigen".
+- **U-38.AC02** Given the item of Q-IT-05.AC01, then its box shows no summary and no reference.
+- **R-07.AC01** Given the README, then its terms section has one row each for the plugins of Q-IT-03 to Q-IT-06, and the rows of CERT.at and BACS say that the operator has to ask for consent or switch the source off.
+
+*Approved 2026-12-20. Decided with the product owner: a data source like the others without map integration; an own view "IT-Security" that follows "Warnungen"; no entry in the layer list; sources BSI, CERT.at and BACS, BACS although it needs consent, with a notice to operators in the README. Assumed without asking: the layer id `itsecurity` and the kind `advisory`; the two BSI feeds without the CERT-Bund advisories for administrators (over 100 entries a day); 30 days (at 14 days AT and CH would mostly be empty); the short text only for the Bürger-CERT (BSI terms allow quoting with the source; CERT.at and BACS: headline, link and time); the title of the BSI warnings with its "Version 1.0: " as delivered; the BACS date as 00:00 Europe/Zurich; an interval of 30 minutes; no language model. Terms checked 2026-12-20: bsi.bund.de "Nutzungsbedingungen"; cert.at imprint and disclaimer (no statement on reuse); admin.ch "Rechtliches" (prior written consent); the terms page of wid.cert-bund.de could not be read.*
+
+#### Change 1 to 3.11: warning level
+
+> **Status: Approved by the product owner on 2026-12-20.** The criteria Q-IT-11.AC08, Q-IT-11.AC09 and U-38.AC06, added while deriving the test cases, were approved the same day.
+
+The advisories get the level their issuer gives them. Two sources deliver one: the pages of the BSI Cyber-Sicherheitswarnungen, and the CERT-Bund advisories, which become a third source of DE.
+
+| ID | Requirement | Prio |
+|---|---|---|
+| Q-IT-02 | *(changed)* The kind `advisory` gets a third optional field, `level`: the level the issuer gives the advisory, as its `rank` on the issuer's own scale (1 to 4, 4 the highest) and its `label`, the wording shown. The scales of different issuers are not converted into each other | MUST |
+| Q-IT-10 | **Level of the BSI Cyber-Sicherheitswarnungen:** for each warning of the last 30 days its page (`link`) is fetched and "Kritikalität N" read from it. `rank` = N, `label` = "Kritikalität N / Farbe" with 1 Grau, 2 Gelb, 3 Orange, 4 Rot. A page that cannot be fetched or read, or a number outside 1 to 4, leaves the warning without a level; it is not a failed fetch and does not make DE `partial` | MUST |
+| Q-IT-11 | **DE, CERT-Bund advisories** (JSON `https://wid.cert-bund.de/content/public/securityAdvisory?size=1000&sort=published,desc`, further pages with `page`): only advisories with `classification` `kritisch`, and only of the **last 7 days** (instead of the 30 days of Q-IT-07). `id` and `reference` = `name`, `title`, `url` = `https://wid.cert-bund.de/portal/wid/securityadvisory?name=<name>`, `time` = `published`, source "CERT-Bund", `level` with `rank` 4 and `label` "kritisch"; no `summary` (the interface has none). An advisory appears once, with its latest `published`, whether new or updated. Pages are fetched until one ends with an entry older than 7 days, at most 3 per run | MUST |
+| Q-IT-08 | *(extended)* DE has three sources: if the CERT-Bund interface fails or its answer cannot be read, DE is `partial` with the items of the others | MUST |
+| Q-IT-09 | *(changed)* Every source is fetched every 30 minutes. One request per run, except: the BSI Cyber-Sicherheitswarnungen one more per warning of the last 30 days (Q-IT-10), CERT-Bund up to 3 (Q-IT-11) | SHOULD |
+| U-37 | *(extended)* The text filter also matches the `label` of the level | MUST |
+| U-38 | *(extended)* The box shows the `label` of the level as a badge next to the title area, coloured by `rank` (1 grey, 2 yellow, 3 orange, 4 red); an advisory without a level has no badge. The order of the list stays newest first, whatever the level | MUST |
+| R-07 | *(extended)* A fifth row for the plugin of the CERT-Bund advisories: BSI terms, "yes, under the terms" | MUST |
+
+**Acceptance criteria of change 1** (now is `2026-12-20T10:00:00Z` unless stated)
+
+- **Q-IT-10.AC01** *(retired by change 2)* Given the warning of Q-IT-03.AC01 and its page with `<div class="riskLevel"><p>Kritikalität 2</p></div>`, then the item has `level` with `rank` 2 and `label` "Kritikalität 2 / Gelb".
+- **Q-IT-10.AC02** *(retired by change 2)* Given pages with "Kritikalität 1", "Kritikalität 3" and "Kritikalität 4", then the labels are "Kritikalität 1 / Grau", "Kritikalität 3 / Orange" and "Kritikalität 4 / Rot".
+- **Q-IT-10.AC03** Given the page of a warning answers with HTTP 500, then the warning is delivered without `level` and DE has the status `ok`.
+- **Q-IT-10.AC04** Given the page of a warning has no "Kritikalität", or "Kritikalität 7", then the warning is delivered without `level` and DE has the status `ok`.
+- **Q-IT-10.AC05** Given the feed with one warning of 11 December 2026 and one of 5 November 2026, when DE is fetched, then exactly one page is requested, that of the first.
+- **Q-IT-11.AC01** Given the advisory `WID-SEC-2026-5413`, "ServiceNow AI Platform: Mehrere Schwachstellen", `classification` `kritisch`, `published` `2026-12-18T12:20:47.231Z`, then DE has an item of kind `advisory` with id and `reference` `WID-SEC-2026-5413`, that title, url `https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5413`, `time` `2026-12-18T12:20:47Z`, source "CERT-Bund", `level` `rank` 4 and `label` "kritisch", and no `summary`.
+- **Q-IT-11.AC02** Given the advisory `WID-SEC-2026-5424` with `classification` `hoch` (and likewise `mittel`, `niedrig`), then DE has no item for it.
+- **Q-IT-11.AC03** Given critical advisories published at `2026-12-13T10:00:00Z` and at `2026-12-13T09:59:59Z`, then the first is delivered and the second is not.
+- **Q-IT-11.AC04** Given the first page ends with an entry of 15 December 2026, when DE is fetched, then the second page is requested; given the second page ends with an entry of 12 December 2026, then no third page is requested.
+- **Q-IT-11.AC05** Given three pages that all end with entries of the last 7 days, when DE is fetched, then no fourth page is requested and the critical advisories of the three pages are delivered.
+- **Q-IT-11.AC06** Given the CERT-Bund interface answers with HTTP 500, or with a body that is not its JSON, and the two feeds are read, then DE has the status `partial` and the items of the two feeds.
+- **Q-IT-11.AC07** Given a Bürger-CERT warning of 25 November 2026 and a critical CERT-Bund advisory of 12 December 2026 08:00 UTC, then the Bürger-CERT warning is delivered (30 days) and the advisory is not (7 days).
+- **U-37.AC06** *(retired by change 2)* Given a BSI warning with the level "Kritikalität 2 / Gelb" and a CERT-Bund advisory with the level "kritisch", when the visitor types "gelb" into the text filter, then only the BSI warning is shown.
+- **U-38.AC03** *(retired by change 2)* Given the item of Q-IT-11.AC01, then its box shows the badge "kritisch", "WID-SEC-2026-5413", "CERT-Bund" and the link to the original; compact and detailed alike.
+- **U-38.AC04** *(retired by change 2)* Given the item of Q-IT-10.AC01, then its box shows the badge "Kritikalität 2 / Gelb"; given the item of Q-IT-04.AC01 (Bürger-CERT), then its box has no badge.
+- **U-38.AC05** Given a CERT-Bund advisory of 18 December with level "kritisch" and a Bürger-CERT warning of 19 December without a level, then the Bürger-CERT warning is listed first.
+- **R-07.AC02** Given the README, then its section "IT security" has a row for the plugin of the CERT-Bund advisories with "yes, under the terms".
+- **Q-IT-11.AC08** *(added and approved 2026-12-20 while deriving the test cases)* Given the advisory `WID-SEC-2026-5413` is on the first page with `published` `2026-12-18T12:20:47.231Z` and again on the second page with `2026-12-17T09:00:00.000Z` (the list moved between the two requests), then DE has one item for it, with `time` `2026-12-18T12:20:47Z`.
+- **Q-IT-11.AC09** *(added and approved 2026-12-20)* Given a page with three critical advisories of which one has no `name` and one no `title`, then only the third is delivered and the fetch is not failed.
+- **U-38.AC06** *(added and approved 2026-12-20; retired by change 2)* Given advisories with levels of rank 1, 2, 3 and 4, then their badges are grey, yellow, orange and red.
+
+Unchanged and still valid: Q-IT-01, Q-IT-03 to Q-IT-07 with their criteria (for the three sources they name), Q-IT-08.AC01 to AC04, Q-IT-09.AC01.
+
+*Decided with the product owner on 2026-12-20: level from the BSI warning pages plus CERT-Bund advisories, filtered; only `kritisch`; updates count, one entry per advisory; JSON interface and 7 days for CERT-Bund; the issuer's own wording as a badge, no common scale, order stays newest first; an unreadable BSI page leaves the warning without a level; a CERT-Bund entry shows title, number, level and link. Assumed without asking: the situation level stays unaffected (Q-IT-01); the text filter matches the level wording; CERT-Bund falls under the BSI terms; level 4 is "Rot" (the footnote of the BSI warnings read lists 1 to 3); `rank` 4 for `kritisch` (niedrig 1, mittel 2, hoch 3, not shown); the plugin id `cert-bund`; at most 3 pages per run (1000 entries were one week on 2026-12-18); the badge colours grey, yellow, orange, red. Known risk: the CERT-Bund JSON interface is the back end of the portal, undocumented, and may change without notice; the documented RSS feed reaches back only about one working day.*
+
+#### Change 2 to 3.11: wording of the level as for warnings
+
+> **Status: Approved by the product owner on 2026-12-20.** Written after the product owner's instruction ("The box is already yellow. Should follow the wording from warnings."; colour and wording as for warnings, for CERT-Bund too). Its badge criteria were replaced by changes 3 and 4.
+
+The badge of an advisory no longer shows the issuer's own term. It shows the rank in the words and colours the warnings use for their severity (U-07, T-07), so the view has one scale.
+
+| ID | Requirement | Prio |
+|---|---|---|
+| Q-IT-02 | *(changed)* `label` of `level` is the issuer's own term for the level ("Kritikalität 2", "kritisch"). It is delivered, not shown | MUST |
+| Q-IT-10 | *(changed)* `label` = "Kritikalität N", without a colour word | MUST |
+| U-37 | *(changed back)* The text filter does not match the level, as for warnings | MUST |
+| U-38 | *(changed)* The badge shows the `rank` of the level in the wording and colour of the warning severities: 1 "Gering" (Minor), 2 "Mäßig" (Moderate), 3 "Schwer" (Severe), 4 "Extrem" (Extreme). An advisory without a level has no badge; the order stays newest first | MUST |
+
+**Acceptance criteria of change 2**
+
+- **Q-IT-10.AC06** *(replaces AC01)* Given the warning of Q-IT-03.AC01 and its page with `<div class="riskLevel"><p>Kritikalität 2</p></div>`, then the item has `level` with `rank` 2 and `label` "Kritikalität 2".
+- **Q-IT-10.AC07** *(replaces AC02)* Given pages with "Kritikalität 1", "Kritikalität 3" and "Kritikalität 4", then the items have `rank` 1, 3 and 4 and the labels "Kritikalität 1", "Kritikalität 3" and "Kritikalität 4".
+- **U-38.AC07** *(replaces AC03; retired by change 3)* Given the item of Q-IT-11.AC01, then its box shows the badge "Extrem", "WID-SEC-2026-5413", "CERT-Bund" and the link to the original, and not the word "kritisch"; compact and detailed alike.
+- **U-38.AC08** *(replaces AC04; retired by change 3)* Given the item of Q-IT-10.AC06, then its box shows the badge "Mäßig" and not "Kritikalität"; given the item of Q-IT-04.AC01 (Bürger-CERT), then its box has no badge.
+- **U-38.AC09** *(replaces AC06; retired by change 3)* Given advisories with levels of rank 1, 2, 3 and 4, then their badges read "Gering", "Mäßig", "Schwer" and "Extrem" and have the colours of the warning severities Minor, Moderate, Severe and Extreme.
+
+Retired: Q-IT-10.AC01, Q-IT-10.AC02, U-37.AC06, U-38.AC03, U-38.AC04, U-38.AC06. Unchanged and still valid: everything else of 3.11 and change 1, among it Q-IT-11.AC01 (`label` "kritisch" as delivered) and U-38.AC05.
+
+*Assumed without asking: the issuer's term stays in the data as `label` although it is no longer shown; the text filter no longer matches the level (it does not match the severity of a warning either; that it did was an assumption of change 1); rank 1 has the colour of "Gering" instead of grey.*
+
+#### Change 3 to 3.11: what is affected, for private persons
+
+> **Status: Approved by the product owner on 2026-12-20**, with the decision to assign the category by an algorithm (keywords) and not by a language model. The keyword list of Q-IT-12 was worked out afterwards against the advisories of that day and confirmed by the product owner the same day, with three additions: more Microsoft Office programs, more browsers, and Linux. Replaces the badge of change 2 (U-38.AC07 to AC09).
+
+The view is for persons who are not IT experts. An advisory is shown when it concerns something a private person uses, and its badge names that thing. How the issuer rates the vulnerability is no longer shown.
+
+| ID | Requirement | Prio |
+|---|---|---|
+| Q-IT-02 | *(changed)* The kind `advisory` gets the field `category`, which every delivered advisory has (the layer sets it; the contract leaves it optional, because a source alone gives none): `mobile`, `computer`, `browser`, `apps`, `network`, `smarthome`, `payment` or `accounts`. `level` stays optional and delivered, and is not shown | MUST |
+| Q-IT-12 | **Category by keywords:** every advisory of every source and country gets its category from the first keyword found in its title. A keyword matches as a whole word or phrase, case-insensitive (so "Office" does not match "LibreOffice", "Apple iOS" does not match "Cisco IOS"). The categories are checked in this order, and the first with a match wins: **mobile** (Android, Apple iOS, iPadOS, iPhone, iPad, watchOS, Smartphone, Tablet); **browser** (Chrome, Chromium, Firefox, Microsoft Edge, Safari, Opera, Brave, Vivaldi, Internet Explorer, Samsung Internet, DuckDuckGo, Browser); **computer** (Windows, macOS, Linux, Ubuntu, Debian, Fedora, openSUSE, ChromeOS, Microsoft Patchday, Computer, Notebook, BIOS, UEFI, Display Driver, Grafiktreiber); **network** (Router, FRITZ, DrayTek, TP-Link, Netgear, D-Link, WLAN, Repeater, NAS, Synology, QNAP, Drucker); **smarthome** (Smart Home, Smart-TV, Kamera, Alexa, Philips Hue, Homematic, Home Assistant, Shelly); **payment** (Banking, Bank, PayPal, Kreditkarte, Zahlung, Klarna, TWINT); **accounts** (Phishing, Passwort, Konto, Datenleck, Betrug, Fake); **apps** (Microsoft Office, Microsoft 365, Microsoft Word, Microsoft Outlook, Excel, PowerPoint, OneNote, LibreOffice, OpenOffice, Thunderbird, WhatsApp, Signal, Telegram, Skype, Zoom, Microsoft Teams, Adobe, Acrobat, Foxit, VLC, 7-Zip, WinRAR, GIMP, iTunes, Steam, KeePass, Zone Alarm, AutoUpdate) | MUST |
+| Q-IT-13 | **Not for private persons:** an advisory whose title has no keyword of Q-IT-12 is not delivered. It is not an error and does not change the status of the country | MUST |
+| U-38 | *(changed)* The badge shows the category in German in the colour of the layer, the same for every category: "Smartphone & Tablet" (`mobile`), "Computer & Betriebssystem" (`computer`), "Browser" (`browser`), "Apps & Programme" (`apps`), "Router & Heimnetz" (`network`), "Smart Home" (`smarthome`), "Online-Banking & Bezahlen" (`payment`), "Konten & Online-Dienste" (`accounts`). Every box has one. Level and its wording are not shown | MUST |
+
+**Acceptance criteria of change 3**
+
+- **Q-IT-12.AC01** Given the Bürger-CERT warnings "Google Chrome: Mehrere Schwachstellen", "Samsung Android: Mehrere Schwachstellen", "Microsoft Patchday Dezember 2026", "DrayTek Vigor: Mehrere Schwachstellen" and "LibreOffice: Mehrere Schwachstellen", then their items have the categories `browser`, `mobile`, `computer`, `network` and `apps`.
+- **Q-IT-12.AC02** Given the BACS entries "Kryptowallet-Phishing: Briefe mit QR-Code im Umlauf" and a title with "E-Banking", then their categories are `accounts` and `payment`; given a title with "Smart-TV", then `smarthome`.
+- **Q-IT-12.AC03** Given "Apple iOS, iPadOS, macOS und Safari: Mehrere Schwachstellen", then the category is `mobile`; given "Mozilla Firefox, Firefox ESR und Thunderbird: Mehrere Schwachstellen", then `browser` (order of the categories).
+- **Q-IT-12.AC04** Given "GOOGLE CHROME: mehrere schwachstellen", then the category is `browser` (case).
+- **Q-IT-12.AC05** Given "Cisco IOS XE: Mehrere Schwachstellen" and "Brandbank: Schwachstelle", then there is no item for either (a keyword is not found inside a word, and a phrase not by a part of it).
+- **Q-IT-12.AC06** Given the critical CERT-Bund advisory "Apple iOS: Mehrere Schwachstellen", then its item has the category `mobile` and still its `level` with `rank` 4.
+- **Q-IT-13.AC01** Given the CERT-Bund advisory "ServiceNow AI Platform: Mehrere Schwachstellen", the BSI warning "Version 1.0: F5 BIG-IP APM - Zero-Day Schwachstelle wird aktiv ausgenutzt" and the Bürger-CERT warning "Moodle: Mehrere Schwachstellen", then DE has no item for any of them and the status `ok`.
+- **Q-IT-13.AC02** Given AT with only the CERT.at warning "Kritische Sicherheitslücke in F5 BIG-IP APM - aktiv ausgenutzt - Hotfixes verfügbar", then AT has no items and the status `ok`.
+- **U-38.AC10** *(retired by change 4)* Given an item with `category` `browser` and a level of rank 4 with the label "kritisch", then its box shows the badge "Browser" and neither "Extrem" nor "kritisch"; compact and detailed alike.
+- **U-38.AC11** Given items of the eight categories, then their badges read "Smartphone & Tablet", "Computer & Betriebssystem", "Browser", "Apps & Programme", "Router & Heimnetz", "Smart Home", "Online-Banking & Bezahlen" and "Konten & Online-Dienste", all in the same colour.
+
+Retired by change 3: U-38.AC07, U-38.AC08, U-38.AC09 (badge of the level). Still valid: the sources, their windows and failure rules (Q-IT-03 to Q-IT-11), with "delivered" now meaning "delivered if it has a category"; in their criteria an advisory without a keyword (e.g. the BSI warning of Q-IT-03.AC01) stands for any advisory with one.
+
+*Decided with the product owner on 2026-12-20: the audience are persons who are not IT experts; the category replaces the badge of the level; entries without category are not shown; the eight categories; by algorithm, no language model. Assumed without asking: only the title is searched; the level stays in the data and the BSI warning pages are still fetched for it, although nothing shows it; CERT-Bund stays limited to `kritisch` and 7 days; the text filter does not match the category. Known limits: a keyword list only finds what it names, so a product nobody listed is not shown until the list is extended; AT will often be empty, because CERT.at warns about products companies run; incidents at banks or energy suppliers appear only occasionally in these sources (BACS, sometimes the Bürger-CERT).*
+
+#### Change 4 to 3.11: the level stays beside the category
+
+> **Status: Approved by the product owner on 2026-12-20.** Written after the product owner's instruction ("Warning levels should stay"): that the category replaces the level was a misunderstanding.
+
+| ID | Requirement | Prio |
+|---|---|---|
+| U-38 | *(changed)* The box shows two badges: first the level of the issuer, where it gives one, in the wording and colour of the warning severities (rank 1 "Gering", 2 "Mäßig", 3 "Schwer", 4 "Extrem", as in change 2), then the category in the colour of the layer (change 3). An advisory without a level shows only the category. The issuer's own term (`label`) is not shown | MUST |
+| Q-IT-02 | *(changed)* `level` is shown again, by its `rank` | MUST |
+
+**Acceptance criteria of change 4**
+
+- **U-38.AC12** *(replaces AC10)* Given an item with `category` `browser` and a level of rank 4 with the label "kritisch", then its box shows the badges "Extrem" and "Browser", in this order, and not the word "kritisch"; compact and detailed alike.
+- **U-38.AC13** Given an item with `category` `network` and no level, then its box shows exactly one badge, "Router & Heimnetz".
+- **U-38.AC14** Given advisories with levels of rank 1, 2, 3 and 4, then their level badges read "Gering", "Mäßig", "Schwer" and "Extrem" and have the colours of the warning severities Minor, Moderate, Severe and Extreme.
+
+Retired: U-38.AC10. Still valid: U-38.AC11 (names and colour of the category badges), U-38.AC05 (order newest first), and everything else of change 3.
+
+*Assumed without asking: the wording and colours of change 2, which the product owner called better than the issuer's terms; the level badge comes first; the text filter matches neither badge.*
+
+#### Change 5 to 3.11: IT security in the situation answer
+
+> **Status: Approved by the product owner on 2026-12-20.** Written after the product owner's instructions ("situation API needs the situation for IT security as well"; "another data structure that is not related to a country").
+
+`api/situation.php` (E-07) also tells the situation of IT security: one block for all countries, because a vulnerability is not regional. The situation level of the countries is not touched (Q-IT-01 stays as it is).
+
+| ID | Requirement | Prio |
+|---|---|---|
+| Q-IT-14 | **Key figures of the layer:** every snapshot of `itsecurity` carries `stats.overview` over its delivered advisories: `count`, `recent` (those of the last 7 days), `highest` (the highest `rank` of a level, 1 to 4, or `null` without any), `categories` (the count per category, all eight named), `newest` (the latest `time`, or `null` without advisories) | MUST |
+| Q-IT-15 | **Block `itsecurity` of the situation answer:** beside `countries`, with `count`, `recent`, `highest`, `categories` and `newest` over the layers of DE, AT and CH together (sums; the highest `highest`; the latest `newest`), and `incomplete`. A country counts when its layer has a snapshot, has not failed and is not outdated, by the rules of the situation level (E-07). `incomplete` is `true` when a country does not count, or when its layer is `partial` or stale. When no country counts, `count`, `recent`, `highest`, `categories` and `newest` are `null` and `incomplete` is `false`: unknown, not zero. `countries` is the same with and without the block | MUST |
+
+**Acceptance criteria of change 5** (now is `2026-12-20T10:00:00Z`)
+
+- **Q-IT-14.AC01** Given DE delivers three advisories: `browser` of 18 December without level, `mobile` of 15 December with rank 4, `browser` of 1 December with rank 2, then `stats.overview` is `count` 3, `recent` 2, `highest` 4, `categories` with `browser` 2, `mobile` 1 and the other six 0, `newest` the time of the first.
+- **Q-IT-14.AC02** Given AT delivers no advisory, then `stats.overview` is `count` 0, `recent` 0, `highest` `null`, all categories 0, `newest` `null`.
+- **Q-IT-14.AC03** Given advisories of `2026-12-13T10:00:00Z` and `2026-12-13T09:59:59Z`, then `recent` is 1.
+- **Q-IT-15.AC01** Given DE as in Q-IT-14.AC01, AT with one `network` advisory of 19 December without level, and CH without advisories, all three current and `ok`, then the block is `count` 4, `recent` 3, `highest` 4, `categories` with `browser` 2, `mobile` 1, `network` 1, `newest` the time of the AT advisory, `incomplete` `false`.
+- **Q-IT-15.AC02** Given the layer of CH has no snapshot yet, or has failed, or is outdated, and DE and AT as before, then the figures are those of DE and AT and `incomplete` is `true`.
+- **Q-IT-15.AC03** Given the layer of DE is `partial`, then its advisories count and `incomplete` is `true`.
+- **Q-IT-15.AC04** Given no country has a snapshot of the layer, then `count`, `recent`, `highest`, `categories` and `newest` are `null` and `incomplete` is `false`.
+- **Q-IT-15.AC05** Given any state of the layer `itsecurity`, then `countries` of the answer is the same as without the layer.
+
+*Assumed without asking: the block is named `itsecurity`; 7 days for `recent`; the forum box (`box/situation.js`) does not show the block yet; the answer keeps `schema` 1, because a block is added and nothing changes. To expect: `highest` is 4 most of the time, because only the critical CERT-Bund advisories carry a level.*
+
+#### Change 6 to 3.11: keywords at the beginning of a word, variants
+
+> **Status: Approved by the product owner on 2026-12-20.** Written after the product owner's instruction ("Match keywords at the beginning of a word, add variants"), following the review finding that plurals and compounds were not found; the keywords that stay whole words were proposed and approved with it.
+
+| ID | Requirement | Prio |
+|---|---|---|
+| Q-IT-12 | *(changed)* A keyword is found at the **beginning of a word**: the word may go on after it ("Router" in "Routern", "Phishing" in "Phishingwelle", "Smartphone" in "Smartphones"), but it is never found inside a word ("Bank" not in "Datenbank"). These keywords must be the **whole word**, because they begin other words that mean something else: Tablet, Tablets, Opera, Brave, BIOS, NAS, Alexa, Excel, Signal, Zoom, Steam. **Added keywords:** mobile: Handy, Tablets; smarthome: Smart-Home, Smarthome, Smart TV, Überwachungskamera, Webcam; accounts: Passwörter, Kennwort, Kennwörter, Konten, Datenpanne, Datendiebstahl, Betrüger, Erpress. Everything else of Q-IT-12 stays: the title only, case-insensitive, the order of the categories | MUST |
+
+**Acceptance criteria of change 6**
+
+- **Q-IT-12.AC07** Given the titles "Sicherheitslücke in Smartphones mehrerer Hersteller", "Angriffe auf ungeschützte Routern nehmen zu" and "Neue Phishingwelle im Namen der Post", then their categories are `mobile`, `network` and `accounts`; given "Datenbankserver: Mehrere Schwachstellen", then there is no item.
+- **Q-IT-12.AC08** Given the titles "Smart-Home-Zentrale: Schwachstelle ermöglicht Codeausführung", "Millionen Passwörter im Umlauf" and "FritzBox: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen", then their categories are `smarthome`, `accounts` and `network`.
+- **Q-IT-12.AC09** Given the titles "Operation Endgame: Infrastruktur beschlagnahmt" and "NASA cFS: Mehrere Schwachstellen", then there is no item for either; given "Opera: Mehrere Schwachstellen", then the category is `browser`.
+
+Still valid: Q-IT-12.AC01 to AC06 (the wording of AC05 sharpened: not inside a word, a phrase not by a part of it).
+
+*Assumed without asking: which keywords stay whole words; "Bank" may begin a word ("Banken", "Bankkunden"), although "Bankrott" then counts too. To expect: more entries than before, among them some that only sound private ("Windows Server", "Adobe Commerce"); the list stays a simple rule.*
+
 ## 4. Assessment logic (classification of measured values)
 
 Principle: these are **display categories, not an official cross-country warning scale**. The logic is a pure function without side effects and gets unit tests.
@@ -464,7 +684,7 @@ Principle: these are **display categories, not an official cross-country warning
 | ID | Requirement | Prio |
 |---|---|---|
 | U-01 | **Header in the element** (ACCESS-AND-BRANDING B-D1): logo of the installation with link (attributes `logo`, `logo-dark`, `logo-link`, `logo-alt`; without them the CommonSight icon), the name of the installation (attribute `site-name`, from `custom/branding.json`; without it "CommonSight"; 2026-10-04), **clock with date** (seconds, from 860 px width), light/dark switch automatic/light/dark (only if the host page does not set the theme, T-05); off with `header="none"` for a host page with its own (T-10). Country selection and views are in the page head (U-03) | MUST |
-| U-02 | **Views** as tabs: "Lagekarte" (map view: map, layers, news, key figures), "Messwerte" (measured values: layers `weather`, `air`, `pollen`, `water`, `radiation`, `space`), "Warnungen & Ereignisse" (warnings & events: layers `warnings`, `nature`, `traffic`) | MUST |
+| U-02 | **Views** as tabs: "Lagekarte" (map view: map, layers, news, key figures), "Messwerte" (measured values: layers `weather`, `air`, `pollen`, `water`, `radiation`, `space`), "Warnungen" (warnings & events: layers `warnings`, `nature`, `traffic`) *(added and approved 2026-12-20: a fourth view "IT-Security" (IT security: layer `itsecurity`), U-37)* | MUST |
 | U-03 | **Page header:** one line with the country/region selection and next to it the views (U-02); no heading, no fetch time, no "Aktualisieren" (refresh) (the UI updates itself, U-50 to U-52); "Datenquellen" (data sources) sits below the source status (U-22) | MUST |
 | U-04 | ~~Footer~~ dropped: the notice "Ergänzendes Lagebild. Datenlücken sind keine Entwarnung. Amtliche Anweisungen haben Vorrang." (supplementary situation picture; data gaps are no all-clear; official instructions take precedence), a link to the operator and the notice "Einstellungen bleiben in diesem Browser" (settings stay in this browser) are shown by the embedding host page. *Added (2026-10-01):* below the content only the version, right-aligned and small ("Version 0.1.0", from the file `VERSION`, maintained by hand) | MUST |
 | U-05 | Short status messages (toasts) for events such as location, fullscreen, map errors | SHOULD |
@@ -489,7 +709,7 @@ Principle: these are **display categories, not an official cross-country warning
 
 | ID | Requirement | Prio |
 |---|---|---|
-| U-20 | **Layer list** with icon, name, color and toggle per layer (without `news`), counter "aktiv / gesamt" (active / total); active by default: `warnings`, `weather`, `water` | MUST |
+| U-20 | **Layer list** with icon, name, color and toggle per layer (without `news`), counter "aktiv / gesamt" (active / total); active by default: `warnings`, `weather`, `water` *(changed and approved 2026-12-20: also without `itsecurity`, Q-IT-01; the counter counts only the layers of the list)* | MUST |
 | U-21 | Switching on `space` (cannot be shown on the map) or a layer with status `setup` opens its detail sheet | SHOULD |
 | U-22 | Below the layer list: notice "Orte und Messpunkte anklicken ..." (click places and measuring points ...), button "Warnmeldungen ansehen" (view warnings; the layer with the map notice names it), "Quellenstatus" (source status) with "N von M Quellen verbunden" (N of M sources connected; M = all layers) and, if applicable, "M derzeit nicht erreichbar" (M currently unreachable), below that the button "Datenquellen" (opens U-40) | MUST |
 | U-23 | **Map notice** above the map: number of warnings (in the region or in the connected sources), "unvollständig" (incomplete) for `partial`, "Warnquelle derzeit nicht erreichbar" (warning source currently unreachable) on error, notice about items without location assignment; click opens the warnings; can be closed and shown again, the state is saved | MUST |
@@ -519,7 +739,7 @@ Technology: MapLibre GL with PMTiles, map style from the theming variables.
 | K-13 | Map attribution behind the "i", closed at every start: only OpenStreetMap/Protomaps. The credits of the data sources (e.g. GeoSphere for AT warnings) and of the region borders (Appendix C) are in the data use of the side bar, not on the map | MUST |
 | K-14 | Accessible labeling of the map (e.g. "Interaktive Karte für {Land/Region}", interactive map for ...) and of the tools | MUST |
 
-### 7.5 Views "Messwerte" and "Warnungen & Ereignisse"
+### 7.5 Views "Messwerte" and "Warnungen"
 
 | ID | Requirement | Prio |
 |---|---|---|
@@ -543,6 +763,7 @@ Technology: MapLibre GL with PMTiles, map style from the theming variables.
 | | - **Traffic notice:** route, type, start, description | |
 | | - **Index:** value on its scale (e.g. Kp 5 of 9), history as a line | |
 | | - **News:** topic, time, headline, feed name, button for the matches of the topic assignment (U-85) | |
+| | - **Advisory** (2026-12-20): short text and number of the issuer where the item has them (U-38) | |
 | U-81 | Every box has the common elements in the same place: header with category or layer and time, title, link to the original source, "Auf Karte anzeigen" (if a location exists) | MUST |
 | U-82 | Every box exists in two variants: **compact** (lists, news) and **detailed** (detail sheet, U-42). It is the same box with less or more content, not a second design | MUST |
 | U-83 | **Tooltip** on the map (K-07), box and detail sheet show the same details in the same wording for the same item | MUST |
@@ -586,7 +807,7 @@ Technology: MapLibre GL with PMTiles, map style from the theming variables.
 |---|---|---|
 | U-60 | Saved (only locally, `localStorage`): country, active layers, region, map notice hidden, switch "Grenzgebiet", map section (centre and zoom, restored only for the same country and region); separately the selected light/dark. Invalid saved values are discarded. Missing or blocked storage must not impair anything | MUST |
 | U-61 | The storage key can be set via the configuration of the host page (e.g. per user, so that users of one browser do not mix) | SHOULD |
-| U-62 | **Linkable selection** (2026-12-12): on the start page country, region and view are part of the address (`?country=DE&region=DE-BY&view=events`). A link opens exactly that selection, whatever was saved; the address follows the selection, so it can be copied and survives a reload. Values that are not allowed are ignored. Embedded in a page of another site the address is only used when that page switches it on | SHOULD |
+| U-62 | **Linkable selection** (2026-12-12): on the start page country, region and view are part of the address (`?country=DE&region=DE-BY&view=events`). A link opens exactly that selection, whatever was saved; the address follows the selection, so it can be copied and survives a reload. Values that are not allowed are ignored. Embedded in a page of another site the address is only used when that page switches it on *(added and approved 2026-12-20: `view` also takes `itsecurity`, U-37)* | SHOULD |
 
 ---
 
@@ -722,7 +943,7 @@ Concept: an integration plugin offers actions in another system for single items
 | X-WT-03 | **Who may:** the action is `available` only for a user who exists in the forum, is not banned and may start threads in the board; otherwise `unavailable`. The package checks this again when carrying out | MUST [approved] |
 | X-WT-04 | **One thread per warning:** the key of a warning is scope, layer and item id (stable per D-10, also across updates of the warning). If a thread for the key exists in the board, the state is `done` with its address for every user. If that thread was deleted, the key is free again. Two users at the same time get one thread: the second gets `done` with the thread of the first | MUST [approved] |
 | X-WT-05 | **Title:** "<level> <hazard>: <area>" in the wording of the box (U-83), e.g. "Orange Gewitter: Wien, Niederösterreich", cut to 255 characters with "…" *(changed 2026-12-16 by decision of the product owner: the plugin keeps its own German texts for level, hazard and source, as the core resolves no texts on the server; a hazard it does not know is replaced by the title of the warning, a warning without colour level takes its severity, e.g. "Schwer")* | MUST [approved] |
-| X-WT-06 | **First post:** the comment of the visitor (if any) as its own paragraph first, then: level and hazard, area, validity, the text of the warning (description and instructions as delivered), "Quelle: <source>" with the link of the warning (D-10 `url`), and "In CommonSight ansehen" with a link to the start page with country and region of the warning in the view "Warnungen & Ereignisse" (U-62). The comment goes in as plain text: markup in it is shown, not interpreted *(changed 2026-12-16 by decision of the product owner: no comment; the first post starts with level and hazard. AC02 retired, AC01 without the comment)* | MUST [approved] |
+| X-WT-06 | **First post:** the comment of the visitor (if any) as its own paragraph first, then: level and hazard, area, validity, the text of the warning (description and instructions as delivered), "Quelle: <source>" with the link of the warning (D-10 `url`), and "In CommonSight ansehen" with a link to the start page with country and region of the warning in the view "Warnungen" (U-62). The comment goes in as plain text: markup in it is shown, not interpreted *(changed 2026-12-16 by decision of the product owner: no comment; the first post starts with level and hazard. AC02 retired, AC01 without the comment)* | MUST [approved] |
 | X-WT-07 | **Preview:** the dialog (X-04) shows exactly the title and first post that will be posted (without the comment, which follows from the field) *(changed 2026-12-16: there is no comment)* | MUST [approved] |
 | X-WT-09 | **Limit** *(added and approved 2026-12-16, replaces X-07 for this integration)*: the forum package lets a user create at most 10 threads per hour through CommonSight; beyond it the action is refused with the message "Zu viele Aktionen. Bitte später erneut versuchen." | SHOULD [approved] |
 | X-WT-08 | **Failures:** forum package not reachable, signature refused or other error: message of X-08; the user cannot start threads (any more): state `unavailable` and the message "Du darfst in diesem Forum keine Themen erstellen." (you may not create threads in this forum) | MUST [approved] |

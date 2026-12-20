@@ -32,7 +32,7 @@ interface PageDefinition<R extends Route> {
   params(route: R): [name: string, value: string][];
 }
 
-const VIEWS: readonly ViewId[] = ['overview', 'measurements', 'events'];
+const VIEWS: readonly ViewId[] = ['overview', 'measurements', 'events', 'itsecurity'];
 const DEFAULT_VIEW: ViewId = 'overview';
 const DEFAULT_PAGE: Route['page'] = 'map';
 

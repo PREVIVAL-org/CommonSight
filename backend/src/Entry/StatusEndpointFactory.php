@@ -9,6 +9,7 @@ use CommonSight\Application\SituationQuery;
 use CommonSight\Application\StatusQuery;
 use CommonSight\Config\Config;
 use CommonSight\Domain\Schedule\StalenessPolicy;
+use CommonSight\Domain\Status\AdvisorySituationView;
 use CommonSight\Domain\Status\ConditionalResponse;
 use CommonSight\Domain\Status\ScopeParameter;
 use CommonSight\Domain\Status\SituationView;
@@ -51,6 +52,8 @@ final class StatusEndpointFactory
             new SituationView($this->stalenessPolicy()),
             new ConditionalResponse(),
             LayerId::from('warnings'),
+            new AdvisorySituationView($this->stalenessPolicy()),
+            LayerId::from('itsecurity'),
         );
 
         return new SituationEndpoint($query, $this->config->situation);

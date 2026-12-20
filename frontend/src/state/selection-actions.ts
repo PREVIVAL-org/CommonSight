@@ -3,6 +3,7 @@
  */
 import type { MapCamera } from '../domain/map-camera';
 import { placeKey, roundCamera } from '../domain/map-camera';
+import type { ListViewId } from '../contract/master-data';
 import { layerMeta } from '../contract/master-data';
 import type { LayerId } from '../contract/types';
 import type { CountryChoice } from '../domain/country-choice';
@@ -21,7 +22,7 @@ export interface SelectionActions {
   choosePlace(value: string): void;
   setView(view: ViewId): void;
   toggleLayer(layer: LayerId): void;
-  setListLayer(view: 'measurements' | 'events', layer: LayerId): void;
+  setListLayer(view: ListViewId, layer: LayerId): void;
   setQuery(query: string): void;
   showMore(): void;
   /** More entries in the section "Grenzgebiet", without moving the main list. */
@@ -75,7 +76,7 @@ function toggle(store: AppStore, layer: LayerId): void {
   }
 }
 
-function setListLayer(store: AppStore, view: 'measurements' | 'events', layer: LayerId): void {
+function setListLayer(store: AppStore, view: ListViewId, layer: LayerId): void {
   patch(store, 'selection', (current) => ({
     listLayers: { ...current.listLayers, [view]: layer },
     query: '',

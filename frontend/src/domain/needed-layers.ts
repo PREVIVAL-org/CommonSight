@@ -19,9 +19,9 @@ function viewLayers(inputs: NeedInputs): readonly LayerId[] {
       // Map notice (U-23), tiles (U-27) and side panel (U-26) of the layers that contribute them.
       return [...inputs.activeLayers, ...OVERVIEW_LAYER_IDS];
     case 'measurements':
-      return [inputs.listLayers.measurements];
     case 'events':
-      return [inputs.listLayers.events];
+    case 'itsecurity':
+      return [inputs.listLayers[inputs.view]];
   }
 }
 

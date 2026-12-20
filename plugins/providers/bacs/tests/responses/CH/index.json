@@ -1,0 +1,13 @@
+{
+    "recordedAt": "2026-12-20T10:22:43Z",
+    "requests": [
+        {
+            "signature": "GET https://www.bacs.admin.ch/de/aktuelle-vorfaelle",
+            "status": 200,
+            "headers": {
+                "contentType": "text/html;charset=utf-8"
+            },
+            "file": "001.xml"
+        }
+    ]
+}

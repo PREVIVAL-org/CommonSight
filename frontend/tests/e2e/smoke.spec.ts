@@ -64,7 +64,7 @@ test('renders the element in its shadow root and opens the source sheet', async 
 
 test('switches views and places, including "Alle Länder"', async ({ page }) => {
   await page.goto('/index.html');
-  await page.getByRole('tab', { name: /Warnungen & Ereignisse/ }).click();
+  await page.getByRole('tab', { name: /Warnungen/ }).click();
   await expect(page.getByRole('searchbox', { name: /Einträge filtern/ })).toBeVisible();
   // Own list with flags (Radix Select): open, then choose the entry.
   const place = page.getByRole('combobox', { name: 'Land / Region' });
@@ -82,7 +82,7 @@ test('opens the place and view of a link and keeps the address in step (Architec
 }) => {
   await page.goto('/index.html?country=at&region=AT-9&view=events');
   await expect(page.getByText(/^Wien · \d+ regional zugeordnete/)).toBeVisible();
-  await expect(page.getByRole('tab', { name: /Warnungen & Ereignisse/ })).toHaveAttribute(
+  await expect(page.getByRole('tab', { name: /Warnungen/ })).toHaveAttribute(
     'aria-selected',
     'true',
   );
@@ -98,7 +98,7 @@ test('opens the place and view of a link and keeps the address in step (Architec
 test('opens the warnings from the map notice with "Anzeigen" (U-23)', async ({ page }) => {
   await page.goto('/index.html');
   await page.getByRole('button', { name: 'Warnungen anzeigen' }).click();
-  await expect(page.getByRole('tab', { name: /Warnungen & Ereignisse/ })).toHaveAttribute(
+  await expect(page.getByRole('tab', { name: /Warnungen/ })).toHaveAttribute(
     'aria-selected',
     'true',
   );

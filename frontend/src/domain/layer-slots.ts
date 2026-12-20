@@ -4,6 +4,7 @@
  * and what follows from them for the layer list and the data the map view needs.
  * Fixed with the build, like the layer packages themselves.
  */
+import type { ListViewId } from '../contract/master-data';
 import { LAYER_IDS, layerMeta } from '../contract/master-data';
 import type { LayerId } from '../contract/types';
 import { layerUiParts } from '../generated/layer-ui';
@@ -47,8 +48,24 @@ export const TOAST_SLOTS: readonly Slot<string>[] = collect(
   () => 0,
 );
 
-/** The layers of the layer list: all but the one in the side panel. */
-export const LAYER_LIST_IDS: readonly LayerId[] = LAYER_IDS.filter((layer) => layer !== PANEL_SLOT?.layer);
+/** All list views, in the order of their tabs. */
+export const ALL_LIST_VIEWS: readonly ListViewId[] = ['measurements', 'events', 'itsecurity'];
+
+/**
+ * List views that are the page of their layer: nothing of such a layer is on the map, so it is not in the layer
+ * list either (Q-IT-01, U-20).
+ */
+const OWN_PAGE_VIEWS: readonly ListViewId[] = ['itsecurity'];
+
+function hasOwnPage(layer: LayerId): boolean {
+  const view = layerMeta(layer).view;
+  return view !== null && OWN_PAGE_VIEWS.includes(view);
+}
+
+/** The layers of the layer list: all but the one in the side panel and those with a page of their own. */
+export const LAYER_LIST_IDS: readonly LayerId[] = LAYER_IDS.filter(
+  (layer) => layer !== PANEL_SLOT?.layer && !hasOwnPage(layer),
+);
 
 /** The layers the map view needs besides the active ones: map notice, tiles and side panel. */
 export const OVERVIEW_LAYER_IDS: readonly LayerId[] = [
@@ -63,9 +80,9 @@ export const LEGEND_LAYER_IDS: readonly LayerId[] = LAYER_IDS.filter(
 );
 
 /** The list views that have at least one layer; a view without one gets no tab. */
-export const LIST_VIEWS: readonly ('measurements' | 'events')[] = (
-  ['measurements', 'events'] as const
-).filter((view) => LAYER_IDS.some((layer) => layerMeta(layer).view === view));
+export const LIST_VIEWS: readonly ListViewId[] = ALL_LIST_VIEWS.filter((view) =>
+  LAYER_IDS.some((layer) => layerMeta(layer).view === view),
+);
 
 /** Saved active layers: only layers of the layer list that have a list view (not the one in the side panel). */
 export function isPersistableLayer(layer: LayerId): boolean {

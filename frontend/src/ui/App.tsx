@@ -5,7 +5,7 @@
  */
 import * as Tabs from '@radix-ui/react-tabs';
 import * as Tooltip from '@radix-ui/react-tooltip';
-import { ListChecks, MapPinned, TriangleAlert } from 'lucide-react';
+import { ListChecks, MapPinned, ShieldAlert, TriangleAlert } from 'lucide-react';
 import { LIST_VIEWS } from '../domain/layer-slots';
 import type { ViewId } from '../domain/selection';
 import { APP_VERSION, REPOSITORY_URL } from '../version';
@@ -35,6 +35,7 @@ const VIEWS: readonly { id: ViewId; icon: typeof MapPinned }[] = [
   { id: 'overview', icon: MapPinned },
   { id: 'measurements', icon: ListChecks },
   { id: 'events', icon: TriangleAlert },
+  { id: 'itsecurity', icon: ShieldAlert },
 ].filter(({ id }) => id === 'overview' || (LIST_VIEWS as readonly string[]).includes(id)) as {
   id: ViewId;
   icon: typeof MapPinned;
@@ -73,6 +74,9 @@ function Views() {
       </Tabs.Content>
       <Tabs.Content value="events">
         <ListView view="events" />
+      </Tabs.Content>
+      <Tabs.Content value="itsecurity">
+        <ListView view="itsecurity" />
       </Tabs.Content>
     </Tabs.Root>
   );

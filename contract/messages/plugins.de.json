@@ -9,6 +9,8 @@
   "layer.air.name": "Luftqualität",
   "layer.air.note": "Modellwerte (CAMS) für ausgewählte Orte, mindestens ein Modellpunkt je Bundesland bzw. Kanton. Punktwerte, keine regionalen Mittelwerte oder Stationsmessungen. Daten: Open-Meteo, CC BY 4.0. Kostenlose Schnittstelle für nichtkommerzielle Nutzung.",
   "layer.air.tile.title": "Luft",
+  "layer.itsecurity.name": "IT-Security",
+  "layer.itsecurity.note": "Warnungen und Sicherheitshinweise der nationalen Stellen für IT-Sicherheit aus den letzten 30 Tagen. Maßgeblich ist die verlinkte Originalmeldung. Keine Vollständigkeitsgarantie.",
   "layer.nature.empty": "Keine Einträge im abgefragten Umfang (Erdbeben: letzte 7 Tage im Landesumfeld). Dies ist keine allgemeine Entwarnung.",
   "layer.nature.name": "Naturgefahren",
   "layer.nature.note": "Erdbeben der letzten sieben Tage im Landesumfeld einschließlich der Grenzgebiete; keine vollständige Erfassung kleiner lokaler Beben. Für weitere Naturgefahren die Wetterwarnungen, Pegel und die verlinkten Lawinen- und Gefahrenportale nutzen.",

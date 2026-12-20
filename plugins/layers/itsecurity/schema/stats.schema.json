@@ -1,0 +1,99 @@
+{
+  "title": "ItsecurityStats",
+  "description": "The advisories of the country in figures, for the situation answer (Q-IT-14).",
+  "type": "object",
+  "properties": {
+    "overview": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "description": "delivered advisories (last 30 days)",
+          "type": "integer",
+          "minimum": 0
+        },
+        "recent": {
+          "description": "those of the last 7 days",
+          "type": "integer",
+          "minimum": 0
+        },
+        "highest": {
+          "description": "the highest rank of a level, 4 the highest; null: no advisory has a level",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 4
+        },
+        "categories": {
+          "description": "number of advisories by category",
+          "type": "object",
+          "properties": {
+            "mobile": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "browser": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "computer": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "network": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "smarthome": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "payment": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "accounts": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "apps": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "mobile",
+            "browser",
+            "computer",
+            "network",
+            "smarthome",
+            "payment",
+            "accounts",
+            "apps"
+          ],
+          "additionalProperties": false
+        },
+        "newest": {
+          "description": "the latest time of an advisory, UTC; null without advisories",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "count",
+        "recent",
+        "highest",
+        "categories",
+        "newest"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "overview"
+  ],
+  "additionalProperties": false
+}

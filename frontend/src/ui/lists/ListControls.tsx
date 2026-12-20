@@ -1,5 +1,6 @@
 /**
  * Layer selection, text filter "Ort oder Stichwort ..." (place or keyword) and cards/table toggle (U-30, U-33).
+ * A view with a single layer has no selection (U-37).
  */
 import { useId } from 'react';
 import type { LayerId } from '../../contract/types';
@@ -55,7 +56,7 @@ export function ListControls({ view, model }: { view: ListViewId; model: ListMod
   const filterId = useId();
   return (
     <div className="panel list-controls">
-      <LayerSelect view={view} model={model} />
+      {model.options.length > 1 ? <LayerSelect view={view} model={model} /> : null}
       <label className="field" htmlFor={filterId}>
         {t.ui('list.filter')}
         <input
