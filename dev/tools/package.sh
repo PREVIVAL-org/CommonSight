@@ -46,12 +46,17 @@ assemble() {
     rmdir "$PACKAGE/web/app/$RELEASE/licenses"
     cp -a "$ROOT/map-assets" "$PACKAGE/web/map"
     cp "$ROOT/backend/public/.htaccess" "$PACKAGE/web/.htaccess"
-    # One line each in the webroot, pointing to the active release (@APP@ is replaced on installation).
-    printf '<?php\nrequire %s;\n' "'@APP@/current/public/status.php'" > "$PACKAGE/web/api/status.php"
-    printf '<?php\nrequire %s;\n' "'@APP@/current/public/gate.php'" > "$PACKAGE/web/gate.php"
-    printf '<?php\nrequire %s;\n' "'@APP@/current/public/report.php'" > "$PACKAGE/web/api/report.php"
-    printf '<?php\nrequire %s;\n' "'@APP@/current/public/situation.php'" > "$PACKAGE/web/api/situation.php"
-    printf '<?php\nrequire %s;\n' "'@APP@/current/public/action.php'" > "$PACKAGE/web/api/action.php"
+    # A small file each in the webroot, pointing to the active release (@APP@ is replaced on installation). The link
+    # `current` is resolved anew on every request: PHP keeps compiled code by the path it was asked for, so a plain
+    # `require '@APP@/current/…'` let a PHP process serve the release before for as long as it lived.
+    entry() {
+        printf '<?php\nclearstatcache(true, %s);\nrequire realpath(%s) . %s;\n' "'@APP@/current'" "'@APP@/current'" "'/public/$1'" > "$2"
+    }
+    entry status.php "$PACKAGE/web/api/status.php"
+    entry gate.php "$PACKAGE/web/gate.php"
+    entry report.php "$PACKAGE/web/api/report.php"
+    entry situation.php "$PACKAGE/web/api/situation.php"
+    entry action.php "$PACKAGE/web/api/action.php"
     # Start page at the root of the webroot: assets from app/<release>/, the element finds the backend itself.
     sed -E "s#\./(favicon\.svg|fonts/|commonsight\.js)#app/$RELEASE/\1#g" "$ROOT/frontend/dist/index.html" > "$PACKAGE/web/index.html"
     # The release keeps its start page too, for a rollback (INSTALLATION.md).
