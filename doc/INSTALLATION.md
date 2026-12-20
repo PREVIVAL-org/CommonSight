@@ -111,7 +111,7 @@ The result is `build/commonsight-<release>.tar.gz` with:
    - From the release with layers as plugins on: the section `assessment` (`radiationWarningUSvH`, `radiationHighUSvH`) is replaced by `'layers' => ['radiation' => ['settings' => ['warningUSvH' => …, 'highUSvH' => …]]]`; the section `layers` holds only `settings` per layer, and a layer that does not exist is an error. `fetcher.php check` lists the settings of every layer with their defaults.
 4. Remove old releases in `<APP>/releases/` and `<WEBROOT>/app/` when they are no longer needed (keep a few for a rollback).
 
-PHP may keep the old target of `current` for up to two minutes (realpath cache, OPcache); requests in this time still use the previous release.
+The switch of `current` takes effect with the next request: the entry files in the webroot (`gate.php`, `api/*.php`) resolve the link on every request, so no PHP process keeps the previous release (ARCHITECTURE 7). An installation whose entry files are still the one-line form `require '<APP>/current/public/…';` gets the new ones with `web/` of this update.
 
 Outcomes of sources are kept per release: after every update and every rollback each source is fetched once more at its next lane run, regardless of its interval (never sooner than the terms of its provider allow).
 

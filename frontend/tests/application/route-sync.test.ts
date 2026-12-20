@@ -1,6 +1,7 @@
 /**
  * The address follows the selection (Architecture 9.9): written at the start and on every change of country,
- * region or view, without history entries; an older entry of the page gets the current address.
+ * region, view or the filter of the list (U-62), without history entries; an older entry of the page gets the
+ * current address.
  */
 import { describe, expect, it } from 'vitest';
 import { startRouteSync } from '../../src/application/route-sync';
@@ -45,7 +46,7 @@ describe('route sync', () => {
     expect(location.query).toBe('?thread=42&country=AT');
   });
 
-  it('follows country, region and view, and nothing else', () => {
+  it('follows country, region, view and filter, and nothing else', () => {
     const { store, actions } = createTestStore('AT');
     const location = new FakeLocation();
     startRouteSync(store, location);
@@ -57,7 +58,7 @@ describe('route sync', () => {
     expect(location.query).toBe('?country=CH&view=events');
     const writes = location.replaced;
     actions.toggleLayer('air');
-    actions.setQuery('wien');
+    actions.showMore();
     expect(location.replaced).toBe(writes);
   });
 
@@ -78,5 +79,27 @@ describe('route sync', () => {
     stop();
     actions.setCountry('DE');
     expect(location.query).toBe('?country=AT');
+  });
+
+  // The filter of a list in the address (U-62, doc/testcases/X-WT-14.testcases.md)
+
+  it('U-62.AC02.TC01, TC02: the address follows the filter and drops it when it is emptied', () => {
+    const { store, actions } = createTestStore('CH');
+    actions.setView('events');
+    const location = new FakeLocation('?country=CH&view=events');
+    startRouteSync(store, location);
+    actions.setQuery('Sturm');
+    expect(location.query).toBe('?country=CH&view=events&q=Sturm');
+    actions.setQuery('');
+    expect(location.query).toBe('?country=CH&view=events');
+  });
+
+  it('U-62.AC02.TC03: the parameters of the host page stay in front of the filter', () => {
+    const { store, actions } = createTestStore('CH');
+    actions.setView('events');
+    const location = new FakeLocation('?thread=5&country=CH&view=events');
+    startRouteSync(store, location);
+    actions.setQuery('Sturm');
+    expect(location.query).toBe('?thread=5&country=CH&view=events&q=Sturm');
   });
 });

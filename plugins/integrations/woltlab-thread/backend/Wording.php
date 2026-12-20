@@ -63,13 +63,16 @@ final class Wording
         'accounts' => 'Konten & Online-Dienste',
     ];
 
-    /** "Warnstufe Schwer · Browser" for an IT security entry; without a level only what it affects (X-WT-12). */
-    public function advisoryHead(Decoded $item): string
+    /** The level of an IT security entry in the wording of its card ("Schwer"), null without one (X-WT-12). */
+    public function advisoryLevel(Decoded $item): ?string
     {
-        $level = self::RANKS[$item->get('level', 'rank')->int() ?? 0] ?? null;
-        $category = self::CATEGORIES[$item->get('category')->string() ?? ''] ?? null;
+        return self::RANKS[$item->get('level', 'rank')->int() ?? 0] ?? null;
+    }
 
-        return implode(' · ', array_filter([$level === null ? null : 'Warnstufe ' . $level, $category], static fn(?string $part): bool => $part !== null));
+    /** What an IT security entry affects, as its card names it ("Browser"), null for an unknown category (X-WT-12). */
+    public function advisoryCategory(Decoded $item): ?string
+    {
+        return self::CATEGORIES[$item->get('category')->string() ?? ''] ?? null;
     }
 
     /** The level for the title: the colour where the source has one ("Orange"), otherwise the severity ("Schwer"). */
@@ -81,14 +84,6 @@ final class Wording
         }
 
         return self::SEVERITY[$item->get('severity')->string() ?? 'Unknown'] ?? self::SEVERITY['Unknown'];
-    }
-
-    /** The level as the box writes it: "Warnstufe Orange", or the severity. */
-    public function levelLabel(Decoded $item): string
-    {
-        $awareness = $item->get('awareness')->string();
-
-        return $awareness !== null && isset(self::AWARENESS[$awareness]) ? 'Warnstufe ' . self::AWARENESS[$awareness] : $this->level($item);
     }
 
     public function hazard(Decoded $item): string

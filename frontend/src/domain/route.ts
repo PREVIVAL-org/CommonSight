@@ -1,7 +1,8 @@
 /**
  * The routes of the element: what an address means and which address stands for a state (Architecture 9.9); pure.
  *
- * A route names a page and what that page shows. It lives in the query of the address (`?country=DE&view=events`),
+ * A route names a page and what that page shows. It lives in the query of the address
+ * (`?country=DE&view=events&q=Sturm`),
  * not in its path: the element runs under any path, behind the members' gate and inside pages of other sites, so
  * the path belongs to the host page. Parameters the router does not know belong to the host page as well and are
  * kept. A value that is not allowed is ignored, never an error: a broken link still opens the page.
@@ -13,7 +14,7 @@ import type { CountryChoice } from './country-choice';
 import { ALL_COUNTRIES, parseCountryChoice } from './country-choice';
 import type { ViewId } from './selection';
 
-/** The map with its lists: country, region and view. */
+/** The map with its lists: country, region, view and the text filter of the list (U-62). */
 export interface MapRoute {
   page: 'map';
   /** null: the address names no country, so the saved selection or the host page decides (U-10). */
@@ -21,6 +22,8 @@ export interface MapRoute {
   /** Only together with its country; null for the whole country. */
   regionId: string | null;
   view: ViewId;
+  /** The text filter of a list view (`q`), '' for none; always '' in the overview, which has no list. */
+  query: string;
 }
 
 export type Route = MapRoute;
@@ -35,6 +38,14 @@ interface PageDefinition<R extends Route> {
 const VIEWS: readonly ViewId[] = ['overview', 'measurements', 'events', 'itsecurity'];
 const DEFAULT_VIEW: ViewId = 'overview';
 const DEFAULT_PAGE: Route['page'] = 'map';
+/** A filter in the address counts up to this many characters (U-62); the rest is ignored. */
+export const MAX_QUERY_LENGTH = 200;
+
+/** The filter of a list view as the address may carry it: none in the overview, at most 200 characters. */
+export function routeQuery(view: ViewId, query: string | null): string {
+  if (view === DEFAULT_VIEW || query === null) return '';
+  return Array.from(query).slice(0, MAX_QUERY_LENGTH).join('');
+}
 
 function parseRegion(country: CountryChoice | null, value: string | null): string | null {
   if (country === null || country === ALL_COUNTRIES || value === null) return null;
@@ -46,7 +57,13 @@ function parseMap(params: URLSearchParams): MapRoute {
   const country = parseCountryChoice(params.get('country')?.toUpperCase());
   const named = params.get('view')?.toLowerCase();
   const view = VIEWS.find((candidate) => candidate === named) ?? DEFAULT_VIEW;
-  return { page: 'map', country, regionId: parseRegion(country, params.get('region')), view };
+  return {
+    page: 'map',
+    country,
+    regionId: parseRegion(country, params.get('region')),
+    view,
+    query: routeQuery(view, params.get('q')),
+  };
 }
 
 function mapParams(route: MapRoute): [string, string][] {
@@ -54,6 +71,8 @@ function mapParams(route: MapRoute): [string, string][] {
   if (route.country !== null) params.push(['country', route.country]);
   if (route.country !== null && route.regionId !== null) params.push(['region', route.regionId]);
   if (route.view !== DEFAULT_VIEW) params.push(['view', route.view]);
+  const query = routeQuery(route.view, route.query);
+  if (query !== '') params.push(['q', query]);
   return params;
 }
 
@@ -62,7 +81,7 @@ const PAGES: { [P in Route['page']]: PageDefinition<Extract<Route, { page: P }>>
 };
 
 /** Every parameter a page may write, plus `page` itself: these are replaced when a route is written. */
-const OWN_PARAMS = ['page', 'country', 'region', 'view'];
+const OWN_PARAMS = ['page', 'country', 'region', 'view', 'q'];
 
 function isPage(value: string | null): value is Route['page'] {
   return value !== null && Object.hasOwn(PAGES, value);

@@ -23,6 +23,7 @@ final class ThreadKeeper
     private const LIMIT_PERIOD = 3600;
     private const LOCK_WAIT = 10;
     private const MAX_TITLE = 255;
+    private const MAX_LABEL = 60;
 
     private readonly string $key;
 
@@ -73,7 +74,7 @@ final class ThreadKeeper
     }
 
     /**
-     * @param list<array{text: string, linkText: ?string, href: ?string}> $paragraphs
+     * @param list<array{text: string, linkText: ?string, href: ?string, label?: ?string}> $paragraphs
      * @return array<string, string>
      */
     public function create(?User $user, string $title, array $paragraphs): array
@@ -176,15 +177,15 @@ final class ThreadKeeper
 
     /**
      * The first post as HTML: one paragraph each, text and link text escaped, so markup of a source shows as written;
-     * only http(s) links.
+     * only http(s) links. The label of a field, the beginning of its text, is bold (X-WT-15).
      *
-     * @param list<array{text: string, linkText: ?string, href: ?string}> $paragraphs
+     * @param list<array{text: string, linkText: ?string, href: ?string, label?: ?string}> $paragraphs
      */
     private static function html(array $paragraphs): string
     {
         $html = '';
         foreach ($paragraphs as $paragraph) {
-            $text = \nl2br(StringUtil::encodeHTML($paragraph['text']), false);
+            $text = self::labelled($paragraph['text'], $paragraph['label'] ?? null);
             $href = $paragraph['href'];
             if ($href !== null && \preg_match('#^https?://[^\s"<>]+$#iD', $href) === 1) {
                 $text .= '<a href="' . StringUtil::encodeHTML($href) . '">' . StringUtil::encodeHTML((string) $paragraph['linkText']) . '</a>';
@@ -193,6 +194,23 @@ final class ThreadKeeper
         }
 
         return $html;
+    }
+
+    /**
+     * The escaped text, its label in bold. A label that is not the beginning of the text, is longer than a label can
+     * be, or holds markup or a line break is ignored: the text is then written as without one.
+     */
+    private static function labelled(string $text, ?string $label): string
+    {
+        $plain = static fn(string $part): string => \nl2br(StringUtil::encodeHTML($part), false);
+        if (
+            $label === null || $label === '' || \mb_strlen($label) > self::MAX_LABEL
+            || !\str_starts_with($text, $label) || \preg_match('/[<>&\r\n]/', $label) === 1
+        ) {
+            return $plain($text);
+        }
+
+        return '<strong>' . StringUtil::encodeHTML($label) . '</strong>' . $plain(\substr($text, \strlen($label)));
     }
 
     private function remember(Thread $thread, User $user): void

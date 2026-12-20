@@ -97,7 +97,7 @@ final class SignedCall
         return $value;
     }
 
-    /** @return list<array{text: string, linkText: ?string, href: ?string}> */
+    /** @return list<array{text: string, linkText: ?string, href: ?string, label: ?string}> */
     public function paragraphs(): array
     {
         $paragraphs = [];
@@ -107,6 +107,8 @@ final class SignedCall
                 'text' => \is_string($paragraph['text'] ?? null) ? $paragraph['text'] : '',
                 'linkText' => \is_string($link['text'] ?? null) ? $link['text'] : null,
                 'href' => \is_string($link['href'] ?? null) ? $link['href'] : null,
+                // The beginning of the text that is the label of a field, written in bold (X-WT-15).
+                'label' => \is_string($paragraph['label'] ?? null) ? $paragraph['label'] : null,
             ];
         }
         if ($paragraphs === []) {

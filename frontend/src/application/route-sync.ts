@@ -1,6 +1,6 @@
 /**
- * Keeps the address of the page in step with the selection (Architecture 9.9): country, region and view are
- * always in the address, so every state can be linked and survives a reload.
+ * Keeps the address of the page in step with the selection (Architecture 9.9): country, region, view and the text
+ * filter of the list (U-62) are always in the address, so every state can be linked and survives a reload.
  *
  * The address is read once, when the element starts (initial state); from then on the state leads and the address
  * follows without a history entry of its own. "Back" therefore leaves the page as before, and when the browser
@@ -13,9 +13,9 @@ import type { AppStore } from '../state/store';
 
 export function startRouteSync(store: AppStore, location: BrowserLocation): () => void {
   const write = (): void => {
-    const { country, regionId, view } = store.getState().selection;
+    const { country, regionId, view, query } = store.getState().selection;
     const current = location.search();
-    const next = writeRoute(current, { page: 'map', country, regionId, view });
+    const next = writeRoute(current, { page: 'map', country, regionId, view, query });
     if (next !== current) location.replace(next);
   };
 
@@ -23,7 +23,9 @@ export function startRouteSync(store: AppStore, location: BrowserLocation): () =
   const unsubscribe = store.subscribe((state, previous) => {
     const a = state.selection;
     const b = previous.selection;
-    if (a.country !== b.country || a.regionId !== b.regionId || a.view !== b.view) write();
+    if (a.country !== b.country || a.regionId !== b.regionId || a.view !== b.view || a.query !== b.query) {
+      write();
+    }
   });
   const stopPop = location.onPop(write);
 

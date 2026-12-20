@@ -8,77 +8,100 @@ use CommonSight\Model\Decoded;
 use CommonSight\Sdk\Integration\ActionSubject;
 
 /**
- * Writes the thread from the item of the snapshot, never from anything the browser sent (X-05.AC06). For a warning:
- * the title "<level> <hazard>: <area>" (X-WT-05) and the first post (X-WT-06): level and hazard, area, validity, the
- * texts of the warning as delivered, its source with its link, and a link back to the start page. For an IT security
- * entry: see advisoryDraft() (X-WT-11, X-WT-12).
+ * Writes the thread from the item of the snapshot, never from anything the browser sent (X-05.AC06): the title
+ * (X-WT-05, X-WT-11) and the first post as labelled fields (X-WT-06, X-WT-12), a field without content left out, the
+ * source with the link it delivers, and a link back to the entry in the Lagezentrum (X-WT-14).
  */
 final class ThreadWriter
 {
     private const MAX_TITLE = 255;
+    /** A filter text in the link to the Lagezentrum is cut after this many characters, at a space (X-WT-14). */
+    private const MAX_FILTER = 100;
+    private const ADVISORY_PREFIX = 'IT-SECURITY ';
+    private const PAGE_LINK = 'Im Lagezentrum ansehen';
     private const ZONES = ['DE' => 'Europe/Berlin', 'AT' => 'Europe/Vienna', 'CH' => 'Europe/Zurich'];
 
     public function __construct(private Wording $wording = new Wording()) {}
 
     public function draft(ActionSubject $subject): ThreadDraft
     {
-        $item = $subject->item;
-        if ($item->get('kind')->string() === 'advisory') {
-            return $this->advisoryDraft($subject);
-        }
-        $zone = new \DateTimeZone(self::ZONES[$subject->scope->value] ?? 'Europe/Berlin');
-        $paragraphs = [new Paragraph($this->wording->levelLabel($item) . ' · ' . $this->wording->hazard($item))];
-        $area = trim($item->get('area')->string() ?? '');
-        if ($area !== '') {
-            $paragraphs[] = new Paragraph($area);
-        }
-        $validity = $this->validity($item, $zone);
-        if ($validity !== null) {
-            $paragraphs[] = new Paragraph($validity);
-        }
-        foreach ($item->get('sections')->list() as $section) {
-            $text = trim($section->get('text')->string() ?? '');
-            if ($text !== '') {
-                $paragraphs[] = new Paragraph($text);
-            }
-        }
-        $paragraphs[] = new Paragraph('Quelle: ', $this->wording->source($item), $item->get('url')->string());
-        $paragraphs[] = new Paragraph('', 'In CommonSight ansehen', $this->pageLink($subject));
-
-        return new ThreadDraft($this->title($item, $area), $paragraphs);
+        return $subject->item->get('kind')->string() === 'advisory' ? $this->advisoryDraft($subject) : $this->warningDraft($subject);
     }
 
-    /**
-     * The thread of an IT security entry (X-WT-11, X-WT-12): its title as delivered; level and what it affects, when
-     * it was published, its short text, its source with its link, and a link back to the view "IT-Security".
-     */
+    /** The thread of a warning: "Warnstufe <level> <hazard>: <area>" (X-WT-05) and its fields (X-WT-06). */
+    private function warningDraft(ActionSubject $subject): ThreadDraft
+    {
+        $item = $subject->item;
+        $zone = $this->zone($subject);
+        $level = $this->wording->level($item);
+        $hazard = $this->wording->hazard($item);
+        $area = trim($item->get('area')->string() ?? '');
+        [$content, $advice] = $this->texts($item);
+        $from = $this->time($item->get('onset')->string(), $zone);
+        $until = $this->time($item->get('expires')->string(), $zone);
+        $filter = $area !== '' ? $area : trim($item->get('title')->string() ?? '');
+
+        $paragraphs = array_values(array_filter([
+            Paragraph::field('Warnstufe:', $level),
+            $hazard === '' ? null : Paragraph::field('Warnung vor:', $hazard),
+            $area === '' ? null : Paragraph::field('Warnregion:', $area),
+            $from === null ? null : Paragraph::field('Gültig ab:', $from),
+            $until === null ? null : Paragraph::field('Gültig bis:', $until),
+            $content === [] ? null : Paragraph::block('Warninhalt:', ...$content),
+            $advice === [] ? null : Paragraph::block('Maßnahmenempfehlung:', ...$advice),
+            Paragraph::linked('Originalquelle:', $this->wording->source($item), $item->get('url')->string()),
+            new Paragraph('', self::PAGE_LINK, $this->pageLink($subject, $this->region($subject), 'events', $filter)),
+        ]));
+        $title = 'Warnstufe ' . trim($level . ' ' . $hazard) . ($area === '' ? '' : ': ' . $area);
+
+        return new ThreadDraft($this->cut($title), $paragraphs);
+    }
+
+    /** The thread of an IT security entry: "IT-SECURITY <title>" (X-WT-11) and its fields (X-WT-12). */
     private function advisoryDraft(ActionSubject $subject): ThreadDraft
     {
         $item = $subject->item;
-        $zone = new \DateTimeZone(self::ZONES[$subject->scope->value] ?? 'Europe/Berlin');
-        $paragraphs = [];
-        $head = $this->wording->advisoryHead($item);
-        if ($head !== '') {
-            $paragraphs[] = new Paragraph($head);
-        }
-        $published = $this->time($item->get('time')->string(), $zone);
-        if ($published !== null) {
-            $paragraphs[] = new Paragraph('Veröffentlicht: ' . $published);
-        }
+        $title = trim($item->get('title')->string() ?? '');
+        $level = $this->wording->advisoryLevel($item);
+        $category = $this->wording->advisoryCategory($item);
+        $published = $this->time($item->get('time')->string(), $this->zone($subject));
         $summary = trim($item->get('summary')->string() ?? '');
-        if ($summary !== '') {
-            $paragraphs[] = new Paragraph($summary);
-        }
-        $paragraphs[] = new Paragraph('Quelle: ', $this->wording->source($item), $item->get('url')->string());
-        $link = $subject->pageUrl . (str_contains($subject->pageUrl, '?') ? '&' : '?') . http_build_query(['country' => $subject->scope->value, 'view' => 'itsecurity']);
-        $paragraphs[] = new Paragraph('', 'In CommonSight ansehen', $link);
+        $reference = trim($item->get('reference')->string() ?? '');
 
-        return new ThreadDraft($this->cut(trim($item->get('title')->string() ?? '')), $paragraphs);
+        $paragraphs = array_values(array_filter([
+            $level === null ? null : Paragraph::field('Warnstufe:', $level),
+            $category === null ? null : Paragraph::field('Betrifft:', $category),
+            $published === null ? null : Paragraph::field('Veröffentlicht:', $published),
+            $summary === '' ? null : Paragraph::block('Beschreibung:', $summary),
+            Paragraph::linked('Originalquelle:', $this->wording->source($item), $item->get('url')->string()),
+            new Paragraph('', self::PAGE_LINK, $this->pageLink($subject, null, 'itsecurity', $reference !== '' ? $reference : $title)),
+        ]));
+
+        return new ThreadDraft($this->cut(self::ADVISORY_PREFIX . $title), $paragraphs);
     }
 
-    private function title(Decoded $item, string $area): string
+    /**
+     * The texts of a warning in the order delivered, sorted into what it says and what it advises (X-WT-06).
+     *
+     * @return array{list<string>, list<string>} content, advice
+     */
+    private function texts(Decoded $item): array
     {
-        return $this->cut(trim($this->wording->level($item) . ' ' . $this->wording->hazard($item)) . ($area === '' ? '' : ': ' . $area));
+        $content = [];
+        $advice = [];
+        foreach ($item->get('sections')->list() as $section) {
+            $text = trim($section->get('text')->string() ?? '');
+            if ($text === '') {
+                continue;
+            }
+            if ($section->get('heading')->string() === 'advice') {
+                $advice[] = $text;
+            } else {
+                $content[] = $text;
+            }
+        }
+
+        return [$content, $advice];
     }
 
     private function cut(string $title): string
@@ -86,18 +109,9 @@ final class ThreadWriter
         return mb_strlen($title) <= self::MAX_TITLE ? $title : mb_substr($title, 0, self::MAX_TITLE - 1) . '…';
     }
 
-    /** "Gültig ab 28.09., 12:00 bis 29.09., 08:00" in the time zone of the country, as the box writes it. */
-    private function validity(Decoded $item, \DateTimeZone $zone): ?string
+    private function zone(ActionSubject $subject): \DateTimeZone
     {
-        $from = $this->time($item->get('onset')->string(), $zone);
-        $until = $this->time($item->get('expires')->string(), $zone);
-
-        return match (true) {
-            $from !== null && $until !== null => 'Gültig ab ' . $from . ' bis ' . $until,
-            $from !== null => 'Gültig ab ' . $from,
-            $until !== null => 'Gültig bis ' . $until,
-            default => null,
-        };
+        return new \DateTimeZone(self::ZONES[$subject->scope->value] ?? 'Europe/Berlin');
     }
 
     private function time(?string $iso, \DateTimeZone $zone): ?string
@@ -112,19 +126,41 @@ final class ThreadWriter
         }
     }
 
-    /** The start page with country and region of the warning in the view "Warnungen" (U-62). */
-    private function pageLink(ActionSubject $subject): string
+    /** The first region of the warning in its own country, for the selection of the link (U-62). */
+    private function region(ActionSubject $subject): ?string
     {
-        $country = $subject->scope->value;
-        $query = ['country' => $country];
         foreach ($subject->item->get('regionIds')->strings() as $region) {
-            if (str_starts_with($region, $country . '-')) {
-                $query['region'] = $region;
-                break;
+            if (str_starts_with($region, $subject->scope->value . '-')) {
+                return $region;
             }
         }
-        $query['view'] = 'events';
+
+        return null;
+    }
+
+    /**
+     * The start page with the country (and region) of the entry in its view, filtered to the entry (X-WT-14, U-62 `q`).
+     */
+    private function pageLink(ActionSubject $subject, ?string $region, string $view, string $filter): string
+    {
+        $query = array_filter([
+            'country' => $subject->scope->value,
+            'region' => $region,
+            'view' => $view,
+            'q' => $this->filter($filter),
+        ], static fn(?string $value): bool => $value !== null && $value !== '');
 
         return $subject->pageUrl . (str_contains($subject->pageUrl, '?') ? '&' : '?') . http_build_query($query);
+    }
+
+    /** A filter text of at most 100 characters: a longer one ends with the last whole word that fits (X-WT-14). */
+    private function filter(string $text): string
+    {
+        if (mb_strlen($text) <= self::MAX_FILTER) {
+            return $text;
+        }
+        $space = mb_strrpos(mb_substr($text, 0, self::MAX_FILTER + 1), ' ');
+
+        return $space === false || $space === 0 ? mb_substr($text, 0, self::MAX_FILTER) : rtrim(mb_substr($text, 0, $space));
     }
 }

@@ -155,25 +155,6 @@ final class WoltlabThreadTest extends TestCase
         self::assertSame('integration.woltlab-thread.created', $state->confirmationMessage?->key);
     }
 
-    #[Group('X-WT-07')]
-    public function testXWT07AC01TC01PostsExactlyWhatThePreviewShows(): void
-    {
-        $this->http->respond(self::ENDPOINT, '{"state":"done","link":"https://previval.org/forum/index.php?thread/4711/"}');
-        $thread = $this->thread();
-
-        $preview = $thread->preview('thread', $this->subject());
-        $thread->run('thread', $this->subject());
-
-        $call = json_decode((string) $this->http->requests[0]->body?->content, true);
-        self::assertSame('create', $call['op']);
-        self::assertSame($preview->title, $call['title']);
-        self::assertSame($preview->lines, array_map(
-            static fn(array $p): string => $p['text'] . ($p['link']['text'] ?? ''),
-            $call['paragraphs'],
-        ));
-        self::assertCount(1, $this->http->requests, 'the preview asks the forum nothing');
-    }
-
     #[Group('X-WT-09')]
     public function testXWT09AC01TC01BeyondTheLimitTheForumRefusesWithTheLimitMessage(): void
     {

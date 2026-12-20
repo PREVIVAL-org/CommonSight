@@ -10,7 +10,6 @@ use CommonSight\Model\Value\LayerId;
 use CommonSight\Model\Value\Scope;
 use CommonSight\Plugin\WoltlabThreadIntegration\ForumClient;
 use CommonSight\Plugin\WoltlabThreadIntegration\ForumSettings;
-use CommonSight\Plugin\WoltlabThreadIntegration\ThreadWriter;
 use CommonSight\Plugin\WoltlabThreadIntegration\WoltlabThread;
 use CommonSight\Plugin\WoltlabThreadIntegration\WoltlabThreadFactory;
 use CommonSight\Sdk\Integration\ActionDescription;
@@ -24,7 +23,8 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Threads for IT security entries and the states of several items in one call
- * (doc/testcases/X-WT-10.testcases.md, X-WT-10 to X-WT-13); the forum package is a fake here.
+ * (doc/testcases/X-WT-10.testcases.md, X-WT-10 and X-WT-13; title and first post, X-WT-11 and X-WT-12, are in
+ * ThreadPostingTest since change 13.4); the forum package is a fake here.
  */
 final class AdvisoryThreadTest extends TestCase
 {
@@ -156,107 +156,6 @@ final class AdvisoryThreadTest extends TestCase
         $state = $this->thread()->state('advisory-thread', $this->entry());
 
         self::assertSame([ActionState::DONE, self::THREAD, 'integration.woltlab-thread.open'], [$state->state, $state->resultLink, $state->linkText?->key]);
-    }
-
-    // X-WT-11: title
-
-    #[Group('X-WT-11.AC01.TC01')]
-    public function testXWT11AC01TC01TheTitleIsTheTitleOfTheEntry(): void
-    {
-        self::assertSame('Google Chrome: Mehrere Schwachstellen', (new ThreadWriter())->draft($this->entry())->title);
-    }
-
-    #[Group('X-WT-11.AC02.TC01')]
-    public function testXWT11AC02TC01ATitleOf300CharactersIsCutTo255WithAnEllipsis(): void
-    {
-        self::assertSame(str_repeat('Ä', 254) . '…', (new ThreadWriter())->draft($this->entry(['title' => str_repeat('Ä', 300)]))->title);
-    }
-
-    #[Group('X-WT-11.AC02.TC02')]
-    public function testXWT11AC02TC02ATitleOf255CharactersStays(): void
-    {
-        self::assertSame(str_repeat('Ä', 255), (new ThreadWriter())->draft($this->entry(['title' => str_repeat('Ä', 255)]))->title);
-    }
-
-    // X-WT-12: first post
-
-    #[Group('X-WT-12.AC01.TC01')]
-    public function testXWT12AC01TC01TheFirstPostInTheOrderOfTheRequirement(): void
-    {
-        $draft = (new ThreadWriter())->draft($this->entry());
-
-        self::assertSame([
-            'Warnstufe Schwer · Browser',
-            'Veröffentlicht: 18.12., 09:15',
-            'Google hat mehrere Schwachstellen in Chrome behoben.',
-            'Quelle: BSI / Bürger-CERT',
-            'In CommonSight ansehen',
-        ], $draft->lines());
-        $links = array_values(array_filter(array_map(static fn($p): ?string => $p->href, $draft->paragraphs)));
-        self::assertSame([self::E1_LINK, 'https://lagezentrum.example/?country=DE&view=itsecurity'], $links);
-    }
-
-    /** @return iterable<string, array{int, string, string}> */
-    public static function levelsAndCategories(): iterable
-    {
-        yield 'rank 1, mobile' => [1, 'mobile', 'Warnstufe Gering · Smartphone & Tablet'];
-        yield 'rank 2, payment' => [2, 'payment', 'Warnstufe Mäßig · Online-Banking & Bezahlen'];
-        yield 'rank 4, accounts' => [4, 'accounts', 'Warnstufe Extrem · Konten & Online-Dienste'];
-    }
-
-    #[Group('X-WT-12.AC01.TC02')]
-    #[DataProvider('levelsAndCategories')]
-    public function testXWT12AC01TC02LevelAndCategoryInTheWordingOfTheCard(int $rank, string $category, string $line): void
-    {
-        $draft = (new ThreadWriter())->draft($this->entry(['level' => ['rank' => $rank, 'label' => 'x'], 'category' => $category]));
-
-        self::assertSame($line, $draft->lines()[0]);
-    }
-
-    #[Group('X-WT-12.AC01.TC03')]
-    public function testXWT12AC01TC03TimeAndLinkOfAnotherCountry(): void
-    {
-        $draft = (new ThreadWriter())->draft($this->entry(['time' => '2026-07-01T22:30:00Z'], Scope::CH));
-
-        self::assertSame('Veröffentlicht: 02.07., 00:30', $draft->lines()[1]);
-        self::assertSame('https://lagezentrum.example/?country=CH&view=itsecurity', $draft->paragraphs[count($draft->paragraphs) - 1]->href);
-    }
-
-    #[Group('X-WT-12.AC02.TC01')]
-    public function testXWT12AC02TC01WithoutLevelThePostStartsWithTheCategory(): void
-    {
-        $draft = (new ThreadWriter())->draft($this->entry(['level' => null]));
-
-        self::assertSame([
-            'Browser',
-            'Veröffentlicht: 18.12., 09:15',
-            'Google hat mehrere Schwachstellen in Chrome behoben.',
-            'Quelle: BSI / Bürger-CERT',
-            'In CommonSight ansehen',
-        ], $draft->lines());
-    }
-
-    #[Group('X-WT-12.AC03.TC01')]
-    public function testXWT12AC03TC01WithoutShortTextTheSourceFollowsTheDate(): void
-    {
-        $draft = (new ThreadWriter())->draft($this->entry(['summary' => null]));
-
-        self::assertSame(['Warnstufe Schwer · Browser', 'Veröffentlicht: 18.12., 09:15', 'Quelle: BSI / Bürger-CERT', 'In CommonSight ansehen'], $draft->lines());
-    }
-
-    #[Group('X-WT-12.AC04.TC01')]
-    public function testXWT12AC04TC01PostsExactlyWhatThePreviewShows(): void
-    {
-        $this->http->respond(self::ENDPOINT, '{"state":"done","link":"' . self::THREAD . '"}');
-        $thread = $this->thread();
-
-        $preview = $thread->preview('advisory-thread', $this->entry());
-        $thread->run('advisory-thread', $this->entry());
-
-        $call = $this->call(0);
-        self::assertSame($preview->title, $call['title']);
-        self::assertSame($preview->lines, array_map(static fn(array $p): string => $p['text'] . ($p['link']['text'] ?? ''), $call['paragraphs']));
-        self::assertCount(1, $this->http->requests, 'the preview asks the forum nothing');
     }
 
     // X-WT-13: several states in one call

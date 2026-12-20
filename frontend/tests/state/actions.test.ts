@@ -139,7 +139,13 @@ describe('initial state', () => {
       settings: { country: 'CH' as const, regionId: 'CH-ZH' },
       environment: { online: true, visible: true, systemDark: false, nowMs: NOW },
     };
-    const linked = { page: 'map' as const, country: 'DE' as const, regionId: null, view: 'events' as const };
+    const linked = {
+      page: 'map' as const,
+      country: 'DE' as const,
+      regionId: null,
+      view: 'events' as const,
+      query: '',
+    };
     expect(createInitialState({ ...base, route: linked }).selection).toMatchObject({
       country: 'DE',
       regionId: null,

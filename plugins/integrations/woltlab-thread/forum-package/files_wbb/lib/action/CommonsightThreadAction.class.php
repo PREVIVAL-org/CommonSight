@@ -14,7 +14,8 @@ use wcf\action\AbstractAction;
  *
  *   {"op": "state",  "board": 69, "session": "<session cookie>", "key": "<scope>|<layer>|<item id>"}
  *   {"op": "states", "board": 69, "session": "<session cookie or empty>", "keys": ["<key>", ...]}  (X-WT-13, at most 50)
- *   {"op": "create", ..., "title": "...", "paragraphs": [{"text": "...", "link": {"text": "...", "href": "..."}}]}
+ *   {"op": "create", ..., "title": "...", "paragraphs": [{"text": "...", "link": {"text": "...", "href": "..."}, "label": "..."}]}
+ *   ("label": the beginning of the text that is written in bold, X-WT-15; optional, as is "link")
  *
  * Answers `states` with 200 and {"states": {"<key>": {"state", "link"?, "reason"?}, ...}}, the others with 200 and
  * {"state": "available" | "done" | "unavailable" | "refused", "link"?, "reason"?}; a call that is not signed right

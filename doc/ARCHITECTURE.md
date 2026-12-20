@@ -845,12 +845,12 @@ An integration (a plugin in `plugins/integrations/<id>/`, `IntegrationFactory` �
 
 <webroot>/                               (public, same domain as the host page)
 ├─ index.html, .htaccess
-├─ gate.php                              thin entry point of the start page: require .../current/public/gate.php
+├─ gate.php                              thin entry point of the start page: loads public/gate.php of the active release (see below)
 ├─ custom/                               colours and logo of the installation (theme.css, logo.svg, favicon.svg)
-├─ api/status.php                        thin entry point: require .../current/public/status.php
-├─ api/report.php                        thin entry point: require .../current/public/report.php (6.6)
-├─ api/action.php                        thin entry point: require .../current/public/action.php (6.8)
-├─ api/situation.php                     thin entry point: require .../current/public/situation.php (6.7)
+├─ api/status.php                        thin entry point: loads public/status.php of the active release
+├─ api/report.php                        thin entry point: loads public/report.php of the active release (6.6)
+├─ api/action.php                        thin entry point: loads public/action.php of the active release (6.8)
+├─ api/situation.php                     thin entry point: loads public/situation.php of the active release (6.7)
 ├─ box/situation.js                      box script for other sites, fixed address (6.7)
 ├─ data/v1/{AT,DE,CH,global}/*.json(.br|.gz)
 ├─ tiles/dach-20261002-1055.pmtiles
@@ -860,6 +860,16 @@ An integration (a plugin in `plugins/integrations/<id>/`, `IntegrationFactory` �
 ├─ map/{dach,dach-mask,border-zone,border-shade}.geojson
 └─ app/<version>/commonsight.js, ...     frontend bundle
 ```
+
+**Thin entry points.** Each of the five PHP files in the webroot (`gate.php`, `api/status.php`, `api/report.php`, `api/action.php`, `api/situation.php`) only finds the active release and hands over to its file in `public/`:
+
+```php
+<?php
+clearstatcache(true, '<APP>/current');
+require realpath('<APP>/current') . '/public/status.php';
+```
+
+The link `current` is resolved anew on every request, so the code is loaded by the path of its release (`releases/<version>/public/…`) and not by the path through the link. A plain `require '<APP>/current/public/…'` is not enough: PHP keeps compiled code (OPcache) and resolved paths (realpath cache) by the path it was asked for, and that path does not change when the link is switched. A PHP process that had loaded a release then kept serving it for as long as it lived, while other processes already served the new one; after a deploy part of the requests ran the old backend against the new start page (seen on 2026-12-20: 23 of 60 answers of `api/situation.php` came from the release before). With the release in the path, every process serves the new release from its next request on, without a reload of PHP. The files are written by `dev/tools/package.sh` (`@APP@` is replaced on installation).
 
 - **Same domain as the host page.** Then there is no CORS, and tiles and data could also be protected later.
 - `api/status.php` in the webroot contains only one line. The actual code lives outside. The prerequisite is that `open_basedir` allows this (server spike). Otherwise a directory outside the webroot is added to `open_basedir`, or the code lives in a directory in the webroot that is blocked via `.htaccess`.
@@ -1253,7 +1263,7 @@ There is no CI service; the checks run on the developer machine in Docker (`./de
 
 - **Build** (`./dev/dev.sh build`): generates the contract (`bin/build-contract.php`), builds the frontend (Vite) and packs `build/commonsight-<release>.tar.gz` with `app/` (backend with `composer install --no-dev --optimize-autoloader`, plugins, generated data, tile script, the start page of the release for a rollback), `web/` (start page, `.htaccess`, `api/status.php`, bundle in `app/<release>/`, map assets, license texts), `config.example.php`, `crontab.example` and `RELEASE`. The release name carries date, time and commit, plus `-dirty` with local changes.
 - **Delivery:** by hand as in INSTALLATION.md (first installation, update, rollback): copy `app/` to `releases/<release>/`, `fetcher.php check` against the existing `config.php`, switch `current`, then copy `web/` to the webroot. `./dev/dev.sh deploy` does the same in the local environment (12.6).
-- **Rollback:** symlink to the previous release and its start page; the old bundle is still in the webroot under its release name.
+- **Rollback:** symlink to the previous release and its start page; the old bundle is still in the webroot under its release name. Switching the link takes effect with the next request, in both directions (7, thin entry points).
 - **Data model versions:** if the model changes incompatibly, the fetcher writes to `data/v2/`, the status endpoint reports `schema: 2`. Old and new frontend run side by side during the transition.
 
 ### 12.6 Test environment (Docker)

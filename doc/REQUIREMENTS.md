@@ -1074,6 +1074,54 @@ Status: **Approved** by the product owner on 2026-12-20. Asked for by the produc
 
 ---
 
+### 13.4 Change 2 to 13: structure of the forum postings, and the filter in the address
+
+Status: **Approved** by the product owner on 2026-12-20. Written after the feedback from the forum that the product owner passed on on 2026-12-20 (title with "Warnstufe", the post in labelled fields with the labels in bold, "Originalquelle", "Im Lagezentrum ansehen", links that lead to the warning and not to a list; for IT security the title "IT-SECURITY …") and the product owner's instruction for the direct link ("have the filter expression in the query"). Review answered "as proposed".
+
+| ID | Requirement | Prio |
+|---|---|---|
+| U-62 | *(extended)* **Filter in the address:** in the views with a text filter ("Messwerte", "Warnungen", "IT-Security", U-30) the text of the filter is part of the address as `q` (`?country=CH&view=events&q=Bregaglia`). A link with `q` opens the view with that filter set; the address follows the filter field and has no `q` while the filter is empty. `q` counts up to 200 characters, the rest is ignored; in the view "Übersicht" it has no effect | SHOULD |
+| X-WT-05 | *(changed)* **Title:** "Warnstufe <level> <hazard>: <area>", e.g. "Warnstufe Gelb Schneefall: Bregaglia"; level, hazard, the replacement of an unknown hazard and the cut to 255 characters as before | MUST |
+| X-WT-06 | *(changed)* **First post of a warning,** as labelled fields, each a paragraph of its own, in this order, a field without content left out: "Warnstufe: <level>", "Warnung vor: <hazard>", "Warnregion: <area>", "Gültig ab: <date and time>", "Gültig bis: <date and time>", "Warninhalt:" with the texts of the warning that are not advice (description, situation, impact, update, in the order delivered) below it, "Maßnahmenempfehlung:" with its advice texts below it, "Originalquelle: <source>" with the link of the warning as its source delivers it (D-10 `url`), and the link "Im Lagezentrum ansehen" (X-WT-14). Date and time as before ("19.12., 18:00", time zone of the country) | MUST |
+| X-WT-11 | *(changed)* **Title of an IT security thread:** "IT-SECURITY " and the title of the entry as delivered, cut to 255 characters with "…" | MUST |
+| X-WT-12 | *(changed)* **First post of an IT security thread,** in the same form: "Warnstufe: <level>" in the wording of the card (left out for an entry without level), "Betrifft: <category>", "Veröffentlicht: <date and time>", "Beschreibung:" with the short text below it (left out without one), "Originalquelle: <source>" with the link of the entry, and the link "Im Lagezentrum ansehen" (X-WT-14) | MUST |
+| X-WT-14 | **Link to the entry in the Lagezentrum:** "Im Lagezentrum ansehen" leads to the start page with country, region (warnings, as before) and view of the entry and a filter that finds it (U-62 `q`): for a warning its area, without an area its title; for an IT security entry its number (`reference`, e.g. "WID-TW-2026-0413"), without one its title. A filter text longer than 100 characters is cut at the last space before that | MUST |
+| X-WT-15 | **Labels in bold:** in the forum the label of a field (up to and including its colon) is bold. The integration sends every paragraph as its whole text and names the leading part that is the label; the forum package (version 1.0.4) writes that part in bold. A package before 1.0.4 posts the same text without bold | MUST |
+| X-WT-07 | *(changed)* **Preview:** the dialog shows the title and the same fields in the same order and wording as the post, as plain text: nothing is bold there, and the links are shown by their text | MUST |
+
+**Acceptance criteria** (the warning **W**: CH, MeteoAlarm, level yellow, hazard "Schneefall", area "Bregaglia", valid from 2026-12-19 18:00 to 2026-12-20 12:00 Europe/Zurich, description "Warnung gilt oberhalb von 1200 m ü.M.", advice "Das Auto auf Wintertauglichkeit prüfen (Winterreifen).", source "MeteoAlarm", link `https://meteoalarm.org/de/live/region/CH`, no region of its own)
+
+- **U-62.AC01** Given the address `?country=CH&view=events&q=Bregaglia`, when the page opens, then the filter field of "Warnungen" holds "Bregaglia" and the list shows only the warnings that contain it.
+- **U-62.AC02** Given the view "Warnungen" with an empty filter, when the visitor types "Sturm" into the filter, then the address has `q=Sturm` beside country and view; when the visitor empties the filter, then the address has no `q`.
+- **U-62.AC03** Given the address of AC01, when the visitor switches to "IT-Security", then the filter is empty (U-30, as before) and the address has no `q`.
+- **U-62.AC04** Given `?country=CH&q=Bregaglia` (view "Übersicht"), then the page opens as without `q`, and the address keeps no `q`.
+- **U-62.AC05** Given a `q` of 250 characters, then the filter holds its first 200.
+- **U-62.AC06** Given `?country=CH&view=itsecurity&q=WID-TW-2026-0413`, then the list of "IT-Security" shows only the entry with that number.
+- **X-WT-05.AC03** *(replaces AC01)* Given W, then the title is "Warnstufe Gelb Schneefall: Bregaglia".
+- **X-WT-05.AC04** Given a warning without colour level, severity `Severe`, hazard "Hochwasser", area "Wallis", then the title is "Warnstufe Schwer Hochwasser: Wallis".
+- **X-WT-05.AC05** *(replaces AC02)* Given an area of 300 characters, then the title has 255 characters, starts with "Warnstufe " and ends with "…".
+- **X-WT-06.AC04** *(replaces AC01)* Given W, then the first post is, in this order: "Warnstufe: Gelb", "Warnung vor: Schneefall", "Warnregion: Bregaglia", "Gültig ab: 19.12., 18:00", "Gültig bis: 20.12., 12:00", "Warninhalt:" with "Warnung gilt oberhalb von 1200 m ü.M." below it, "Maßnahmenempfehlung:" with "Das Auto auf Wintertauglichkeit prüfen (Winterreifen)." below it, "Originalquelle: MeteoAlarm" with "MeteoAlarm" linking to `https://meteoalarm.org/de/live/region/CH`, and "Im Lagezentrum ansehen" linking to `<start page>?country=CH&view=events&q=Bregaglia`.
+- **X-WT-06.AC05** Given W without an end of validity and without advice, then the post has no "Gültig bis:" and no "Maßnahmenempfehlung:"; given W without any text, then it has no "Warninhalt:" either.
+- **X-WT-06.AC06** Given a warning with the texts description "A", situation "B", advice "C" and impact "D", delivered in this order, then "Warninhalt:" is followed by "A", "B" and "D", and "Maßnahmenempfehlung:" by "C".
+- **X-WT-11.AC03** *(replaces AC01)* Given the entry "DrayTek Vigor: Mehrere Schwachstellen", then the title of the thread is "IT-SECURITY DrayTek Vigor: Mehrere Schwachstellen".
+- **X-WT-11.AC04** *(replaces AC02)* Given an entry title of 300 characters, then the title of the thread has 255 characters, starts with "IT-SECURITY " and ends with "…".
+- **X-WT-12.AC05** *(replaces AC01)* Given the DE entry of X-WT-12.AC01 with the number "WID-TW-2026-0412", then the first post is, in this order: "Warnstufe: Schwer", "Betrifft: Browser", "Veröffentlicht: 18.12., 09:15", "Beschreibung:" with "Google hat mehrere Schwachstellen in Chrome behoben." below it, "Originalquelle: BSI / Bürger-CERT" with the source linking to `https://wid.cert-bund.de/portal/wid/kurzinformationen?id=1`, and "Im Lagezentrum ansehen" linking to `<start page>?country=DE&view=itsecurity&q=WID-TW-2026-0412`.
+- **X-WT-12.AC06** *(replaces AC02, AC03)* Given the same entry without level, then the post starts with "Betrifft: Browser"; given it without short text, then "Veröffentlicht: 18.12., 09:15" is followed directly by "Originalquelle: BSI / Bürger-CERT".
+- **X-WT-14.AC01** Given the AT warning of X-WT-06.AC01 (area "Wien, Niederösterreich", region `AT-9`), then the link is `<start page>?country=AT&region=AT-9&view=events&q=Wien%2C+Nieder%C3%B6sterreich`, and opened in the Lagezentrum it shows that warning in the list.
+- **X-WT-14.AC02** Given a warning without area and the title "Sperrzone Blatten", then `q` is "Sperrzone Blatten".
+- **X-WT-14.AC03** Given an area of 140 characters made of words of 9 characters separated by spaces, then `q` is its first 99 characters (ten words), ending with a whole word.
+- **X-WT-14.AC04** Given an IT security entry without number and the title "Google Chrome: Mehrere Schwachstellen", then `q` is that title.
+- **X-WT-15.AC01** Given W and forum package 1.0.4, when the thread is created, then in the first post "Warnstufe:", "Warnung vor:", "Warnregion:", "Gültig ab:", "Gültig bis:", "Warninhalt:", "Maßnahmenempfehlung:" and "Originalquelle:" are bold and nothing else is.
+- **X-WT-15.AC02** Given the call for W, then every paragraph carries its whole text (e.g. "Warnstufe: Gelb") and names its label ("Warnstufe:"); the paragraph of the link "Im Lagezentrum ansehen" names none.
+- **X-WT-15.AC03** Given a paragraph whose named label is not the beginning of its text, or contains markup, then the package writes the paragraph without bold and the markup as text.
+- **X-WT-15.AC04** Given a call without labels (integration before this change), then package 1.0.4 creates the post as before.
+- **X-WT-07.AC02** *(replaces AC01)* Given the dialog for W, then its preview shows the title of X-WT-05.AC03 and the lines of X-WT-06.AC04 as plain text, the last two as "Originalquelle: MeteoAlarm" and "Im Lagezentrum ansehen".
+- **X-WT-07.AC03** *(replaces X-WT-12.AC04)* Given the dialog for the entry of X-WT-12.AC05, then its preview shows the title "IT-SECURITY Google Chrome: Mehrere Schwachstellen" and the lines of X-WT-12.AC05.
+
+Retired by this change, because the statement they checked no longer holds: X-WT-05.AC01, AC02; X-WT-06.AC01; X-WT-07.AC01; X-WT-11.AC01, AC02; X-WT-12.AC01 to AC04. Their test cases and tests are marked retired and replaced.
+
+*Decided with the product owner (review of 2026-12-20, "as proposed"): the direct link works through the filter in the address, not through a parameter that opens one entry; the source link stays the one the source delivers, because most sources (DWD, GeoSphere Austria, Alertswiss, MeteoAlarm) only deliver the address of their overview; the link text is "Im Lagezentrum ansehen"; "Warninhalt" and "Maßnahmenempfehlung" follow how the source labels its texts, so a source that mixes them is posted mixed; the form for IT security follows that of the warnings. Assumed without asking: existing threads stay as they are; the filter in the address works for every list view and every visitor, not only for links from the forum; a filter can show several entries, or none once the entry is gone; the labels are bold in the forum only, the preview is plain text; 200 and 100 characters as limits.*
+
 ## Appendix A: Master data per country
 
 | | DE | AT | CH |

@@ -64,7 +64,8 @@ function initialSelection(config: StartConfig): SelectionState {
       events: firstLayerOf('events'),
       itsecurity: firstLayerOf('itsecurity'),
     },
-    query: '',
+    // A link may carry the filter of its list (U-62).
+    query: config.route?.query ?? '',
     listLimit: LIST_PAGE_SIZE,
     borderLimit: LIST_PAGE_SIZE,
     tableMode: false,

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace CommonSight\Plugin\WoltlabThreadIntegration;
 
-/** The thread as it will be posted (X-WT-05, X-WT-06) and as the dialog shows it (X-WT-07). */
+/** The thread as it will be posted (X-WT-05, X-WT-06, X-WT-11, X-WT-12) and as the dialog shows it, as plain text (X-WT-07). */
 final readonly class ThreadDraft
 {
     /** @param list<Paragraph> $paragraphs */
