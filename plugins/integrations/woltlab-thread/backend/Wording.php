@@ -48,6 +48,30 @@ final class Wording
         'appa-bz:' => 'Agentur für Bevölkerungsschutz Südtirol',
     ];
 
+    /** The level of an IT security entry by its rank, in the wording of its card (Q-IT-11). */
+    private const RANKS = [1 => 'Gering', 2 => 'Mäßig', 3 => 'Schwer', 4 => 'Extrem'];
+
+    /** What an IT security entry affects, as its card names it (Q-IT-12). */
+    private const CATEGORIES = [
+        'mobile' => 'Smartphone & Tablet',
+        'computer' => 'Computer & Betriebssystem',
+        'browser' => 'Browser',
+        'apps' => 'Apps & Programme',
+        'network' => 'Router & Heimnetz',
+        'smarthome' => 'Smart Home',
+        'payment' => 'Online-Banking & Bezahlen',
+        'accounts' => 'Konten & Online-Dienste',
+    ];
+
+    /** "Warnstufe Schwer · Browser" for an IT security entry; without a level only what it affects (X-WT-12). */
+    public function advisoryHead(Decoded $item): string
+    {
+        $level = self::RANKS[$item->get('level', 'rank')->int() ?? 0] ?? null;
+        $category = self::CATEGORIES[$item->get('category')->string() ?? ''] ?? null;
+
+        return implode(' · ', array_filter([$level === null ? null : 'Warnstufe ' . $level, $category], static fn(?string $part): bool => $part !== null));
+    }
+
     /** The level for the title: the colour where the source has one ("Orange"), otherwise the severity ("Schwer"). */
     public function level(Decoded $item): string
     {

@@ -17,6 +17,11 @@ final class Placeholder implements Integration
         return ActionState::available();
     }
 
+    public function states(string $action, array $subjects): array
+    {
+        return array_map(static fn(ActionSubject $subject): ActionState => ActionState::available(), $subjects);
+    }
+
     public function preview(string $action, ActionSubject $subject): ActionPreview
     {
         return new ActionPreview('Kein Plugin verfügbar', [

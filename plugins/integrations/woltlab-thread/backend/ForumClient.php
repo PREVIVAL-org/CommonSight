@@ -30,12 +30,34 @@ final class ForumClient
     }
 
     /**
-     * @param array<string, mixed> $call op, session, key and, to create, title and paragraphs; the board is added here
+     * @param array<string, mixed> $call op, session, key and, to create, title and paragraphs; `board` when it is not
+     *                                   the board of the warnings (X-WT-10), which is added here otherwise
      * @throws ActionFailure when the package is not reachable, refuses the call or answers anything unknown (X-WT-08)
      */
     public function ask(array $call): ForumAnswer
     {
-        $body = json_encode(['board' => $this->settings->board] + $call, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        return ForumAnswer::parse($this->post($call));
+    }
+
+    /**
+     * The states of several keys in one call (X-WT-13).
+     *
+     * @param list<string> $keys
+     * @return array<string, ForumAnswer> by key; a key the package did not answer is missing
+     * @throws ActionFailure as ask()
+     */
+    public function askStates(int $board, string $session, array $keys): array
+    {
+        return ForumAnswer::parseStates($this->post(['board' => $board, 'op' => 'states', 'session' => $session, 'keys' => $keys]));
+    }
+
+    /**
+     * @param array<string, mixed> $call
+     * @throws ActionFailure
+     */
+    private function post(array $call): string
+    {
+        $body = json_encode(['board' => $call['board'] ?? $this->settings->board] + $call, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         $time = (string) ($this->now)();
         $request = HttpRequest::postJson($this->settings->forumUrl . self::PATH, $body, WoltlabThreadFactory::ID)
             ->withHeader(self::TIME_HEADER, $time)
@@ -45,6 +67,6 @@ final class ForumClient
             throw new ActionFailure('forum package: ' . $response->kind->value);
         }
 
-        return ForumAnswer::parse($response->body);
+        return $response->body;
     }
 }

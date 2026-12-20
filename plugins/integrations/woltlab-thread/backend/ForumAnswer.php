@@ -27,6 +27,37 @@ final readonly class ForumAnswer
         } catch (\JsonException) {
             throw new ActionFailure('forum package: answer is not JSON');
         }
+        return self::of($answer);
+    }
+
+    /**
+     * The answer to op `states` (X-WT-13): `{"states": {"<key>": {"state", "link"?, "reason"?}, …}}`.
+     *
+     * @return array<string, self> by key
+     * @throws ActionFailure for anything else
+     */
+    public static function parseStates(string $body): array
+    {
+        try {
+            $states = Decoded::of(json_decode($body, true, 5, JSON_THROW_ON_ERROR))->get('states');
+        } catch (\JsonException) {
+            throw new ActionFailure('forum package: answer is not JSON');
+        }
+        $raw = $states->raw();
+        if (!is_array($raw)) {
+            throw new ActionFailure('forum package: no states');
+        }
+        $answers = [];
+        foreach (array_keys($raw) as $key) {
+            $answers[(string) $key] = self::of($states->get($key));
+        }
+
+        return $answers;
+    }
+
+    /** @throws ActionFailure */
+    private static function of(Decoded $answer): self
+    {
         $state = $answer->get('state')->string();
         if (!in_array($state, self::STATES, true)) {
             throw new ActionFailure('forum package: unknown state');

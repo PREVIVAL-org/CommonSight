@@ -15,6 +15,16 @@ interface Integration
     /** @throws ActionFailure */
     public function state(string $action, ActionSubject $subject): ActionState;
 
+    /**
+     * The states of one action for several items of one layer and scope, asked in one go for the cards of a list
+     * (X-10): what state() would answer for each, with as few calls to the other system as the integration can do.
+     *
+     * @param non-empty-list<ActionSubject> $subjects
+     * @return list<ActionState> one per subject, in their order
+     * @throws ActionFailure
+     */
+    public function states(string $action, array $subjects): array;
+
     /** @throws ActionFailure */
     public function preview(string $action, ActionSubject $subject): ActionPreview;
 

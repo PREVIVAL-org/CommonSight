@@ -3,12 +3,17 @@
  * and frame (U-81, 9.8).
  */
 import { MapPin } from 'lucide-react';
+import { createContext, useContext } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { CardBaseView } from '../../domain/views/card-base-view';
 import { useActions, useTexts } from '../hooks';
+import { ActionButtons } from '../parts/ActionButtons';
 import { ExternalLink } from '../parts/ExternalLink';
 
 export type CardVariant = 'compact' | 'full';
+
+/** True for the cards of a list view: they carry the buttons of the integration actions themselves (X-09). */
+export const ListCardContext = createContext(false);
 
 /** `topicInfo` sits right next to the category (U-85). */
 export function CardHeader({ base, topicInfo }: { base: CardBaseView; topicInfo?: ReactNode }) {
@@ -87,6 +92,7 @@ interface CardShellProps {
 /** Frame of every card: same arrangement of the shared parts, kind-specific content in between. */
 export function CardShell({ base, variant, accent, children, topicInfo }: CardShellProps) {
   const t = useTexts();
+  const inList = useContext(ListCardContext);
   const style = accent === null ? undefined : ({ '--card-accent': accent } as CSSProperties);
   return (
     <article className="card" part="card" data-variant={variant} data-layer={base.layer} style={style}>
@@ -100,6 +106,7 @@ export function CardShell({ base, variant, accent, children, topicInfo }: CardSh
         <SourceLink base={base} />
         <ShowOnMapButton base={base} />
       </div>
+      {inList ? <ActionButtons layer={base.layer} itemId={base.id} /> : null}
     </article>
   );
 }

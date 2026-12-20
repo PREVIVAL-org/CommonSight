@@ -591,6 +591,29 @@ Still valid: Q-IT-12.AC01 to AC06 (the wording of AC05 sharpened: not inside a w
 
 *Assumed without asking: which keywords stay whole words; "Bank" may begin a word ("Banken", "Bankkunden"), although "Bankrott" then counts too. To expect: more entries than before, among them some that only sound private ("Windows Server", "Adobe Commerce"); the list stays a simple rule.*
 
+#### Change 7 to 3.11: short text of the CERT-Bund advisories
+
+> **Status: Approved by the product owner on 2026-12-20.** Written after the product owner's report ("Some messages only contain WID-SEC-2022-0339 but no text").
+
+The list of CERT-Bund has no text, so its entries showed only headline, number and level. CERT-Bund publishes every advisory also as a CSAF document (a documented standard interface), which holds a short text.
+
+| ID | Requirement | Prio |
+|---|---|---|
+| Q-IT-16 | **Short text of a CERT-Bund advisory:** for each advisory delivered by Q-IT-11 its CSAF document is fetched, `https://wid.cert-bund.de/.well-known/csaf/white/<year>/wid-sec-w-<year>-<number>.json` for the advisory `WID-SEC-<year>-<number>`, and the text of its note of the category `summary` (title "Angriff") becomes the `summary`, as plain text. A document that cannot be fetched or read, or has no such note, leaves the advisory without `summary`; it is not a failed fetch and does not make DE `partial`. A document that was read is kept and not fetched again while the advisory keeps its `published`. At most 10 documents per run; the others follow in the next runs | MUST |
+| Q-IT-09 | *(extended)* CERT-Bund: in addition one request per new or updated critical advisory, at most 10 per run | SHOULD |
+
+**Acceptance criteria of change 7**
+
+- **Q-IT-16.AC01** Given the critical advisory `WID-SEC-2026-5413` and its CSAF document with the notes `legal_disclaimer`, `description` ("Produktbeschreibung") and `summary` ("Angriff": "Ein entfernter, anonymer Angreifer kann mehrere Schwachstellen in Apple iOS ausnutzen, um beliebigen Programmcode auszuführen."), then its item has that sentence as `summary`, and the document was asked at `https://wid.cert-bund.de/.well-known/csaf/white/2026/wid-sec-w-2026-5413.json`.
+- **Q-IT-16.AC02** Given the document answers with HTTP 500, or is not JSON, or has no note of the category `summary`, then the advisory is delivered without `summary` and DE has the status `ok`.
+- **Q-IT-16.AC03** Given advisories that are not delivered (not `kritisch`, or older than 7 days), then no document is asked for them.
+- **Q-IT-16.AC04** Given the document of an advisory was read in a run, when DE is fetched again 30 minutes later with the advisory unchanged, then the document is not asked again and the item keeps its `summary`; given the advisory has a later `published`, then the document is asked again.
+- **Q-IT-16.AC05** Given 12 critical advisories of the last 7 days, when DE is fetched, then 10 documents are asked, and the other 2 advisories are delivered without `summary`.
+
+Changed by this: Q-IT-11 no longer says "no `summary`"; Q-IT-11.AC01 holds for an advisory whose document cannot be read.
+
+*Assumed without asking: the note "Angriff" and not "Produktbeschreibung" (it says what can happen, like the short text of the Bürger-CERT); the text is shown under the BSI terms as the Bürger-CERT short text is (quoting with the source; the documents are marked TLP:WHITE); 10 documents per run.*
+
 ## 4. Assessment logic (classification of measured values)
 
 Principle: these are **display categories, not an official cross-country warning scale**. The logic is a pure function without side effects and gets unit tests.
@@ -972,6 +995,57 @@ Concept: an integration plugin offers actions in another system for single items
 *Change approved 2026-12-16, decided with the product owner: the plugin tells only the label (and optionally the confirm label, default "Absenden"); look and typography are CommonSight's; the result of an action is confirmation message (default "Die Aktion wurde durchgeführt."), result link and link text, each optional; a refusal keeps the message of the plugin. Assumed without asking: the texts of a result are German texts of the plugin (keys of its `messages/de.json`, with parameters, as all plugin texts, I-01); the detail sheet shows only the link of a done action, not its confirmation message.*
 
 *Approved 2026-12-16. Decided with the product owner: a forum package with a server call (no direct database write, no pre-filled form), one thread per warning with a link to it, preview with an optional comment, the template of X-WT-05/06. Assumed without asking: the integration is a general WoltLab one with previval.org as its configuration; the limit of 10 actions per hour (X-07); a comment of at most 1,000 characters; the link goes to country and region of the warning, as a link to a single warning does not exist yet (U-62); the log keeps nothing about the visitor (as A-08); the labels "Thema im Forum erstellen", "Zum Thema im Forum", "Im Forum posten".*
+
+### 13.3 Change 1 to 13: action button on the cards of the lists, and for IT security entries
+
+Status: **Approved** by the product owner on 2026-12-20. Asked for by the product owner on 2026-12-20: the button of an action was only in the detail sheet (X-02), which a card of a list opens only through its title, and no action applied to IT security entries. *(Corrected 2026-12-20: the first wording said the cards do not open the detail sheet and IT security entries have none; both was wrong, the product owner was told and kept the change.)* Nothing of X-01 to X-08 and X-WT-01 to X-WT-09 is retired; X-WT-01 is widened by X-WT-10.
+
+| ID | Requirement | Prio |
+|---|---|---|
+| X-09 | **Button on the cards of the lists:** a card in a list view ("Warnungen" with its section "Grenzgebiet", "IT-Security") shows, for an item an active action applies to, the same button or link as the detail sheet would (X-03, X-04), below the link to the source. Until the state of the item is known the card shows none. The dialog, its texts and the failures are those of X-04 and X-08; after carrying out, the card shows the link of the result. The detail sheet keeps its button (X-02); table rows and the map get none | MUST [approved] |
+| X-10 | **States of several items in one request:** the browser asks the states of the cards a list shows in one request per action and scope: `POST api/action.php` with `{"op": "states", "action", "layer", "scope", "items": [<item id>, …]}`, at most 50 items (a longer list is asked in several requests), protected as in X-05. The answer is `{"states": {"<item id>": <state as in X-03>, …}}`; an item that is not in the current snapshot is left out. The integration is asked once for all items of the request, not once per item. Asked when a list view opens, for the cards "Mehr anzeigen" adds, and for items that arrive with new data; an item whose state is known from the detail sheet or the list is shown with that state meanwhile | MUST [approved] |
+| X-WT-10 | **IT security entries:** with the setting `advisoryBoard` (id of a board) the integration offers a second action for every IT security entry (layer `itsecurity`, kind `advisory`) with the same labels as for warnings (X-WT-01), creating the thread in that board. Without the setting the action does not exist: the status does not name it and no IT security card has a button. X-WT-02 to X-WT-04, X-WT-08 and X-WT-09 hold for it as for warnings, with this board; the limit of X-WT-09 counts the threads of both actions together | MUST [approved] |
+| X-WT-11 | **Title of an IT security thread:** the title of the entry as delivered, cut to 255 characters with "…" | MUST [approved] |
+| X-WT-12 | **First post of an IT security thread:** the level in the wording of the card and the category ("Warnstufe Schwer · Browser"; an entry without level: only the category), "Veröffentlicht: <date and time>" in the format of X-WT-06, the short text if the entry has one, "Quelle: <source>" with the link of the entry, and "In CommonSight ansehen" with a link to the start page with the country of the entry in the view "IT-Security". The preview (X-WT-07) shows exactly this title and post | MUST [approved] |
+| X-WT-13 | **Forum package, several states:** the package answers the states of several keys in one signed call (`{"op": "states", "board", "session", "keys": [...]}` → `{"states": {"<key>": {"state", "link"?, "reason"?}, …}}`), each as the single state of X-WT-03 and X-WT-04 would be; session and permission are checked once per call. Package version 1.0.3 | MUST [approved] |
+
+**Acceptance criteria**
+
+- **X-09.AC01** Given an active action for warnings and an admitted visitor for whom it is `available` for a warning, when the visitor opens the view "Warnungen", then the card of that warning shows one button with the label of the action, below the link to the source.
+- **X-09.AC02** Given the same, while the states have not been answered yet, then no card shows a button.
+- **X-09.AC03** Given the state `done` with result link `https://forum.example/thread/1` and link text "Zum Thema im Forum" for a warning, then its card shows the link "Zum Thema im Forum" to that address, opening in a new tab, and no button.
+- **X-09.AC04** Given the state `unavailable` for a warning, or the request for the states fails or is not answered within 10 s, then its card shows neither button nor link.
+- **X-09.AC05** Given a card with the button, when the visitor presses it, then the dialog of X-04 opens for that item; when the visitor confirms and the plugin returns result link `https://forum.example/thread/7` and link text "Öffnen", then the card shows the link "Öffnen" instead of the button.
+- **X-09.AC06** Given an active action for warnings only, when the visitor opens the list of another layer of the view "Warnungen" (e.g. earthquakes) or the view "IT-Security", then no card has a button and the browser asks no states for them.
+- **X-09.AC07** Given no integration in `config.php`, when a visitor opens the view "Warnungen", then no card has a button and the browser asks `api/action.php` nothing.
+- **X-09.AC08** Given a warning in the section "Grenzgebiet" for which the action is `available`, then its card shows the button, and the request for its state names the scope of the snapshot the warning comes from.
+- **X-09.AC09** Given the table instead of the cards, then the rows have no button.
+- **X-10.AC01** Given a list of 3 warnings of scope DE, when the view opens, then the browser sends one `POST` with op `states`, the action, layer `warnings`, scope `DE` and the 3 item ids, and the integration is asked once.
+- **X-10.AC02** Given a list of 60 warnings of one scope, then the browser sends two requests, with 50 and 10 items.
+- **X-10.AC03** Given "Alle Länder" with warnings of DE and AT in the list, then the browser sends one request per scope, each with the items of that scope.
+- **X-10.AC04** Given a request with the items `a` (in the current snapshot) and `b` (not in it), then the answer holds a state for `a` and nothing for `b`.
+- **X-10.AC05** Given a request with 51 items, then the answer is `400`.
+- **X-10.AC06** Given a visitor the start page does not admit, or `Sec-Fetch-Site: cross-site`, then the answer is `403`.
+- **X-10.AC07** Given the integration fails for the request, then the answer names every item of the snapshot as `unavailable` and the log gets one line with action, layer, outcome and cause, and nothing of the request.
+- **X-10.AC08** Given 60 cards shown and their states known, when the visitor presses "Mehr anzeigen" and 60 more appear, then the browser asks only the states of the new items.
+- **X-WT-10.AC01** Given the integration with `advisoryBoard` 70, when the status lists the actions, then it names two: one for layer `warnings`, kind `warning`, and one for layer `itsecurity`, kind `advisory`, both with the label "Thema im Forum erstellen".
+- **X-WT-10.AC02** Given the integration without `advisoryBoard`, then the status names only the action for warnings.
+- **X-WT-10.AC03** Given `advisoryBoard` 70 and board 69, when a member confirms for an IT security entry, then the forum package is asked to create the thread in board 70; for a warning, in board 69.
+- **X-WT-10.AC04** Given `advisoryBoard` with the value `0` or `"x"`, when `fetcher.php check` runs, then it reports the setting as a configuration error.
+- **X-WT-10.AC05** Given a thread created for the DE entry `bsi-buergercert:2026-0815`, when another member opens the view "IT-Security", then the card of that entry shows the link "Zum Thema im Forum" to that thread.
+- **X-WT-11.AC01** Given the entry "Google Chrome: Mehrere Schwachstellen", then the title of the thread is "Google Chrome: Mehrere Schwachstellen".
+- **X-WT-11.AC02** Given an entry title of 300 characters, then the title of the thread has 255 characters and ends with "…".
+- **X-WT-12.AC01** Given the DE entry "Google Chrome: Mehrere Schwachstellen" of the source "BSI / Bürger-CERT", level rank 3, category `browser`, published 2026-12-18 09:15 (Europe/Berlin), short text "Google hat mehrere Schwachstellen in Chrome behoben." and link `https://wid.cert-bund.de/portal/wid/kurzinformationen?id=1`, then the first post is, in this order: "Warnstufe Schwer · Browser", "Veröffentlicht: 18.12., 09:15", "Google hat mehrere Schwachstellen in Chrome behoben.", "Quelle: BSI / Bürger-CERT" with that link, and "In CommonSight ansehen" linking to `<start page>?country=DE&view=itsecurity`.
+- **X-WT-12.AC02** Given the same entry without level, then the first post starts with "Browser".
+- **X-WT-12.AC03** Given the same entry without short text, then the line "Veröffentlicht: 18.12., 09:15" is followed directly by "Quelle: BSI / Bürger-CERT".
+- **X-WT-12.AC04** Given the dialog for this entry, then its preview shows the same title and lines as X-WT-11.AC01 and X-WT-12.AC01.
+- **X-WT-13.AC01** Given a valid call with op `states` and the keys `k1` (a thread exists), `k2` (none) by a member who may start threads in the board, then the answer is `{"states": {"k1": {"state": "done", "link": "<address of the thread>"}, "k2": {"state": "available"}}}`.
+- **X-WT-13.AC02** Given the same call without a session of a user, then `k1` is `done` with its link and `k2` is `unavailable` with reason `session`.
+- **X-WT-13.AC03** Given the same call by a member who may not start threads in the board, then `k2` is `unavailable` with reason `permission`.
+- **X-WT-13.AC04** Given a call with op `states` and a wrong signature, then the package refuses it with `401`.
+- **X-WT-13.AC05** Given a call with 51 keys, then the package refuses it with `400`.
+
+*Decided with the product owner on 2026-12-20: buttons on the cards of "Warnungen" (with "Grenzgebiet") and "IT-Security", not on table rows or the map; one request for the shown cards; a board of its own for IT security threads (`advisoryBoard`), without which the action is not offered; title = title of the entry; first post as X-WT-12. Assumed without objection: the same labels for both kinds; one thread per entry by the key of X-WT-04, an entry counting under the country whose list it comes from; one limit for both actions; no button before the state is known; BACS entries are included, the thread holds only what CommonSight shows of them (title, link, category), no text of BACS. Assumed without asking: at most 50 items per request (the ids of 50 warnings stay below the 16 KB of X-05); the second action has the id `advisory-thread`; the link of the post names the country only, as IT security has no region; a failed request for several states is logged once, not per item.*
 
 ---
 

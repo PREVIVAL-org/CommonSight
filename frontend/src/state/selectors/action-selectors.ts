@@ -67,6 +67,9 @@ type Statuses = AppState['data']['statuses'];
 type Snapshots = AppState['data']['snapshots'];
 type Described = ReturnType<ActionSelectors['itemActionRefs']>;
 
+const NONE: Described = [];
+const NO_BUTTONS: ItemActionView[] = [];
+
 function buttonsOf(
   texts: TextServices,
   described: Described,
@@ -122,24 +125,71 @@ function dialogViewOf(
   };
 }
 
-export function createActionSelectors(texts: TextServices): ActionSelectors {
-  const refsOf = memoizeLast((statuses: Statuses, snapshots: Snapshots, layer: LayerId, itemId: string) => {
-    const actions = statusActions(statuses);
-    if (actions.length === 0) return [];
-    const origin = itemOrigin(snapshots, layer, itemId);
-    return origin === null ? [] : actionsFor(actions, layer, origin);
+/** Keys kept per memo before it starts anew: items come and go with the snapshots. */
+const MAX_ITEM_MEMOS = 2000;
+
+/**
+ * Like memoizeLast, with its own storage per item: the cards of a list ask for many items in turn (X-09), and each
+ * must get its last result back as the same reference.
+ */
+function memoizePerItem<A extends readonly unknown[], R>(
+  fn: (...args: A) => R,
+): (item: string, ...args: A) => R {
+  const perItem = new Map<string, (...args: A) => R>();
+  return (item, ...args) => {
+    let memo = perItem.get(item);
+    if (memo === undefined) {
+      if (perItem.size >= MAX_ITEM_MEMOS) perItem.clear();
+      memo = memoizeLast(fn);
+      perItem.set(item, memo);
+    }
+    return memo(...args);
+  };
+}
+
+/** The buttons of one item from the states of its own actions, in the order of the actions. */
+function ownButtons(
+  texts: TextServices,
+  described: Described,
+  statuses: readonly (ActionStatus | undefined)[],
+): ItemActionView[] {
+  if (described.length === 0) return NO_BUTTONS;
+  const byKey: Record<string, ActionStatus> = {};
+  described.forEach(({ ref }, index) => {
+    const status = statuses[index];
+    if (status !== undefined) byKey[actionKey(ref)] = status;
   });
+  return buttonsOf(texts, described, byKey);
+}
+
+export function createActionSelectors(texts: TextServices): ActionSelectors {
+  const refsOf = memoizePerItem(
+    (statuses: Statuses, snapshots: Snapshots, layer: LayerId, itemId: string): Described => {
+      const actions = statusActions(statuses);
+      if (actions.length === 0) return NONE;
+      const origin = itemOrigin(snapshots, layer, itemId);
+      return origin === null ? NONE : actionsFor(actions, layer, origin);
+    },
+  );
   const refs: ActionSelectors['itemActionRefs'] = (state, layer, itemId) =>
-    refsOf(state.data.statuses, state.data.snapshots, layer, itemId);
-  const buttons = memoizeLast((described: Described, byKey: Record<string, ActionStatus>) =>
-    buttonsOf(texts, described, byKey),
+    refsOf(`${layer}|${itemId}`, state.data.statuses, state.data.snapshots, layer, itemId);
+  const buttons = memoizePerItem((described: Described, ...statuses: (ActionStatus | undefined)[]) =>
+    ownButtons(texts, described, statuses),
   );
   const dialogView = memoizeLast((dialog: ActionDialog | null, statuses: Statuses) =>
     dialogViewOf(texts, dialog, statuses),
   );
   return {
     itemActionRefs: refs,
-    itemActions: (state, layer, itemId) => buttons(refs(state, layer, itemId), state.actions.byKey),
+    // Per item and by the states of its own actions, so that a state arriving for one card leaves the others alone.
+    itemActions: (state, layer, itemId) => {
+      const described = refs(state, layer, itemId);
+      return buttons(
+        `${layer}|${itemId}`,
+        described,
+        ...described.map(({ ref }) => state.actions.byKey[actionKey(ref)]),
+      );
+    },
     actionDialog: (state) => dialogView(state.actions.dialog, state.data.statuses),
   };
 }

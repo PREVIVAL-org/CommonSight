@@ -23,7 +23,14 @@ final class ScriptedIntegration implements Integration
     public ?ActionState $result;
     public ?string $failure = null;
     public bool $stateFails = false;
-    /** @var list<array{action: string, subject: ActionSubject, op: string}> */
+
+    /** the cause a failing state names */
+    public string $stateFailure = 'HTTP 503';
+
+    /** @var array<string, ActionState> states by item id, for states(); an item without one gets $state */
+    public array $stateOf = [];
+
+    /** @var list<array{action: string, subject: ActionSubject, op: string, subjects?: list<ActionSubject>}> */
     public array $calls = [];
 
     public function __construct()
@@ -37,10 +44,20 @@ final class ScriptedIntegration implements Integration
     {
         $this->calls[] = ['action' => $action, 'subject' => $subject, 'op' => 'state'];
         if ($this->stateFails) {
-            throw new ActionFailure('HTTP 503');
+            throw new ActionFailure($this->stateFailure);
         }
 
         return $this->state;
+    }
+
+    public function states(string $action, array $subjects): array
+    {
+        $this->calls[] = ['action' => $action, 'subject' => $subjects[0], 'op' => 'states', 'subjects' => $subjects];
+        if ($this->stateFails) {
+            throw new ActionFailure($this->stateFailure);
+        }
+
+        return array_map(fn(ActionSubject $subject): ActionState => $this->stateOf[$subject->item->get('id')->string() ?? ''] ?? $this->state, $subjects);
     }
 
     public function preview(string $action, ActionSubject $subject): ActionPreview
@@ -60,7 +77,7 @@ final class ScriptedIntegration implements Integration
         return $this->result;
     }
 
-    /** @return list<array{action: string, subject: ActionSubject, op: string}> */
+    /** @return list<array{action: string, subject: ActionSubject, op: string, subjects?: list<ActionSubject>}> */
     public function runs(): array
     {
         return array_values(array_filter($this->calls, static fn(array $c): bool => $c['op'] === 'run'));

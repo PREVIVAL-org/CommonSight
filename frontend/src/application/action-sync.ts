@@ -1,13 +1,17 @@
 /**
  * Flow of the actions of the integrations (REQUIREMENTS X-02 to X-04): when the detail sheet of an item opens, asks
  * the state of each action that applies to it; loads the preview of an opened dialog; carries out a confirmed one.
+ * For the cards of a list view it asks the states of all shown items in one request per action and scope (X-09,
+ * X-10).
  * Without actions in the status nothing is asked (X-01.AC01).
  */
 import type { ActionRef, LayerId } from '../contract/types';
 import { actionKey, actionsFor, itemOrigin, statusActions } from '../domain/item-actions';
-import type { ActionApi, ActionRunResult } from '../infrastructure/action-api';
+import type { ActionApi, ActionRunResult, ActionStateResult } from '../infrastructure/action-api';
+import { ACTION_STATES_MAX_ITEMS } from '../infrastructure/action-api';
 import type { ActionActions } from '../state/action-actions';
-import type { ActionDialog, ActionErrorText, AppState } from '../state/app-state';
+import type { ActionDialog, ActionErrorText, ActionStatus, AppState } from '../state/app-state';
+import type { ShownCards } from '../state/selectors/shown-cards';
 import type { AppStore } from '../state/store';
 
 function errorText(result: Extract<ActionRunResult, { ok: false }>): ActionErrorText {
@@ -31,6 +35,10 @@ interface SyncContext {
   store: AppStore;
   actions: ActionActions;
   api: ActionApi;
+  /** the items a list view shows as cards (X-09) */
+  shown: (state: AppState) => ShownCards | null;
+  /** keys whose states are being asked for the cards, so that no request names one twice */
+  asking: Set<string>;
 }
 
 function askState({ actions, api }: SyncContext, ref: ActionRef): void {
@@ -52,6 +60,79 @@ function askStates(context: SyncContext, state: AppState, again: boolean): void 
   actionsFor(described, open.layer, origin)
     .filter(({ ref }) => again || state.actions.byKey[actionKey(ref)] === undefined)
     .forEach(({ ref }) => askState(context, ref));
+}
+
+/** The states of one request for cards: every item gets one, an item the answer leaves out is unavailable. */
+function askChunk(context: SyncContext, state: AppState, refs: readonly ActionRef[]): void {
+  const { actions, api, asking } = context;
+  const first = refs[0];
+  if (first === undefined) return;
+  const keys = refs.map(actionKey);
+  keys.forEach((key) => asking.add(key));
+  // A state known from before stays on its card until the new answer (X-10): only unknown ones are "loading".
+  const unknown = keys.filter((key) => state.actions.byKey[key] === undefined);
+  if (unknown.length > 0) {
+    const loading: ActionStatus = { state: 'loading' };
+    actions.actionStatesReceived(Object.fromEntries(unknown.map((key) => [key, loading])));
+  }
+  const received = (answer: Record<string, ActionStateResult>): void => {
+    keys.forEach((key) => asking.delete(key));
+    const unavailable: ActionStatus = { state: 'unavailable' };
+    actions.actionStatesReceived(
+      Object.fromEntries(refs.map((ref) => [actionKey(ref), answer[ref.item] ?? unavailable])),
+    );
+  };
+  api
+    .states({
+      action: first.action,
+      layer: first.layer,
+      scope: first.scope,
+      items: refs.map((ref) => ref.item),
+    })
+    .then(received, () => received({}));
+}
+
+/** The actions to ask for the cards a list shows, grouped by action and scope; none that is being asked already. */
+function cardRefs(context: SyncContext, state: AppState, again: boolean): ActionRef[][] {
+  const shown = context.shown(state);
+  const described = statusActions(state.data.statuses);
+  if (shown === null || described.length === 0) return [];
+  const wanted = (ref: ActionRef): boolean => {
+    const key = actionKey(ref);
+    return !context.asking.has(key) && (again || state.actions.byKey[key] === undefined);
+  };
+  const groups = new Map<string, ActionRef[]>();
+  for (const itemId of shown.itemIds) {
+    const origin = itemOrigin(state.data.snapshots, shown.layer, itemId);
+    const refs = origin === null ? [] : actionsFor(described, shown.layer, origin).map(({ ref }) => ref);
+    for (const ref of refs.filter(wanted)) {
+      const group = `${ref.action}|${ref.scope}`;
+      groups.set(group, [...(groups.get(group) ?? []), ref]);
+    }
+  }
+  return [...groups.values()];
+}
+
+/**
+ * Asks the states of the actions for the cards a list shows (X-10): one request per action and scope, at most 50
+ * items each.
+ *
+ * @param again also items whose state is known, when the view opens anew
+ */
+function askCards(context: SyncContext, state: AppState, again: boolean): void {
+  for (const refs of cardRefs(context, state, again)) {
+    for (let start = 0; start < refs.length; start += ACTION_STATES_MAX_ITEMS) {
+      askChunk(context, state, refs.slice(start, start + ACTION_STATES_MAX_ITEMS));
+    }
+  }
+}
+
+/** The list view and its layer: when they change, a list opens anew. */
+function listOpened(state: AppState, previous: AppState): boolean {
+  return (
+    state.selection.view !== previous.selection.view ||
+    state.selection.listLayers !== previous.selection.listLayers
+  );
 }
 
 /** An answer counts only for the dialog it was asked for, not for one opened after it was closed. */
@@ -90,10 +171,21 @@ function followDialog(context: SyncContext, state: AppState, previous: AppState)
   if (entered('sending')) carryOut(context, dialog);
 }
 
-export function startActionSync(store: AppStore, actions: ActionActions, api: ActionApi): () => void {
-  const context = { store, actions, api };
+export function startActionSync(
+  store: AppStore,
+  actions: ActionActions,
+  api: ActionApi,
+  shown: (state: AppState) => ShownCards | null = () => null,
+): () => void {
+  const context: SyncContext = { store, actions, api, shown, asking: new Set() };
   askStates(context, store.getState(), true);
+  askCards(context, store.getState(), true);
   return store.subscribe((state, previous) => {
+    // The cards of a list (X-09, X-10): all of them when the list opens, afterwards only those not asked yet
+    // ("Mehr anzeigen", new data, another place).
+    if (state.selection !== previous.selection || state.data !== previous.data) {
+      askCards(context, state, listOpened(state, previous));
+    }
     // Asked anew whenever the sheet opens an item, so a result created by someone else shows up; data that arrives
     // later (status, snapshot) asks only what is not known yet.
     if (state.ui.sheet !== previous.ui.sheet) {

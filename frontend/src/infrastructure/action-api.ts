@@ -1,14 +1,34 @@
 /**
- * Calls `api/action.php` (REQUIREMENTS X-03 to X-06, X-08): the state of an action for an item (GET, at most 10 s), its
- * preview (GET) and carrying it out (POST with only the reference to the item).
+ * Calls `api/action.php` (REQUIREMENTS X-03 to X-06, X-08, X-10): the state of an action for an item (GET, at most
+ * 10 s), the states for the cards of a list (POST with op `states`, at most 10 s), its preview (GET) and carrying it
+ * out (POST with only the reference to the item).
  */
-import type { ActionErrorAnswer, ActionPreviewAnswer, ActionRef, ActionResult, Msg } from '../contract/types';
+import type {
+  ActionErrorAnswer,
+  ActionPreviewAnswer,
+  ActionRef,
+  ActionResult,
+  LayerId,
+  Msg,
+  Scope,
+} from '../contract/types';
 import { HttpStatusError } from './response-errors';
 import type { FetchFn } from './status-api';
 import type { Timer } from './timer';
 
 export type ActionStateResult =
   { state: 'available' } | { state: 'done'; result: ActionResult } | { state: 'unavailable' };
+
+/** What is asked for the cards of a list (X-10): one action, the items of one layer and scope. */
+export interface ActionStatesCall {
+  action: string;
+  layer: LayerId;
+  scope: Scope;
+  items: readonly string[];
+}
+
+/** At most this many items per request (X-10); a longer list is asked in several requests. */
+export const ACTION_STATES_MAX_ITEMS = 50;
 
 export type ActionError = ActionErrorAnswer['error'];
 
@@ -18,6 +38,11 @@ export type ActionRunResult =
 export interface ActionApi {
   /** Rejects on an error answer or after 10 s without one. */
   state(ref: ActionRef): Promise<ActionStateResult>;
+  /**
+   * The states of one action for several items of one scope, in one request (X-10); an item the server left out
+   * is missing. Rejects on an error answer or after 10 s without one.
+   */
+  states(call: ActionStatesCall): Promise<Record<string, ActionStateResult>>;
   /** Rejects on an error answer. */
   preview(ref: ActionRef): Promise<ActionPreviewAnswer>;
   /** Never rejects: a failure is a result. */
@@ -69,6 +94,29 @@ export class HttpActionApi implements ActionApi {
       const response = await this.fetchFn(url, { signal: controller.signal, credentials: 'same-origin' });
       if (!response.ok) throw new HttpStatusError(url, response.status);
       return stateOf(await response.json(), url);
+    } finally {
+      cancel();
+    }
+  }
+
+  async states(call: ActionStatesCall): Promise<Record<string, ActionStateResult>> {
+    const url = `${this.baseUrl}api/action.php`;
+    const controller = new AbortController();
+    const cancel = this.timer.after(ACTION_STATE_TIMEOUT_MS, () => controller.abort());
+    try {
+      const response = await this.fetchFn(url, {
+        method: 'POST',
+        body: JSON.stringify({ op: 'states', ...call }),
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new HttpStatusError(url, response.status);
+      const body: unknown = await response.json();
+      if (!isRecord(body) || !isRecord(body.states)) throw new HttpStatusError(url, 200);
+      const states: Record<string, ActionStateResult> = {};
+      for (const [item, state] of Object.entries(body.states)) states[item] = stateOf(state, url);
+      return states;
     } finally {
       cancel();
     }

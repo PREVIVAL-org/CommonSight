@@ -17,5 +17,12 @@ final readonly class Advisory
         public string $classification,
         /** when it was published or last updated */
         public ?UtcInstant $published,
+        /** the short text of its CSAF document (Q-IT-16); the list has none */
+        public ?string $summary = null,
     ) {}
+
+    public function withSummary(string $summary): self
+    {
+        return new self($this->name, $this->title, $this->classification, $this->published, $summary);
+    }
 }

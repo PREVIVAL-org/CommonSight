@@ -1,38 +1,21 @@
 /**
  * Buttons of the integration actions in the detail sheet of an item, and the dialog that confirms one
- * (REQUIREMENTS X-02 to X-04, X-08).
+ * (REQUIREMENTS X-02 to X-04, X-08); the list views show the same dialog for the buttons on their cards (X-09).
  */
 import * as Dialog from '@radix-ui/react-dialog';
 import type { ActionPreviewAnswer, LayerId } from '../../contract/types';
 import type { ActionDialogView } from '../../state/selectors/action-selectors';
 import { useActions, useAppState, usePortalContainer, useTexts } from '../hooks';
+import { ActionButtons } from '../parts/ActionButtons';
 import { ExternalLink } from '../parts/ExternalLink';
 
 export function ItemActions({ layer, itemId }: { layer: LayerId; itemId: string }) {
-  const actions = useActions();
-  const buttons = useAppState((state, selectors) => selectors.itemActions(state, layer, itemId));
   // The dialog stays even when the buttons go (state asked anew, item gone from the snapshot) until it is closed.
-  if (buttons.length === 0) return <ActionDialog />;
   return (
-    <div className="item-actions">
-      {buttons.map((button) =>
-        button.link === null ? (
-          <button
-            key={button.key}
-            type="button"
-            className="button"
-            onClick={() => actions.openActionDialog(button.ref)}
-          >
-            {button.label}
-          </button>
-        ) : (
-          <ExternalLink key={button.key} href={button.link.href} className="button">
-            {button.link.text}
-          </ExternalLink>
-        ),
-      )}
+    <>
+      <ActionButtons layer={layer} itemId={itemId} />
       <ActionDialog />
-    </div>
+    </>
   );
 }
 
@@ -117,7 +100,7 @@ function ActionBody({ view }: { view: ActionDialogView }) {
 }
 
 /** Not modal for the same reason as the sheet (focus trap in the shadow DOM); the overlay blocks the sheet behind. */
-function ActionDialog() {
+export function ActionDialog() {
   const actions = useActions();
   const container = usePortalContainer();
   const view = useAppState((state, selectors) => selectors.actionDialog(state));

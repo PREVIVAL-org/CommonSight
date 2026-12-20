@@ -278,3 +278,25 @@ Each case: a Bürger-CERT warning with the given title (BC1 with that title), fe
 | Q-IT-12.AC09.TC02 | AC09 | automated, backend: whole word only, second | "NASA cFS: Mehrere Schwachstellen" | no item |
 | Q-IT-12.AC09.TC03 | AC09 | automated, backend: the whole word is still found | "Opera: Mehrere Schwachstellen" | `browser` |
 
+# Test cases for change 7 to 3.11: short text of the CERT-Bund advisories
+
+| Field | Value |
+|---|---|
+| Status | Accepted |
+| Derived from | "Change 7 to 3.11: short text of the CERT-Bund advisories", approved 2026-12-20 (`doc/REQUIREMENTS.md`) |
+| Accepted by | thomas, 2026-12-20 |
+
+Data as before: CB1 is `WID-SEC-2026-5413`, "Apple iOS: Mehrere Schwachstellen", `kritisch`, `2026-12-18T12:20:47.231Z`. **Document of CB1:** `{"document": {"notes": [{"category": "legal_disclaimer", "text": "Das BSI ist …"}, {"category": "description", "title": "Produktbeschreibung", "text": "Das Apple iOS ist das Betriebssystem für das iPhone."}, {"category": "summary", "title": "Angriff", "text": "Ein entfernter, anonymer Angreifer kann mehrere Schwachstellen in Apple iOS ausnutzen, um beliebigen Programmcode auszuführen."}]}}` at `https://wid.cert-bund.de/.well-known/csaf/white/2026/wid-sec-w-2026-5413.json`.
+
+| ID | Criterion | Method | Initial state | Input / action | Expected result |
+|---|---|---|---|---|---|
+| Q-IT-16.AC01.TC01 | AC01 | automated, backend: normal case | CB1 and its document | fetch DE | the item has the `summary` "Ein entfernter, anonymer Angreifer kann mehrere Schwachstellen in Apple iOS ausnutzen, um beliebigen Programmcode auszuführen."; exactly one request for a document, to the address above |
+| Q-IT-16.AC02.TC01 | AC02 | automated, backend: document fails | CB1; its document answers HTTP 500 | fetch DE | CB1 without `summary`; status `ok` |
+| Q-IT-16.AC02.TC02 | AC02 | automated, backend: not JSON | the document is `<html><body>Wartung</body></html>` | fetch DE | CB1 without `summary`; status `ok` |
+| Q-IT-16.AC02.TC03 | AC02 | automated, backend: no summary note | the document has only the notes `legal_disclaimer` and `description` | fetch DE | CB1 without `summary`; status `ok` |
+| Q-IT-16.AC03.TC01 | AC03 | automated, backend: not delivered | a page with `WID-SEC-2026-5424` (`hoch`, 18 December) and `WID-SEC-2026-4001` (`kritisch`, `2026-12-12T08:00:00.000Z`) | fetch DE | no request for a document |
+| Q-IT-16.AC04.TC01 | AC04 | automated, backend: kept | CB1 and its document; fetched at `2026-12-20T09:25:00Z` | fetch again at `2026-12-20T10:00:00Z` | the list is asked in both runs, the document once |
+| Q-IT-16.AC04.TC02 | AC04 | automated, backend: updated advisory | as before, but in the second run CB1 has `published` `2026-12-20T09:40:00.000Z` | fetch again | the document is asked in both runs |
+| Q-IT-16.AC05.TC01 | AC05 | automated, backend: 10 per run | 12 critical advisories `WID-SEC-2026-5401` to `-5412`, all "Apple iOS: Mehrere Schwachstellen", of 18 December, each with a document | fetch DE | 10 requests for documents; 12 items, 10 with `summary`, 2 without |
+| Q-IT-16.AC01.TC02 | AC01 | manual: live | development environment | run the fetcher, open "IT-Security" for DE | the CERT-Bund entries show a short text as on their page of `wid.cert-bund.de` |
+

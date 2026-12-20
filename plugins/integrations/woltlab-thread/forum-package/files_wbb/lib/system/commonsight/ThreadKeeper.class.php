@@ -46,6 +46,33 @@ final class ThreadKeeper
     }
 
     /**
+     * The states of several warnings in one call (X-WT-13), each as state() would answer it; whether the user may
+     * start threads in the board is checked once.
+     *
+     * @param list<string> $warningKeys
+     * @return array<string, array<string, string>> by key
+     */
+    public static function states(int $boardID, array $warningKeys, ?User $user): array
+    {
+        $may = null;
+        $states = [];
+        foreach ($warningKeys as $warningKey) {
+            $keeper = new self($boardID, $warningKey);
+            $thread = $keeper->thread();
+            if ($thread !== null) {
+                $states[$warningKey] = ['state' => 'done', 'link' => $thread->getLink()];
+            } elseif ($user === null) {
+                $states[$warningKey] = ['state' => 'unavailable', 'reason' => 'session'];
+            } else {
+                $may ??= $keeper->board($user) !== null;
+                $states[$warningKey] = $may ? ['state' => 'available'] : ['state' => 'unavailable', 'reason' => 'permission'];
+            }
+        }
+
+        return $states;
+    }
+
+    /**
      * @param list<array{text: string, linkText: ?string, href: ?string}> $paragraphs
      * @return array<string, string>
      */

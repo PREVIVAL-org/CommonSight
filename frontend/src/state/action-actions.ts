@@ -10,6 +10,8 @@ import { patch } from './patch';
 
 export interface ActionActions {
   actionStateReceived(key: string, status: ActionStatus): void;
+  /** The states of several items at once, by actionKey: the cards of a list (X-10). */
+  actionStatesReceived(statuses: Readonly<Record<string, ActionStatus>>): void;
   openActionDialog(ref: ActionRef): void;
   actionPreviewReceived(preview: ActionPreviewAnswer): void;
   /** Starts carrying out, unless the preview is not there yet or it is already under way. */
@@ -49,6 +51,10 @@ export function createActionActions(store: AppStore): ActionActions {
     actionStateReceived: (key, status) =>
       patch(store, 'actions', (actions): Partial<ActionsState> => ({
         byKey: { ...actions.byKey, [key]: status },
+      })),
+    actionStatesReceived: (statuses) =>
+      patch(store, 'actions', (actions): Partial<ActionsState> => ({
+        byKey: { ...actions.byKey, ...statuses },
       })),
     openActionDialog: (ref) => {
       opened += 1;

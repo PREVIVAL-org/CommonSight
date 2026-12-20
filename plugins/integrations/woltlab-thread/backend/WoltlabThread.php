@@ -31,7 +31,23 @@ final class WoltlabThread implements Integration
             return ActionState::unavailable();
         }
 
-        return $this->stateOf($this->forum->ask(['op' => 'state', 'session' => $session, 'key' => $this->key($subject)]));
+        return $this->stateOf($this->forum->ask($this->board($action) + ['op' => 'state', 'session' => $session, 'key' => $this->key($subject)]));
+    }
+
+    /**
+     * One call to the forum for all items (X-WT-13), also without a session: the thread of an item is told to
+     * everybody (X-WT-04). An item the forum does not answer is unavailable.
+     */
+    public function states(string $action, array $subjects): array
+    {
+        $keys = array_map($this->key(...), $subjects);
+        $answers = $this->forum->askStates(
+            $this->board($action)['board'] ?? $this->settings->board,
+            $this->session($subjects[0]) ?? '',
+            $keys,
+        );
+
+        return array_map(fn(string $key): ActionState => isset($answers[$key]) ? $this->stateOf($answers[$key]) : ActionState::unavailable(), $keys);
     }
 
     public function preview(string $action, ActionSubject $subject): ActionPreview
@@ -48,7 +64,7 @@ final class WoltlabThread implements Integration
             return ActionState::unavailable(new Msg('integration.woltlab-thread.refused.permission'));
         }
         $draft = $this->writer->draft($subject);
-        $answer = $this->forum->ask([
+        $answer = $this->forum->ask($this->board($action) + [
             'op' => 'create',
             'session' => $session,
             'key' => $this->key($subject),
@@ -75,6 +91,18 @@ final class WoltlabThread implements Integration
                 ? 'integration.woltlab-thread.refused.limit'
                 : 'integration.woltlab-thread.refused.permission')),
         };
+    }
+
+    /**
+     * The board of the action, where it is not the board of the warnings (X-WT-10).
+     *
+     * @return array{board?: int}
+     */
+    private function board(string $action): array
+    {
+        return $action === WoltlabThreadFactory::ADVISORY_THREAD && $this->settings->advisoryBoard !== null
+            ? ['board' => $this->settings->advisoryBoard]
+            : [];
     }
 
     private function session(ActionSubject $subject): ?string

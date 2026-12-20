@@ -12,6 +12,8 @@ use CommonSight\Sdk\Plugin\SourceDescription;
 use CommonSight\Sdk\Plugin\SourcePlugin;
 use CommonSight\Sdk\Plugin\SourcePluginFactory;
 use CommonSight\Sdk\Plugin\SourceSchedule;
+use CommonSight\Sdk\Source\DetailEnrichment;
+use CommonSight\Sdk\Source\DetailPlan;
 use CommonSight\Sdk\Source\JsonBody;
 use CommonSight\Sdk\Source\SourceExpectations;
 use CommonSight\Sdk\Text\TextCleaner;
@@ -22,6 +24,8 @@ final class CertBundFactory implements SourcePluginFactory
 {
     /** Every 30 minutes, up to three pages per run (Q-IT-09). */
     private const INTERVAL_SEC = 1800;
+    /** Short texts read per run; the others follow in the next runs (Q-IT-16). */
+    private const DOCUMENTS_PER_RUN = 10;
 
     public function describe(): SourceDescription
     {
@@ -39,6 +43,11 @@ final class CertBundFactory implements SourcePluginFactory
 
     public function create(PluginEnvironment $environment): SourcePlugin
     {
-        return new CertBundPlugin($environment->http, new CertBundParser(new JsonBody(), new UtcTimeParser(), new TextCleaner()));
+        return new CertBundPlugin(
+            $environment->http,
+            new CertBundParser(new JsonBody(), new UtcTimeParser(), new TextCleaner()),
+            new DetailEnrichment($environment->http, $environment->store, new DetailPlan(self::DOCUMENTS_PER_RUN)),
+            new CertBundSummary(new JsonBody(), new TextCleaner()),
+        );
     }
 }

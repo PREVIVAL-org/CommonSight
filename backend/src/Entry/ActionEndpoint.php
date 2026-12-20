@@ -10,8 +10,8 @@ use CommonSight\Model\Decoded;
 
 /**
  * The actions of the integrations at `api/action.php` (X-05): `GET ?op=state|preview&action=…&layer=…&scope=…&item=…`
- * and carrying out as `POST` with a small JSON body from the own site. Without an active integration there is no
- * endpoint (404).
+ * and carrying out as `POST` with a small JSON body from the own site; a `POST` with op `states` asks the states of
+ * several items (X-10). Without an active integration there is no endpoint (404).
  */
 final class ActionEndpoint
 {
@@ -37,12 +37,19 @@ final class ActionEndpoint
         if ($refusal !== null) {
             return $refusal;
         }
+        $visitor = VisitorRequest::of($cookies, PageAddress::of($request));
         try {
+            // A POST with op `states` asks the states of the cards of a list (X-10); any other POST carries out.
+            $states = $method === 'POST' ? $this->parser->statesFromBody($body) : null;
+            if ($states !== null) {
+                $answer = $this->desk->states($visitor, $states);
+
+                return new EndpointAnswer($answer->status, [], $answer->body);
+            }
             $call = $method === 'POST' ? $this->parser->fromBody($body) : $this->parser->fromQuery(Decoded::of($query));
         } catch (\InvalidArgumentException) {
             return new EndpointAnswer(400, [], ['error' => 'invalid']);
         }
-        $visitor = VisitorRequest::of($cookies, PageAddress::of($request));
         $answer = match ($op) {
             'state' => $this->desk->state($visitor, $call),
             'preview' => $this->desk->preview($visitor, $call),

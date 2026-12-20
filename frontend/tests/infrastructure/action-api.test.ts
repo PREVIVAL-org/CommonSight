@@ -155,4 +155,79 @@ describe('HttpActionApi', () => {
       runnable: false,
     });
   });
+
+  it('X-10.AC01.TC01 asks the states of several items with one POST', async () => {
+    const requests: { url: string; init?: RequestInit }[] = [];
+    const api = new HttpActionApi(
+      'https://lz.example/',
+      (url, init) => {
+        requests.push({ url, init });
+        return Promise.resolve(
+          json(200, {
+            states: {
+              a: { state: 'available' },
+              b: { state: 'done', resultLink: 'https://forum.example/thread/2' },
+              c: { state: 'unavailable' },
+            },
+          }),
+        );
+      },
+      new ManualTimer(),
+    );
+
+    await expect(
+      api.states({ action: 'note', layer: 'warnings', scope: 'AT', items: ['a', 'b', 'c', 'd'] }),
+    ).resolves.toEqual({
+      a: { state: 'available' },
+      b: {
+        state: 'done',
+        result: { confirmationMessage: null, resultLink: 'https://forum.example/thread/2', linkText: null },
+      },
+      c: { state: 'unavailable' },
+    });
+    expect(requests).toHaveLength(1);
+    expect(requests[0]!.url).toBe('https://lz.example/api/action.php');
+    expect(requests[0]!.init?.method).toBe('POST');
+    expect(requests[0]!.init?.credentials).toBe('same-origin');
+    expect(new Headers(requests[0]!.init?.headers).get('Content-Type')).toBe('application/json');
+    expect(JSON.parse(String(requests[0]!.init?.body))).toEqual({
+      op: 'states',
+      action: 'note',
+      layer: 'warnings',
+      scope: 'AT',
+      items: ['a', 'b', 'c', 'd'],
+    });
+  });
+
+  it('X-09.AC04.TC02 an error answer rejects the states', async () => {
+    const api = new HttpActionApi(
+      'https://lz.example/',
+      () => Promise.resolve(json(500, {})),
+      new ManualTimer(),
+    );
+    await expect(
+      api.states({ action: 'note', layer: 'warnings', scope: 'AT', items: ['a'] }),
+    ).rejects.toThrow();
+  });
+
+  it('X-09.AC04.TC03 aborts the states after 10 s without an answer', async () => {
+    const timer = new ManualTimer();
+    let signal: AbortSignal | undefined;
+    const api = new HttpActionApi(
+      'https://lz.example/',
+      (_url, init) => {
+        signal = init?.signal ?? undefined;
+        return new Promise((_resolve, reject) =>
+          signal?.addEventListener('abort', () => reject(new Error('aborted'))),
+        );
+      },
+      timer,
+    );
+
+    const answer = api.states({ action: 'note', layer: 'warnings', scope: 'AT', items: ['a'] });
+    expect(timer.timeoutDelays).toEqual([10_000]);
+    timer.flushTimeouts();
+    expect(signal?.aborted).toBe(true);
+    await expect(answer).rejects.toThrow();
+  });
 });

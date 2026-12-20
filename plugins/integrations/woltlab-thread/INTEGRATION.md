@@ -7,7 +7,7 @@ A forum thread for a warning in a WoltLab forum (REQUIREMENTS 13.2), first for p
 | Offers | the action `thread` "Thema im Forum erstellen" on every warning (layer `warnings`, kind `warning`), confirm label "Im Forum posten"; once a thread exists: the link "Zum Thema im Forum" |
 | Does | shows title and first post of the thread (X-WT-05 to X-WT-07) and, on confirmation, asks the forum package to create it; the forum creates it in the name of the logged-in member |
 | Sends | to the forum package only: op, board, the forum's own session cookie, the key of the warning (scope, layer, item id) and, to create, title and paragraphs. Every call signed with the shared secret |
-| Settings | `forumUrl` (the https address of the forum app, ending with `/`), `board` (id of the board), `secret` (at least 32 characters, the same as in the forum package), `cookie` (name of the forum's session cookie, `<cookie prefix>user_session`, e.g. `wsc_user_session`) |
+| Settings | `forumUrl` (the https address of the forum app, ending with `/`), `board` (id of the board), `secret` (at least 32 characters, the same as in the forum package), `cookie` (name of the forum's session cookie, `<cookie prefix>user_session`, e.g. `wsc_user_session`); optional `advisoryBoard` (id of the board for threads of IT security entries: with it the integration offers "Thema im Forum erstellen" on the cards of the view "IT-Security" too, without it not; REQUIREMENTS 13.3, X-WT-10) |
 | Needs | the forum package installed in the forum; forum and CommonSight on the same domain (or subdomains with the forum's cookie domain), so the browser sends the forum's session cookie to CommonSight. No auth provider: who acts is the forum's business (X-06) |
 | Code | `WoltlabThreadFactory` (description, settings), `WoltlabThread` (state, preview, run), `ThreadWriter` and `Wording` (title and post, own German texts), `ForumClient` (signed call), `ForumAnswer` |
 
@@ -51,6 +51,7 @@ Neither part is core code. The core knows only the integration interface (`Commo
 
 | Call | Answer (200) |
 |---|---|
+| `{"op":"states","board":69,"session":"… or empty","keys":["AT\|warnings\|<id>", …]}` (at most 50 keys, package 1.0.3) | `{"states":{"<key>":{"state":…}, …}}`, each as `state` would answer it; asked once for the cards of a list (X-WT-13) |
 | `{"op":"state","board":69,"session":"…","key":"AT\|warnings\|<id>"}` | `{"state":"done","link":"…"}` if the warning has a thread, otherwise `available`, or `unavailable` with reason `session` (no logged-in member) or `permission` |
 | `{"op":"create", …, "title":"…","paragraphs":[{"text":"Quelle: ","link":{"text":"GeoSphere Austria","href":"https://…"}}, …]}` | `done` with the link of the new (or already existing) thread, or `refused` with reason `session`, `permission` or `limit` (10 threads per member and hour, X-WT-09) |
 

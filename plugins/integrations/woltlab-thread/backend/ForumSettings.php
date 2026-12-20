@@ -9,7 +9,8 @@ use CommonSight\Model\Decoded;
 /**
  * The settings of the integration from config.php (X-WT-01): address of the forum (the WoltLab Burning Board app,
  * ending with `/`), id of the board, the secret shared with the forum package, and the name of the forum's session
- * cookie.
+ * cookie. Optional `advisoryBoard`: the board for the threads of IT security entries; without it the integration
+ * offers nothing for them (X-WT-10).
  */
 final readonly class ForumSettings
 {
@@ -20,6 +21,7 @@ final readonly class ForumSettings
         public int $board,
         public string $secret,
         public string $cookie,
+        public ?int $advisoryBoard = null,
     ) {}
 
     /** @throws \InvalidArgumentException naming the setting first */
@@ -42,6 +44,11 @@ final readonly class ForumSettings
             throw new \InvalidArgumentException('cookie: the name of the forum\'s session cookie, e.g. wsc_user_session');
         }
 
-        return new self($url, $board, $secret, $cookie);
+        $advisoryBoard = $settings->get('advisoryBoard');
+        if (!$advisoryBoard->isNull() && ($advisoryBoard->int() ?? 0) < 1) {
+            throw new \InvalidArgumentException('advisoryBoard: the id of the board for IT security entries, a positive number');
+        }
+
+        return new self($url, $board, $secret, $cookie, $advisoryBoard->int());
     }
 }

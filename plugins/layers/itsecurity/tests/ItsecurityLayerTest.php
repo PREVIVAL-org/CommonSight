@@ -50,6 +50,10 @@ final class ItsecurityLayerTest extends TestCase
     private const BA1_TITLE = 'Warnung: E-Vignette Phishing E-Mails';
     private const CB1_TITLE = 'Apple iOS: Mehrere Schwachstellen';
     private const CB1_PUBLISHED = '2026-12-18T12:20:47.231Z';
+    /** The CSAF documents of the CERT-Bund advisories. */
+    private const CSAF = 'https://wid.cert-bund.de/.well-known/csaf/white/';
+    private const CB1_DOCUMENT = self::CSAF . '2026/wid-sec-w-2026-5413.json';
+    private const CB1_SUMMARY = 'Ein entfernter, anonymer Angreifer kann mehrere Schwachstellen in Apple iOS ausnutzen, um beliebigen Programmcode auszuführen.';
     private const BA1_TEXT = 'Die kritische Schwachstelle «Java4Shell» (CVE-2026-114938) ermöglicht Angreifern, über das Netzwerk Schadcode auf betroffenen Systemen auszuführen.';
 
     /** @return iterable<string, array{Scope}> */
@@ -749,6 +753,108 @@ final class ItsecurityLayerTest extends TestCase
         self::assertIsArray($stats['overview'] ?? null);
 
         return $stats['overview'];
+    }
+
+    #[Group('Q-IT-16.AC01.TC01')]
+    public function testACertBundAdvisoryTakesItsShortTextFromItsDocument(): void
+    {
+        $harness = $this->germanyHarness(self::rss(), self::rss());
+        $harness->http->respond(self::CERT_BUND . '0', self::certBundPage(self::cb1()));
+        $harness->http->respond(self::CB1_DOCUMENT, self::csaf(self::CB1_SUMMARY));
+        $snapshot = $harness->snapshot(LayerId::from('itsecurity'), Scope::DE, self::NOW);
+
+        self::assertSame(self::CB1_SUMMARY, self::advisory($snapshot, 0)->summary);
+        self::assertSame([self::CB1_DOCUMENT], self::requested($harness, self::CSAF));
+    }
+
+    /** @return iterable<string, array{string|FailureKind}> */
+    public static function unusableDocuments(): iterable
+    {
+        yield 'Q-IT-16.AC02.TC01 document fails' => [FailureKind::ServerError];
+        yield 'Q-IT-16.AC02.TC02 not JSON' => ['<html><body>Wartung</body></html>'];
+        yield 'Q-IT-16.AC02.TC03 no summary note' => [self::csaf(null)];
+    }
+
+    #[Group('Q-IT-16.AC02.TC01')]
+    #[Group('Q-IT-16.AC02.TC02')]
+    #[Group('Q-IT-16.AC02.TC03')]
+    #[DataProvider('unusableDocuments')]
+    public function testAnUnusableDocumentLeavesTheAdvisoryWithoutShortText(string|FailureKind $document): void
+    {
+        $harness = $this->germanyHarness(self::rss(), self::rss());
+        $harness->http->respond(self::CERT_BUND . '0', self::certBundPage(self::cb1()));
+        $harness->http->respond(self::CB1_DOCUMENT, $document);
+        $snapshot = $harness->snapshot(LayerId::from('itsecurity'), Scope::DE, self::NOW);
+
+        self::assertSame(['WID-SEC-2026-5413'], self::ids($snapshot));
+        self::assertNull(self::advisory($snapshot, 0)->summary);
+        self::assertSame(FeedStatus::Ok, $snapshot->status);
+    }
+
+    #[Group('Q-IT-16.AC03.TC01')]
+    public function testNoDocumentIsAskedForAdvisoriesThatAreNotDelivered(): void
+    {
+        $harness = $this->germanyHarness(self::rss(), self::rss());
+        $harness->http->respond(self::CSAF, self::csaf(self::CB1_SUMMARY));
+        $harness->http->respond(self::CERT_BUND . '0', self::certBundPage(
+            self::cb('WID-SEC-2026-5424', self::CB1_TITLE, 'hoch', '2026-12-18T12:50:46.908Z'),
+            self::cb('WID-SEC-2026-4001', self::CB1_TITLE, 'kritisch', '2026-12-12T08:00:00.000Z'),
+        ));
+        $harness->snapshot(LayerId::from('itsecurity'), Scope::DE, self::NOW);
+
+        self::assertSame([], self::requested($harness, self::CSAF));
+    }
+
+    /** @return iterable<string, array{string, int}> published of CB1 in the second run, requests for its document */
+    public static function secondRuns(): iterable
+    {
+        yield 'Q-IT-16.AC04.TC01 kept' => [self::CB1_PUBLISHED, 1];
+        yield 'Q-IT-16.AC04.TC02 updated advisory' => ['2026-12-20T09:40:00.000Z', 2];
+    }
+
+    #[Group('Q-IT-16.AC04.TC01')]
+    #[Group('Q-IT-16.AC04.TC02')]
+    #[DataProvider('secondRuns')]
+    public function testADocumentIsAskedAgainOnlyForAnUpdatedAdvisory(string $publishedThen, int $documentRequests): void
+    {
+        $http = new FakeHttpClient();
+        $http->respond(self::CERT_BUND, self::certBundPage(self::cb1(), self::filler('2026-12-12T08:00:00.000Z')));
+        $http->respond(self::CB1_DOCUMENT, self::csaf(self::CB1_SUMMARY));
+        $chain = new RefreshChain($http, new CollectingLogger(), new FakeClock(UtcInstant::fromIso('2026-12-20T09:25:00Z')));
+        $this->lane($chain, '2026-12-20T09:25:00Z');
+        $http->respond(self::CERT_BUND, self::certBundPage(self::cb('WID-SEC-2026-5413', self::CB1_TITLE, 'kritisch', $publishedThen), self::filler('2026-12-12T08:00:00.000Z')));
+        $this->lane($chain, self::NOW);
+
+        $asked = array_count_values(array_map(static fn($request): string => $request->url, $http->requests));
+        self::assertSame([2, $documentRequests], [$asked[self::CERT_BUND . '0'] ?? 0, $asked[self::CB1_DOCUMENT] ?? 0]);
+    }
+
+    #[Group('Q-IT-16.AC05.TC01')]
+    public function testAtMostTenDocumentsPerRun(): void
+    {
+        $harness = $this->germanyHarness(self::rss(), self::rss());
+        $harness->http->respond(self::CSAF, self::csaf(self::CB1_SUMMARY));
+        $advisories = array_map(static fn(int $n): string => self::cb(sprintf('WID-SEC-2026-54%02d', $n), self::CB1_TITLE, 'kritisch', sprintf('2026-12-18T12:%02d:00.000Z', 30 - $n)), range(1, 12));
+        $harness->http->respond(self::CERT_BUND . '0', self::certBundPage(...$advisories));
+        $snapshot = $harness->snapshot(LayerId::from('itsecurity'), Scope::DE, self::NOW);
+
+        self::assertCount(10, self::requested($harness, self::CSAF));
+        $withText = array_filter($snapshot->items, static fn($item): bool => $item instanceof AdvisoryItem && $item->summary !== null);
+        self::assertSame([12, 10], [count($snapshot->items), count($withText)]);
+    }
+
+    /** The CSAF document of an advisory as CERT-Bund publishes it, reduced to its notes; null: without the note "Angriff". */
+    private static function csaf(?string $summary): string
+    {
+        $notes = [
+            ['category' => 'legal_disclaimer', 'text' => 'Das BSI ist als Anbieter für die eigenen, zur Nutzung bereitgestellten Inhalte nach den allgemeinen Gesetzen verantwortlich.'],
+            ['category' => 'description', 'title' => 'Produktbeschreibung', 'text' => 'Das Apple iOS ist das Betriebssystem für das iPhone.'],
+        ];
+        if ($summary !== null) {
+            $notes[] = ['category' => 'summary', 'title' => 'Angriff', 'text' => $summary];
+        }
+
+        return (string) json_encode(['document' => ['category' => 'csaf_base', 'lang' => 'de-DE', 'notes' => $notes, 'title' => self::CB1_TITLE]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
 
     /** BC1 with another title. */

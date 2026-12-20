@@ -5,7 +5,7 @@
 		<packagename language="en">CommonSight: forum thread for a warning</packagename>
 		<packagedescription>Lässt CommonSight im Namen eines angemeldeten Mitglieds ein Thema zu einer Warnung erstellen, ein Thema je Warnung.</packagedescription>
 		<packagedescription language="en">Lets CommonSight create a thread about a warning in the name of a logged-in member, one thread per warning.</packagedescription>
-		<version>1.0.2</version>
+		<version>1.0.3</version>
 		<date>2026-12-20</date>
 	</packageinformation>
 
@@ -28,6 +28,10 @@
 		<instruction type="file" application="wbb">files_wbb.tar</instruction>
 		<instruction type="option" />
 		<instruction type="language" />
+	</instructions>
+
+	<instructions type="update" fromversion="1.0.2">
+		<instruction type="file" application="wbb">files_wbb.tar</instruction>
 	</instructions>
 
 	<instructions type="update" fromversion="1.0.0">

@@ -15,18 +15,20 @@ use CommonSight\Sdk\Integration\IntegrationEnvironment;
 use CommonSight\Tests\Support\FakeHttpClient;
 use PHPUnit\Framework\TestCase;
 
-/** The placeholder integration: a button on warnings that only says that no plugin is available. */
+/** The placeholder integration: a button on warnings and on IT security entries that only says that no plugin is available. */
 final class PlaceholderTest extends TestCase
 {
-    public function testOffersOneActionOnWarningsWithOnlyItsLabel(): void
+    public function testOffersOneActionOnWarningsAndOneOnItSecurityEntries(): void
     {
         $description = (new PlaceholderFactory())->describe();
 
         self::assertSame('placeholder', $description->id);
-        self::assertCount(1, $description->actions);
+        self::assertCount(2, $description->actions);
         $action = $description->actions[0];
         self::assertSame(['placeholder', 'warnings', 'warning', 'integration.placeholder.label'], [$action->id, $action->layer, $action->kind, $action->label->key]);
         self::assertNull($action->confirmLabel, 'the dialog says "Absenden"');
+        $advisory = $description->actions[1];
+        self::assertSame(['placeholder-advisory', 'itsecurity', 'advisory', 'integration.placeholder.label'], [$advisory->id, $advisory->layer, $advisory->kind, $advisory->label->key]);
     }
 
     public function testIsAlwaysAvailable(): void

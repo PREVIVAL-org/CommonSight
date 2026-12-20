@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace CommonSight\Application;
 
 use CommonSight\Domain\Action\ActionCall;
+use CommonSight\Domain\Action\StatesCall;
 use CommonSight\Model\Decoded;
 use CommonSight\Port\Logger;
 use CommonSight\Sdk\Auth\AuthRequest;
@@ -14,7 +15,7 @@ use CommonSight\Sdk\Integration\ActionSubject;
 use CommonSight\Sdk\Integration\Integration;
 
 /**
- * Answers the state and preview of an action and carries it out (X-02 to X-08): only for a visitor the start page
+ * Answers the state and preview of an action and carries it out (X-02 to X-10): only for a visitor the start page
  * admits, about an item of the current snapshot. Who the visitor is, and whether that matters, is the business of the
  * integration, which gets the cookies of the request (X-06). The log names action, item, outcome and cause, never
  * anything of the request.
@@ -39,6 +40,45 @@ final class ActionDesk
                 return ActionAnswer::of(200, ['state' => ActionState::UNAVAILABLE]);
             }
         });
+    }
+
+    /**
+     * The states of one action for several items of a list (X-10): the integration is asked once for those the
+     * current snapshot holds; the others are left out of the answer. If the integration fails, every item is
+     * unavailable and the log gets one line, without an item.
+     */
+    public function states(AuthRequest $request, StatesCall $call): ActionAnswer
+    {
+        if ($this->gate->refuse($request) !== null) {
+            return ActionAnswer::of(403);
+        }
+        $target = $this->catalog->find($call->action);
+        if ($target === null || $target[1]->layer !== $call->layer->value) {
+            return ActionAnswer::of(404, ['error' => 'unknown']);
+        }
+        [$id, $description, $integration] = $target;
+        $subjects = [];
+        foreach ($this->items->findAll($call->layer, $call->scope, $call->itemIds) as $itemId => $item) {
+            if ($item->get('kind')->string() === $description->kind) {
+                $subjects[$itemId] = new ActionSubject($call->layer, $call->scope, $item, $request->cookies, $request->pageUrl);
+            }
+        }
+        if ($subjects === []) {
+            return ActionAnswer::of(200, ['states' => new \stdClass()]);
+        }
+        $ids = array_map(strval(...), array_keys($subjects));
+        try {
+            $states = $integration->states($call->action, array_values($subjects));
+            if (count($states) !== count($ids)) {
+                throw new ActionFailure('states: one per item expected');
+            }
+            $bodies = array_map(self::stateBody(...), $states);
+        } catch (ActionFailure $e) {
+            $this->log->log('warning', 'action.stateFailed', ['integration' => $id, 'action' => $call->action, 'layer' => $call->layer->value, 'outcome' => 'unknown', 'cause' => $e->getMessage()]);
+            $bodies = array_fill(0, count($ids), ['state' => ActionState::UNAVAILABLE]);
+        }
+
+        return ActionAnswer::of(200, ['states' => (object) array_combine($ids, $bodies)]);
     }
 
     public function preview(AuthRequest $request, ActionCall $call): ActionAnswer

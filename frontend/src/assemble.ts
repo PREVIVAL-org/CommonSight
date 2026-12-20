@@ -46,6 +46,7 @@ import { HttpActionApi } from './infrastructure/action-api';
 import { systemClock, systemTimer } from './infrastructure/timer';
 import { createInitialState } from './state/initial-state';
 import { createSelectors } from './state/selectors';
+import { shownCards } from './state/selectors/shown-cards';
 import type { AppStoreBundle } from './state/store';
 import { createAppStore } from './state/store';
 import { ELEMENT_STYLESHEETS } from './theme/stylesheets';
@@ -146,7 +147,9 @@ function startApplication(
     }),
     startChangeNotifier(store, emit),
     startSheetHistory(store, actions, createBrowserHistory(win, dom.host)),
-    startActionSync(store, actions, new HttpActionApi(config.baseUrl, fetchFn, systemTimer)),
+    startActionSync(store, actions, new HttpActionApi(config.baseUrl, fetchFn, systemTimer), (state) =>
+      shownCards(state, core.selectors.list),
+    ),
     ...(config.routing ? [startRouteSync(store, createBrowserLocation(win))] : []),
     onScriptError(win, config.assetBaseUrl, (error) => reporter.report({ kind: 'script-error', ...error })),
   ];

@@ -13,13 +13,17 @@ use wcf\action\AbstractAction;
  * to server at `index.php?commonsight-thread/` with a signed JSON body.
  *
  *   {"op": "state",  "board": 69, "session": "<session cookie>", "key": "<scope>|<layer>|<item id>"}
+ *   {"op": "states", "board": 69, "session": "<session cookie or empty>", "keys": ["<key>", ...]}  (X-WT-13, at most 50)
  *   {"op": "create", ..., "title": "...", "paragraphs": [{"text": "...", "link": {"text": "...", "href": "..."}}]}
  *
- * Answers with 200 and {"state": "available" | "done" | "unavailable" | "refused", "link"?, "reason"?}; a call that
- * is not signed right gets 401, anything malformed 400, a package without secret 503.
+ * Answers `states` with 200 and {"states": {"<key>": {"state", "link"?, "reason"?}, ...}}, the others with 200 and
+ * {"state": "available" | "done" | "unavailable" | "refused", "link"?, "reason"?}; a call that is not signed right
+ * gets 401, anything malformed 400, a package without secret 503.
  */
 final class CommonsightThreadAction extends AbstractAction
 {
+    private const MAX_KEYS = 50;
+
     /** @inheritDoc */
     public function execute()
     {
@@ -27,6 +31,12 @@ final class CommonsightThreadAction extends AbstractAction
 
         try {
             $call = SignedCall::fromRequest();
+            if ($call->string('op') === 'states') {
+                // The states of the cards of a list (X-WT-13), also for a visitor without a session.
+                $user = $call->text('session') === '' ? null : SessionUser::resolve($call->text('session'));
+                $states = ThreadKeeper::states($call->int('board'), $call->strings('keys', self::MAX_KEYS), $user);
+                $this->respond(200, ['states' => (object) $states]);
+            }
             $user = SessionUser::resolve($call->string('session'));
             $keeper = new ThreadKeeper($call->int('board'), $call->string('key'));
             $answer = match ($call->string('op')) {
@@ -40,8 +50,8 @@ final class CommonsightThreadAction extends AbstractAction
         }
     }
 
-    /** @param array<string, string> $body */
-    private function respond(int $status, array $body): void
+    /** @param array<string, mixed> $body */
+    private function respond(int $status, array $body): never
     {
         \http_response_code($status);
         \header('Content-Type: application/json; charset=utf-8');

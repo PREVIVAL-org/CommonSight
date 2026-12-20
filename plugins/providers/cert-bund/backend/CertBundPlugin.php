@@ -17,11 +17,13 @@ use CommonSight\Sdk\Plugin\SourcePlugin;
 use CommonSight\Sdk\Plugin\SourceRun;
 use CommonSight\Sdk\Source\Deficit;
 use CommonSight\Sdk\Source\DeficitKind;
+use CommonSight\Sdk\Source\DetailEnrichment;
 use CommonSight\Sdk\Source\ParseCounter;
 use CommonSight\Sdk\Source\UnreadableResponse;
 
 /**
- * The critical CERT-Bund advisories of the last 7 days (Q-IT-11). The list has no filter, so its pages are read
+ * The critical CERT-Bund advisories of the last 7 days (Q-IT-11), each with the short text of its CSAF document
+ * (Q-IT-16). The list has no filter, so its pages are read
  * newest first until one reaches back beyond the 7 days, at most three per run; whether a further page is needed is
  * only known after the one before, which is why this source does not have the common shape. A page that fails or
  * cannot be read fails the run: half a list would look like a quiet week.
@@ -41,6 +43,8 @@ final class CertBundPlugin implements SourcePlugin
     public function __construct(
         private readonly HttpClient $http,
         private readonly CertBundParser $parser,
+        private readonly DetailEnrichment $details,
+        private readonly CertBundSummary $summary,
     ) {}
 
     public function fetch(SourceRun $run): SourceOutcome
@@ -69,7 +73,11 @@ final class CertBundPlugin implements SourcePlugin
         $statistics = $counter->statistics();
         $deficits = $statistics->rejected > 0 ? [new Deficit(DeficitKind::InvalidRecords, ['count' => $statistics->rejected])] : [];
 
-        return SourceOutcome::success(array_map($this->item(...), array_values($shown)), $statistics, null, $deficits);
+        // The short text from the document of each advisory, newest first while the requests of a run last (Q-IT-16).
+        [$advisories, $diagnostics] = $this->details->enrich($this->summary, array_values($shown), $run->now);
+        $items = array_map($this->item(...), array_values(array_filter($advisories, static fn(object $a): bool => $a instanceof Advisory)));
+
+        return SourceOutcome::success($items, $statistics, null, $deficits)->withDiagnostics($diagnostics);
     }
 
     /**
@@ -115,7 +123,7 @@ final class CertBundPlugin implements SourcePlugin
                 time: $advisory->published,
                 lang: 'de',
             ),
-            null,
+            $advisory->summary,
             $advisory->name,
             new AdvisoryLevel(AdvisoryLevel::HIGHEST, $advisory->classification),
         );

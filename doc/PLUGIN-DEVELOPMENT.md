@@ -811,6 +811,12 @@ final class ExampleForum implements Integration
         return $url === null ? ActionState::available() : ActionState::done($url, new Msg('integration.example-forum.discuss.open'));
     }
 
+    /** The states for the cards of a list, one per subject in their order; here simply one after the other. */
+    public function states(string $action, array $subjects): array
+    {
+        return array_map(fn(ActionSubject $subject): ActionState => $this->state($action, $subject), $subjects);
+    }
+
     /** What will be created: a title and the lines of the text, shown before the visitor confirms. */
     public function preview(string $action, ActionSubject $subject): ActionPreview
     {
@@ -828,5 +834,7 @@ final class ExampleForum implements Integration
     }
 }
 ```
+
+For the cards of a list the core asks the states of all shown items at once (`POST api/action.php` with op `states`, at most 50 items; REQUIREMENTS X-10): `states(string $action, array $subjects): array` returns one `ActionState` per subject, in their order, with as few calls to the other system as the integration can do (`woltlab-thread`: one). If it throws `ActionFailure`, every item is unavailable and the log gets one line. A factory whose settings decide which of its described actions it offers implements `ActionChoice::offered(Decoded $settings)`: an action that is not offered does not exist for the status, the cards or the endpoint (e.g. `woltlab-thread` offers its action for IT security entries only with `advisoryBoard`).
 
 The core checks before it calls the integration: the start page admits the visitor, the item is taken from the current snapshot (never from the browser). It knows nothing else about the visitor: an integration that needs to know who acts learns it itself from the cookies in `ActionSubject::$cookies` (e.g. the session cookie of its forum), and one that needs a limit keeps its own; without what it needs it answers `ActionState::unavailable()`. A preview with `runnable: false` says that there is nothing to carry out (e.g. no plugin set up yet): the dialog then shows only the preview and "Schließen", and the core refuses carrying it out without calling `run()`. The package `plugins/integrations/placeholder` is the smallest integration. Rules: keep and log nothing about the visitor, put nothing of the request into an `ActionFailure` message, and return a result link only as http(s). The operator activates an integration with `'integrations' => ['<id>' => ['settings' => [...]]]`; `fetcher.php check` creates it and reports invalid settings.

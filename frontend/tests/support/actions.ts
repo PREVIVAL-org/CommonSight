@@ -9,7 +9,12 @@ import type {
   ActionResult,
   StatusResponse,
 } from '../../src/contract/types';
-import type { ActionApi, ActionRunResult, ActionStateResult } from '../../src/infrastructure/action-api';
+import type {
+  ActionApi,
+  ActionRunResult,
+  ActionStateResult,
+  ActionStatesCall,
+} from '../../src/infrastructure/action-api';
 
 export const NOTE: ActionDescription = {
   integration: 'test-actions',
@@ -61,6 +66,17 @@ export class FakeActionApi implements ActionApi {
   preview$: () => Promise<ActionPreviewAnswer> = () =>
     Promise.resolve({ title: 'Testtitel', lines: ['Zeile 1', 'Zeile 2'] });
   run$: () => Promise<ActionRunResult> = () => Promise.resolve({ ok: true, result: RESULT });
+
+  /** The requests for the states of several items (X-10), in the order asked. */
+  statesCalls: ActionStatesCall[] = [];
+  /** By default every asked item is available. */
+  states$: (call: ActionStatesCall) => Promise<Record<string, ActionStateResult>> = (call) =>
+    Promise.resolve(Object.fromEntries(call.items.map((item) => [item, { state: 'available' as const }])));
+
+  states(call: ActionStatesCall): Promise<Record<string, ActionStateResult>> {
+    this.statesCalls.push(call);
+    return this.states$(call);
+  }
 
   state(ref: ActionRef): Promise<ActionStateResult> {
     this.calls.push({ op: 'state', ref });

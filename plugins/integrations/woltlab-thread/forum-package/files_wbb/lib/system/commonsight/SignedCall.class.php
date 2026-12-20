@@ -66,6 +66,37 @@ final class SignedCall
         return $value;
     }
 
+    /**
+     * A list of 1 to $max texts, e.g. the keys of op `states` (X-WT-13).
+     *
+     * @return list<string>
+     */
+    public function strings(string $name, int $max): array
+    {
+        $values = $this->data[$name] ?? null;
+        if (!\is_array($values) || $values === [] || \count($values) > $max) {
+            throw new CallRefused(400, $name . ': 1 to ' . $max . ' entries');
+        }
+        foreach ($values as $value) {
+            if (!\is_string($value) || $value === '') {
+                throw new CallRefused(400, $name . ': texts only');
+            }
+        }
+
+        return \array_values(\array_unique($values));
+    }
+
+    /** Text that may be empty, e.g. the session of a visitor without one (X-WT-13). */
+    public function text(string $name): string
+    {
+        $value = $this->data[$name] ?? '';
+        if (!\is_string($value)) {
+            throw new CallRefused(400, $name . ' is not a text');
+        }
+
+        return $value;
+    }
+
     /** @return list<array{text: string, linkText: ?string, href: ?string}> */
     public function paragraphs(): array
     {
