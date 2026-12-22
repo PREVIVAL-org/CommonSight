@@ -3,7 +3,7 @@
     "layer": "itsecurity",
     "scope": "DE",
     "status": "ok",
-    "source": "BSI",
+    "source": "BSI · CERT.at · BACS",
     "sourceUrl": "https://www.bsi.bund.de/",
     "generatedAt": "2026-12-20T12:00:00Z",
     "updatedAt": "2026-12-18T12:40:46Z",

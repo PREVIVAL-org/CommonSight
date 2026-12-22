@@ -1,0 +1,62 @@
+{
+    "recordedAt": "2026-12-20T10:48:03Z",
+    "requests": [
+        {
+            "signature": "GET https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml",
+            "status": 200,
+            "headers": {
+                "contentType": "text/xml;charset=utf-8"
+            },
+            "file": "001.xml"
+        },
+        {
+            "signature": "GET https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315732-1032_bits.html",
+            "status": 200,
+            "headers": {
+                "contentType": "text/html;charset=utf-8"
+            },
+            "file": "002.xml"
+        },
+        {
+            "signature": "GET https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315601-1032_bits.html",
+            "status": 200,
+            "headers": {
+                "contentType": "text/html;charset=utf-8"
+            },
+            "file": "003.xml"
+        },
+        {
+            "signature": "GET https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315468-1032_bits.html",
+            "status": 200,
+            "headers": {
+                "contentType": "text/html;charset=utf-8"
+            },
+            "file": "004.xml"
+        },
+        {
+            "signature": "GET https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315340-1032_bits.html",
+            "status": 200,
+            "headers": {
+                "lastModified": "Sun, 20 Dec 2026 10:48:03 GMT",
+                "contentType": "text/html;charset=utf-8"
+            },
+            "file": "005.xml"
+        },
+        {
+            "signature": "GET https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-315204-1032_bits.html",
+            "status": 200,
+            "headers": {
+                "contentType": "text/html;charset=utf-8"
+            },
+            "file": "006.xml"
+        },
+        {
+            "signature": "GET https://www.bsi.bund.de/SharedDocs/Cybersicherheitswarnungen/DE/2026/2026-306960-1032_bits.html",
+            "status": 200,
+            "headers": {
+                "contentType": "text/html;charset=utf-8"
+            },
+            "file": "007.xml"
+        }
+    ]
+}

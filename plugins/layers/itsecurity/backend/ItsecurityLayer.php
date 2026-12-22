@@ -15,7 +15,10 @@ use CommonSight\Sdk\Layer\LayerSources;
 use CommonSight\Sdk\Layer\NewestFirstSorter;
 use CommonSight\Sdk\Layer\RecentItemFilter;
 
-/** The advisories of the last 30 days that concern private persons (Q-IT-12, Q-IT-13), newest first (Q-IT-07); no regions, an advisory has no location (Q-IT-02). */
+/**
+ * The advisories of the last 30 days that concern private persons (Q-IT-12, Q-IT-13), newest first (Q-IT-07); no regions,
+ * an advisory has no location (Q-IT-02). Every country gets the advisories of all authorities (Q-IT-18).
+ */
 final class ItsecurityLayer implements LayerPlugin
 {
     private const WINDOW_SEC = 30 * 86400;

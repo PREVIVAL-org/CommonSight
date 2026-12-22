@@ -1,0 +1,1540 @@
+{
+    "content": [
+        {
+            "basescore": 99,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-151681"
+            ],
+            "name": "WID-SEC-2026-5424",
+            "noPatch": false,
+            "productNames": [
+                "Red Hat Ansible Automation Platform"
+            ],
+            "published": "2026-12-18T12:50:46.908Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Red Hat Ansible Automation Platform: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+            "uuid": "6d4e4e16-10ad-4f82-922f-be5431831628"
+        },
+        {
+            "basescore": 70,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2026-155329"
+            ],
+            "name": "WID-SEC-2026-5423",
+            "noPatch": false,
+            "productNames": [
+                "Open Source NeoVIM"
+            ],
+            "published": "2026-12-18T12:45:47.425Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "NeoVIM: Schwachstelle ermöglicht Ausführen von beliebigem Programmcode mit Benutzerrechten",
+            "uuid": "d593098c-8ff3-4385-9f46-3f573650f97c"
+        },
+        {
+            "basescore": 61,
+            "classification": "mittel",
+            "cves": [],
+            "name": "WID-SEC-2026-5422",
+            "noPatch": false,
+            "productNames": [
+                "Open Source OpenTofu"
+            ],
+            "published": "2026-12-18T12:45:47.186Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "OpenTofu: Schwachstelle ermöglicht Offenlegung von Informationen",
+            "uuid": "894548ff-49e2-4961-abc8-4b0312a82e08"
+        },
+        {
+            "basescore": 99,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-155178",
+                "CVE-2026-155180",
+                "CVE-2026-155181",
+                "CVE-2026-155182",
+                "CVE-2026-155183"
+            ],
+            "name": "WID-SEC-2026-5421",
+            "noPatch": false,
+            "productNames": [
+                "DrayTek Vigor"
+            ],
+            "published": "2026-12-18T12:40:47.437Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "DrayTek Vigor: Mehrere Schwachstellen",
+            "uuid": "d2aa6a0d-ed39-4e63-bd74-e5f4d7a30098"
+        },
+        {
+            "basescore": 53,
+            "classification": "mittel",
+            "cves": [],
+            "name": "WID-SEC-2026-5420",
+            "noPatch": false,
+            "productNames": [
+                "Open Source Element Web"
+            ],
+            "published": "2026-12-18T12:40:47.273Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Element Web: Mehrere Schwachstellen",
+            "uuid": "6041cf77-1325-4917-9010-af4d6dc40d06"
+        },
+        {
+            "basescore": 65,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2026-106635"
+            ],
+            "name": "WID-SEC-2026-5419",
+            "noPatch": false,
+            "productNames": [
+                "Hitachi Virtual Storage Platform"
+            ],
+            "published": "2026-12-18T12:40:47.092Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Hitachi Virtual Storage Platform One SDS Block: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+            "uuid": "cd20be33-adad-401e-b5ce-9a5a33ba8d74"
+        },
+        {
+            "basescore": 91,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-128988",
+                "CVE-2026-150185",
+                "CVE-2026-150387",
+                "CVE-2026-150630",
+                "CVE-2026-150690",
+                "CVE-2026-150691",
+                "CVE-2026-150728",
+                "CVE-2026-150739",
+                "CVE-2026-151055",
+                "CVE-2026-151056",
+                "CVE-2026-151070",
+                "CVE-2026-151083",
+                "CVE-2026-151112",
+                "CVE-2026-151113"
+            ],
+            "name": "WID-SEC-2026-5384",
+            "noPatch": false,
+            "productNames": [
+                "Debian Linux",
+                "Red Hat Enterprise Linux",
+                "RESF Rocky Linux",
+                "Zend ZendPHP",
+                "Open Source PHP"
+            ],
+            "published": "2026-12-18T12:35:47.571Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "PHP: Mehrere Schwachstellen",
+            "uuid": "88d72c5f-09e5-4149-ab44-735bd083d69a"
+        },
+        {
+            "basescore": 31,
+            "classification": "niedrig",
+            "cves": [
+                "CVE-2024-8928"
+            ],
+            "name": "WID-SEC-2024-3116",
+            "noPatch": false,
+            "productNames": [
+                "NetApp ONTAP",
+                "Debian Linux",
+                "Red Hat Enterprise Linux",
+                "Fedora Linux",
+                "Open Source PHP",
+                "RESF Rocky Linux",
+                "Zend ZendPHP"
+            ],
+            "published": "2026-12-18T12:35:47.267Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "PHP: Schwachstelle ermöglicht Manipulation von Dateien",
+            "uuid": "fe558467-66a8-4ab8-b193-32629fb68867"
+        },
+        {
+            "basescore": 55,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2026-154491",
+                "CVE-2026-155334"
+            ],
+            "name": "WID-SEC-2026-5418",
+            "noPatch": false,
+            "productNames": [
+                "Open Source vim"
+            ],
+            "published": "2026-12-18T12:35:46.914Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "vim: Mehrere Schwachstellen",
+            "uuid": "dd3eaeca-c1de-4af7-a67d-a248223a9318"
+        },
+        {
+            "basescore": 65,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2026-155371",
+                "CVE-2026-155372"
+            ],
+            "name": "WID-SEC-2026-5417",
+            "noPatch": false,
+            "productNames": [
+                "Open Source SuiteCRM"
+            ],
+            "published": "2026-12-18T12:25:47.432Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "SuiteCRM: Mehrere Schwachstellen ermöglichen Offenlegung von Informationen",
+            "uuid": "7d118c74-43a4-41f0-a053-e75658261c00"
+        },
+        {
+            "basescore": 87,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-105928",
+                "CVE-2026-128985",
+                "CVE-2026-144855",
+                "CVE-2026-77024"
+            ],
+            "name": "WID-SEC-2026-5416",
+            "noPatch": false,
+            "productNames": [
+                "Checkmk Checkmk"
+            ],
+            "published": "2026-12-18T12:25:47.295Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Checkmk: Mehrere Schwachstellen",
+            "uuid": "c454c7f8-02d2-442e-ae05-8b564687d4af"
+        },
+        {
+            "basescore": 75,
+            "classification": "mittel",
+            "cves": [],
+            "name": "WID-SEC-2026-5415",
+            "noPatch": false,
+            "productNames": [
+                "Open Source Traefik"
+            ],
+            "published": "2026-12-18T12:25:47.123Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Traefik: Mehrere Schwachstellen",
+            "uuid": "9ec06d81-f896-4008-b7ac-19f415dd5293"
+        },
+        {
+            "basescore": 99,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-55761"
+            ],
+            "name": "WID-SEC-2026-5414",
+            "noPatch": false,
+            "productNames": [
+                "Open Source Portainer"
+            ],
+            "published": "2026-12-18T12:25:46.850Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Portainer: Mehrere Schwachstellen",
+            "uuid": "69ee7aa9-cf37-4f92-b96f-f83fa2fa3cc9"
+        },
+        {
+            "basescore": 98,
+            "classification": "kritisch",
+            "cves": [
+                "CVE-2026-129922",
+                "CVE-2026-133518",
+                "CVE-2026-138442"
+            ],
+            "name": "WID-SEC-2026-5413",
+            "noPatch": false,
+            "productNames": [
+                "ServiceNow AI Platform"
+            ],
+            "published": "2026-12-18T12:20:47.231Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "ServiceNow AI Platform: Mehrere Schwachstellen",
+            "uuid": "1eec4e7a-542b-4061-ab55-b6acaed77716"
+        },
+        {
+            "basescore": 73,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2026-123883",
+                "CVE-2026-123887",
+                "CVE-2026-123889",
+                "CVE-2026-123896",
+                "CVE-2026-123897",
+                "CVE-2026-123901",
+                "CVE-2026-59402",
+                "CVE-2026-59421",
+                "CVE-2026-59423",
+                "CVE-2026-59447",
+                "CVE-2026-59448",
+                "CVE-2026-59451",
+                "CVE-2026-59453",
+                "CVE-2026-59458",
+                "CVE-2026-59459",
+                "CVE-2026-59461",
+                "CVE-2026-59463",
+                "CVE-2026-59464",
+                "CVE-2026-59465",
+                "CVE-2026-59466",
+                "CVE-2026-59467",
+                "CVE-2026-59480",
+                "CVE-2026-59482",
+                "CVE-2026-59486",
+                "CVE-2026-59487"
+            ],
+            "name": "WID-SEC-2026-5412",
+            "noPatch": false,
+            "productNames": [
+                "VMware Tanzu Spring Cloud",
+                "VMware Tanzu Spring Boot",
+                "VMware Tanzu Spring Framework",
+                "VMware Tanzu Spring Security"
+            ],
+            "published": "2026-12-18T12:20:47.091Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "VMware Tanzu Spring Cloud, Boot, Framework, Security: Mehrere Schwachstellen",
+            "uuid": "c49fcbca-a8b4-4045-8d54-f890068a1dc9"
+        },
+        {
+            "basescore": 100,
+            "classification": "kritisch",
+            "cves": [
+                "CVE-2026-133146"
+            ],
+            "name": "WID-SEC-2026-5411",
+            "noPatch": false,
+            "productNames": [],
+            "published": "2026-12-18T12:20:46.802Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "PingIdentity PingAM: Schwachstelle ermöglicht Privilegieneskalation",
+            "uuid": "6f205de7-837a-4151-9263-ab4654ccb580"
+        },
+        {
+            "basescore": 98,
+            "classification": "kritisch",
+            "cves": [
+                "CVE-2026-152654"
+            ],
+            "name": "WID-SEC-2026-5410",
+            "noPatch": false,
+            "productNames": [
+                "SonicWall SMA"
+            ],
+            "published": "2026-12-18T12:15:47.335Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "SonicWall SMA: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+            "uuid": "86f16f5c-f0d0-43bb-93c3-b64ee4035f49"
+        },
+        {
+            "basescore": 75,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2026-155439",
+                "CVE-2026-155440"
+            ],
+            "name": "WID-SEC-2026-5409",
+            "noPatch": false,
+            "productNames": [
+                "HAProxy HAProxy"
+            ],
+            "published": "2026-12-18T12:15:47.178Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "HAProxy: Mehrere Schwachstellen ermöglichen Denial of Service",
+            "uuid": "063a721b-6d7d-40ba-b351-6c34e237caa4"
+        },
+        {
+            "basescore": 99,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-144836",
+                "CVE-2026-144837",
+                "CVE-2026-144838"
+            ],
+            "name": "WID-SEC-2026-5408",
+            "noPatch": false,
+            "productNames": [
+                "Open Source Fleet"
+            ],
+            "published": "2026-12-18T12:15:46.915Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Fleet: Mehrere Schwachstellen",
+            "uuid": "c44e8e4f-8448-4f85-a9b3-20b272c32b78"
+        },
+        {
+            "basescore": 73,
+            "classification": "mittel",
+            "cves": [],
+            "name": "WID-SEC-2026-5407",
+            "noPatch": false,
+            "productNames": [
+                "Mattermost Mattermost"
+            ],
+            "published": "2026-12-18T12:10:46.909Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Mattermost: Mehrere Schwachstellen ermöglichen nicht spezifizierten Angriff",
+            "uuid": "be26cdef-92e6-4fa4-9db3-7fe8cce849e2"
+        },
+        {
+            "basescore": 47,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2026-154863"
+            ],
+            "name": "WID-SEC-2026-5406",
+            "noPatch": false,
+            "productNames": [
+                "Open Source Wazuh"
+            ],
+            "published": "2026-12-18T12:05:46.624Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Wazuh: Schwachstelle ermöglicht Manipulation von Daten",
+            "uuid": "1f209d71-e140-410c-8ce0-1d1db95d6722"
+        },
+        {
+            "basescore": 98,
+            "classification": "kritisch",
+            "cves": [
+                "CVE-2026-154961",
+                "CVE-2026-154997"
+            ],
+            "name": "WID-SEC-2026-5405",
+            "noPatch": false,
+            "productNames": [
+                "Open Source xwiki"
+            ],
+            "published": "2026-12-18T12:00:47.337Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "xwiki: Mehrere Schwachstellen ermöglichen Codeausführung",
+            "uuid": "74a23be3-de3c-4c79-a337-57380e922cf3"
+        },
+        {
+            "basescore": 75,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2026-150117"
+            ],
+            "name": "WID-SEC-2026-5404",
+            "noPatch": false,
+            "productNames": [
+                "Sonatype Nexus Repository Manager"
+            ],
+            "published": "2026-12-18T12:00:47.180Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Sonatype Nexus Repository Manager: Schwachstelle ermöglicht Offenlegung von Informationen",
+            "uuid": "262997fb-81bc-410d-abe9-5fa15fc0d975"
+        },
+        {
+            "basescore": 99,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-154864"
+            ],
+            "name": "WID-SEC-2026-5403",
+            "noPatch": false,
+            "productNames": [
+                "Open Source LiteLLM"
+            ],
+            "published": "2026-12-18T12:00:46.882Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "LiteLLM: Mehrere Schwachstellen",
+            "uuid": "23a4cd1b-2506-4bb0-99c0-2e52b3ee6af8"
+        },
+        {
+            "basescore": 65,
+            "classification": "mittel",
+            "cves": [],
+            "name": "WID-SEC-2026-5402",
+            "noPatch": false,
+            "productNames": [
+                "Open Source OpenBao"
+            ],
+            "published": "2026-12-18T11:55:46.642Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "OpenBao: Mehrere Schwachstellen",
+            "uuid": "19c63dc1-f717-4856-afcc-4a3f78cfa456"
+        },
+        {
+            "basescore": 93,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-109489",
+                "CVE-2026-116716",
+                "CVE-2026-122186",
+                "CVE-2026-124115",
+                "CVE-2026-124132",
+                "CVE-2026-125457",
+                "CVE-2026-136560",
+                "CVE-2026-139928"
+            ],
+            "name": "WID-SEC-2026-5401",
+            "noPatch": false,
+            "productNames": [
+                "Microsoft Exchange",
+                "Microsoft Dynamics 365",
+                "Microsoft Dataverse",
+                "Microsoft 365 Copilot",
+                "Microsoft Azure",
+                "Microsoft Entra"
+            ],
+            "published": "2026-12-18T11:50:47.515Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Microsoft Clouddienste: Mehrere Schwachstellen",
+            "uuid": "e176d71d-ef44-4d17-97aa-cbbd5e223ffa"
+        },
+        {
+            "basescore": 100,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-115939",
+                "CVE-2026-115944",
+                "CVE-2026-116373",
+                "CVE-2026-117480",
+                "CVE-2026-117481",
+                "CVE-2026-117482",
+                "CVE-2026-117483",
+                "CVE-2026-117484",
+                "CVE-2026-118362",
+                "CVE-2026-118416",
+                "CVE-2026-118473",
+                "CVE-2026-118980",
+                "CVE-2026-119454",
+                "CVE-2026-119455",
+                "CVE-2026-119456",
+                "CVE-2026-119464",
+                "CVE-2026-120137",
+                "CVE-2026-120181",
+                "CVE-2026-120182",
+                "CVE-2026-120183",
+                "CVE-2026-120193",
+                "CVE-2026-120392",
+                "CVE-2026-120393",
+                "CVE-2026-120395",
+                "CVE-2026-120396",
+                "CVE-2026-133485",
+                "CVE-2026-133506",
+                "CVE-2026-133529",
+                "CVE-2026-133550",
+                "CVE-2026-133962",
+                "CVE-2026-134621",
+                "CVE-2026-134653",
+                "CVE-2026-134723",
+                "CVE-2026-134724",
+                "CVE-2026-134726",
+                "CVE-2026-134736",
+                "CVE-2026-134737",
+                "CVE-2026-134738",
+                "CVE-2026-134926",
+                "CVE-2026-137282",
+                "CVE-2026-137332",
+                "CVE-2026-137712",
+                "CVE-2026-137808",
+                "CVE-2026-138116",
+                "CVE-2026-138228",
+                "CVE-2026-138233",
+                "CVE-2026-138234",
+                "CVE-2026-138260",
+                "CVE-2026-138548",
+                "CVE-2026-138587",
+                "CVE-2026-138601",
+                "CVE-2026-138680",
+                "CVE-2026-140344",
+                "CVE-2026-140458",
+                "CVE-2026-141153",
+                "CVE-2026-145765",
+                "CVE-2026-145774",
+                "CVE-2026-150048",
+                "CVE-2026-92866",
+                "CVE-2026-92875"
+            ],
+            "name": "WID-SEC-2026-5400",
+            "noPatch": false,
+            "productNames": [
+                "Apache SpamAssassin"
+            ],
+            "published": "2026-12-18T11:50:47.320Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Apache SpamAssassin: Mehrere Schwachstellen",
+            "uuid": "62708928-d5b0-43ef-b7b4-21b2125ad947"
+        },
+        {
+            "basescore": 96,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-155242",
+                "CVE-2026-155243",
+                "CVE-2026-155244",
+                "CVE-2026-155245",
+                "CVE-2026-155246",
+                "CVE-2026-155247",
+                "CVE-2026-155248",
+                "CVE-2026-155249",
+                "CVE-2026-155250",
+                "CVE-2026-155251",
+                "CVE-2026-155252",
+                "CVE-2026-155253",
+                "CVE-2026-155254",
+                "CVE-2026-155255",
+                "CVE-2026-155256",
+                "CVE-2026-155257"
+            ],
+            "name": "WID-SEC-2026-5399",
+            "noPatch": false,
+            "productNames": [
+                "Google Chrome"
+            ],
+            "published": "2026-12-18T11:50:47.185Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Google Chrome: Mehrere Schwachstellen",
+            "uuid": "19fc3452-8b6b-48c0-9f3e-c093ad0a6da8"
+        },
+        {
+            "basescore": 70,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2026-155025"
+            ],
+            "name": "WID-SEC-2026-5398",
+            "noPatch": false,
+            "productNames": [
+                "Open Source sudo"
+            ],
+            "published": "2026-12-18T11:50:46.901Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "sudo: Schwachstelle ermöglicht Manipulation von Daten und Denial of Service",
+            "uuid": "cae82cc3-acdd-4c8b-ae5d-e28c67433b39"
+        },
+        {
+            "basescore": 91,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2019-20445",
+                "CVE-2025-0736",
+                "CVE-2025-67735",
+                "CVE-2026-114938",
+                "CVE-2026-115690",
+                "CVE-2026-119078",
+                "CVE-2026-124077",
+                "CVE-2026-142440",
+                "CVE-2026-142441",
+                "CVE-2026-142442",
+                "CVE-2026-142443",
+                "CVE-2026-142444",
+                "CVE-2026-142446",
+                "CVE-2026-142450",
+                "CVE-2026-142451",
+                "CVE-2026-142452",
+                "CVE-2026-142453",
+                "CVE-2026-17508",
+                "CVE-2026-40999",
+                "CVE-2026-59273",
+                "CVE-2026-59329",
+                "CVE-2026-59349",
+                "CVE-2026-59350",
+                "CVE-2026-59351",
+                "CVE-2026-59352",
+                "CVE-2026-59353",
+                "CVE-2026-59370",
+                "CVE-2026-59371",
+                "CVE-2026-59379",
+                "CVE-2026-59410",
+                "CVE-2026-59412",
+                "CVE-2026-92877",
+                "CVE-2026-93879",
+                "CVE-2026-97873"
+            ],
+            "name": "WID-SEC-2026-5397",
+            "noPatch": false,
+            "productNames": [
+                "IBM Operational Decision Manager"
+            ],
+            "published": "2026-12-18T11:45:47.753Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "IBM Operational Decision Manager: Mehrere Schwachstellen",
+            "uuid": "ec78edfe-427e-47c7-91f5-e2277b2836bd"
+        },
+        {
+            "basescore": 83,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-145753"
+            ],
+            "name": "WID-SEC-2026-5396",
+            "noPatch": false,
+            "productNames": [
+                "Pexip Infinity"
+            ],
+            "published": "2026-12-18T11:45:47.496Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Pexip Infinity: Schwachstelle ermöglicht Codeausführung",
+            "uuid": "34b70f89-bec4-4c4b-845c-5b8666d87d4e"
+        },
+        {
+            "basescore": 100,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-150522",
+                "CVE-2026-150523",
+                "CVE-2026-150524",
+                "CVE-2026-150525",
+                "CVE-2026-150526",
+                "CVE-2026-150527",
+                "CVE-2026-150528",
+                "CVE-2026-150529",
+                "CVE-2026-150530",
+                "CVE-2026-150531",
+                "CVE-2026-150532",
+                "CVE-2026-150533",
+                "CVE-2026-150534",
+                "CVE-2026-150535",
+                "CVE-2026-150536",
+                "CVE-2026-150537",
+                "CVE-2026-150538",
+                "CVE-2026-150539",
+                "CVE-2026-150540",
+                "CVE-2026-150541",
+                "CVE-2026-150542",
+                "CVE-2026-150543",
+                "CVE-2026-150544",
+                "CVE-2026-150545",
+                "CVE-2026-150546",
+                "CVE-2026-150547",
+                "CVE-2026-150548",
+                "CVE-2026-150549",
+                "CVE-2026-150550",
+                "CVE-2026-150551",
+                "CVE-2026-150577",
+                "CVE-2026-150578",
+                "CVE-2026-150579",
+                "CVE-2026-150580",
+                "CVE-2026-150581",
+                "CVE-2026-150582",
+                "CVE-2026-150583",
+                "CVE-2026-63715",
+                "CVE-2026-63717"
+            ],
+            "name": "WID-SEC-2026-5395",
+            "noPatch": false,
+            "productNames": [
+                "Apache Traffic Server"
+            ],
+            "published": "2026-12-18T11:45:47.143Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Apache Traffic Server: Mehrere Schwachstellen",
+            "uuid": "28aada01-1ee9-4ea3-bb70-3a174dda40d7"
+        },
+        {
+            "basescore": 81,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-148715"
+            ],
+            "name": "WID-SEC-2026-5394",
+            "noPatch": false,
+            "productNames": [
+                "Apache Camel"
+            ],
+            "published": "2026-12-18T11:45:46.876Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Apache Camel: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+            "uuid": "8ea3a4c0-4bf6-4141-8b9e-d80e884af27b"
+        },
+        {
+            "basescore": 91,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-137661"
+            ],
+            "name": "WID-SEC-2026-5331",
+            "noPatch": false,
+            "productNames": [
+                "IBM WebSphere Application Server",
+                "IBM Business Automation Workflow"
+            ],
+            "published": "2026-12-18T11:40:48.323Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "IBM WebSphere Application Server: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+            "uuid": "7081056d-8dc0-4b2a-aa64-083c245934f0"
+        },
+        {
+            "basescore": 87,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-136658",
+                "CVE-2026-148670",
+                "CVE-2026-85108",
+                "CVE-2026-85111",
+                "CVE-2026-92877"
+            ],
+            "name": "WID-SEC-2026-5332",
+            "noPatch": false,
+            "productNames": [
+                "IBM WebSphere Application Server Liberty",
+                "IBM Business Automation Workflow"
+            ],
+            "published": "2026-12-18T11:40:48.138Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "IBM WebSphere Application Server Liberty: Mehrere Schwachstellen",
+            "uuid": "79b04a58-be5e-4df3-bebe-ec928f0c5310"
+        },
+        {
+            "basescore": 88,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-127059",
+                "CVE-2026-127062",
+                "CVE-2026-128863",
+                "CVE-2026-128873",
+                "CVE-2026-129790",
+                "CVE-2026-129791",
+                "CVE-2026-131649",
+                "CVE-2026-132158",
+                "CVE-2026-132159",
+                "CVE-2026-132160",
+                "CVE-2026-132161",
+                "CVE-2026-132162",
+                "CVE-2026-132163",
+                "CVE-2026-132164",
+                "CVE-2026-132167",
+                "CVE-2026-132168",
+                "CVE-2026-132169",
+                "CVE-2026-132170",
+                "CVE-2026-132171",
+                "CVE-2026-132173",
+                "CVE-2026-132174",
+                "CVE-2026-132175",
+                "CVE-2026-132176",
+                "CVE-2026-132178",
+                "CVE-2026-132193",
+                "CVE-2026-132195",
+                "CVE-2026-133425",
+                "CVE-2026-134532",
+                "CVE-2026-136208",
+                "CVE-2026-136659"
+            ],
+            "name": "WID-SEC-2026-5393",
+            "noPatch": false,
+            "productNames": [
+                "IBM Langflow Desktop"
+            ],
+            "published": "2026-12-18T11:40:47.977Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "IBM Langflow Desktop: Mehrere Schwachstellen",
+            "uuid": "deccc9c9-493a-4fb1-9bf7-49fb265af11f"
+        },
+        {
+            "basescore": 65,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2026-135698"
+            ],
+            "name": "WID-SEC-2026-5392",
+            "noPatch": false,
+            "productNames": [
+                "Octopus Deploy Octopus Deploy"
+            ],
+            "published": "2026-12-18T11:40:47.768Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Octopus Deploy: Schwachstelle ermöglicht Offenlegung von Informationen",
+            "uuid": "2d144b3f-05dc-4808-a704-c27944d763f2"
+        },
+        {
+            "basescore": 98,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-143945"
+            ],
+            "name": "WID-SEC-2026-5391",
+            "noPatch": false,
+            "productNames": [
+                "Open Source Node.js"
+            ],
+            "published": "2026-12-18T11:40:47.471Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Node.js: Schwachstelle ermöglicht Codeausführung",
+            "uuid": "d770d016-ec27-49ba-a470-13b8bf19a9f5"
+        },
+        {
+            "basescore": 93,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-149556",
+                "CVE-2026-149557",
+                "CVE-2026-149558",
+                "CVE-2026-149559",
+                "CVE-2026-149560",
+                "CVE-2026-149561",
+                "CVE-2026-149562",
+                "CVE-2026-149563",
+                "CVE-2026-149564",
+                "CVE-2026-149565",
+                "CVE-2026-149566",
+                "CVE-2026-149567",
+                "CVE-2026-149568"
+            ],
+            "name": "WID-SEC-2026-5390",
+            "noPatch": false,
+            "productNames": [
+                "VMware Cloud Foundation"
+            ],
+            "published": "2026-12-18T11:40:47.223Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "VMware Cloud Foundation: Mehrere Schwachstellen",
+            "uuid": "ac429d2d-fc26-41db-836b-97e511f7a162"
+        },
+        {
+            "basescore": 43,
+            "classification": "niedrig",
+            "cves": [
+                "CVE-2026-152151"
+            ],
+            "name": "WID-SEC-2026-5389",
+            "noPatch": false,
+            "productNames": [
+                "Red Hat Enterprise Linux"
+            ],
+            "published": "2026-12-18T11:40:46.918Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Red Hat Developer Hub: Schwachstelle ermöglicht Umgehen von Sicherheitsvorkehrungen",
+            "uuid": "2b980c1a-2f12-4e9b-b7d6-4915844ebc4d"
+        },
+        {
+            "basescore": 53,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2026-154269",
+                "CVE-2026-154271",
+                "CVE-2026-154272",
+                "CVE-2026-154273",
+                "CVE-2026-154274",
+                "CVE-2026-154275",
+                "CVE-2026-154276"
+            ],
+            "name": "WID-SEC-2026-5360",
+            "noPatch": false,
+            "productNames": [
+                "Open Source Drupal"
+            ],
+            "published": "2026-12-18T11:15:46.883Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "Drupal: Mehrere Schwachstellen ermöglichen Offenlegung von Informationen",
+            "uuid": "c4070939-1c6d-49ff-8689-acbf5a2dd73a"
+        },
+        {
+            "basescore": 56,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2025-14505"
+            ],
+            "name": "WID-SEC-2026-5388",
+            "noPatch": true,
+            "productNames": [
+                "NetApp ActiveIQ Unified Manager"
+            ],
+            "published": "2026-12-18T11:05:47.457Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "NetApp ActiveIQ Unified Manager: Schwachstelle ermöglicht Offenlegung von Informationen",
+            "uuid": "53439609-7193-46a7-89f4-53830bd95ff6"
+        },
+        {
+            "basescore": 55,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2023-6228"
+            ],
+            "name": "WID-SEC-2023-3169",
+            "noPatch": false,
+            "productNames": [
+                "Red Hat Enterprise Linux",
+                "Fedora Linux",
+                "Ubuntu Linux",
+                "Oracle Linux",
+                "Open Source libTIFF",
+                "RESF Rocky Linux"
+            ],
+            "published": "2026-12-18T11:05:47.260Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "libTIFF: Schwachstelle ermöglicht Denial of Service",
+            "uuid": "a636e50d-2992-4125-81c3-17a680f6cfa2"
+        },
+        {
+            "basescore": 42,
+            "classification": "niedrig",
+            "cves": [
+                "CVE-2025-38676"
+            ],
+            "name": "WID-SEC-2025-1914",
+            "noPatch": false,
+            "productNames": [
+                "Debian Linux",
+                "Ubuntu Linux",
+                "SUSE Linux",
+                "Oracle Linux",
+                "SUSE openSUSE",
+                "Open Source Linux Kernel",
+                "Dell Secure Connect Gateway"
+            ],
+            "published": "2026-12-18T11:05:46.964Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "Linux Kernel: Schwachstelle ermöglicht Codeausführung",
+            "uuid": "8f4538c6-43ca-4fe7-a23d-c0e86502a33f"
+        },
+        {
+            "basescore": 54,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2026-153381",
+                "CVE-2026-153382",
+                "CVE-2026-153383",
+                "CVE-2026-153384",
+                "CVE-2026-153385"
+            ],
+            "name": "WID-SEC-2026-5381",
+            "noPatch": false,
+            "productNames": [
+                "Octopus Deploy Octopus Deploy"
+            ],
+            "published": "2026-12-18T11:01:29.342Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "Octopus Deploy: Mehrere Schwachstellen ermöglichen Erlangen von Benutzerrechten",
+            "uuid": "ade59d66-7543-4b2a-b031-974a731312e9"
+        },
+        {
+            "basescore": 75,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2026-33814",
+                "CVE-2026-84503"
+            ],
+            "name": "WID-SEC-2026-5273",
+            "noPatch": false,
+            "productNames": [
+                "Red Hat OpenShift"
+            ],
+            "published": "2026-12-18T11:01:28.859Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "Red Hat OpenShift Container Platform: Mehrere Schwachstellen",
+            "uuid": "05c815f7-de1a-4ac1-bb86-17ba44bac481"
+        },
+        {
+            "basescore": 88,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-124275",
+                "CVE-2026-126533"
+            ],
+            "name": "WID-SEC-2026-5127",
+            "noPatch": false,
+            "productNames": [
+                "VMware Cloud Foundation",
+                "Red Hat Enterprise Linux",
+                "Open Source Kubernetes",
+                "Red Hat OpenShift",
+                "VMware vSphere",
+                "Google Cloud Platform"
+            ],
+            "published": "2026-12-18T11:01:28.429Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "Kubernetes: Mehrere Schwachstellen",
+            "uuid": "74fd88f4-ae09-431a-ac0d-e2e1f7a3080f"
+        },
+        {
+            "basescore": 98,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-107928",
+                "CVE-2026-107929",
+                "CVE-2026-86409",
+                "CVE-2026-86411",
+                "CVE-2026-86412",
+                "CVE-2026-86413",
+                "CVE-2026-86414",
+                "CVE-2026-86415",
+                "CVE-2026-87861",
+                "CVE-2026-87862",
+                "CVE-2026-87863",
+                "CVE-2026-87864",
+                "CVE-2026-87865",
+                "CVE-2026-87866",
+                "CVE-2026-92386",
+                "CVE-2026-92387",
+                "CVE-2026-92388",
+                "CVE-2026-92389",
+                "CVE-2026-92390",
+                "CVE-2026-92391",
+                "CVE-2026-92392",
+                "CVE-2026-94265",
+                "CVE-2026-94266"
+            ],
+            "name": "WID-SEC-2026-3904",
+            "noPatch": false,
+            "productNames": [
+                "IBM AIX",
+                "Amazon Linux 2",
+                "Red Hat Enterprise Linux",
+                "Fedora Linux",
+                "Gentoo Linux",
+                "RESF Rocky Linux",
+                "SUSE Linux",
+                "SUSE openSUSE",
+                "Ubuntu Linux",
+                "Oracle Linux",
+                "Open Source cURL",
+                "Meinberg LANTIME"
+            ],
+            "published": "2026-12-18T11:01:27.899Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "cURL: Mehrere Schwachstellen",
+            "uuid": "3fc01284-1173-403f-842d-f4557e1a2ebd"
+        },
+        {
+            "basescore": 88,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-100236",
+                "CVE-2026-86561",
+                "CVE-2026-86562",
+                "CVE-2026-86563",
+                "CVE-2026-86565",
+                "CVE-2026-86566",
+                "CVE-2026-86567",
+                "CVE-2026-86845",
+                "CVE-2026-86846",
+                "CVE-2026-86847",
+                "CVE-2026-86848",
+                "CVE-2026-86849",
+                "CVE-2026-86856",
+                "CVE-2026-93683",
+                "CVE-2025-71436",
+                "CVE-2026-114605"
+            ],
+            "name": "WID-SEC-2026-4305",
+            "noPatch": false,
+            "productNames": [
+                "Debian Linux",
+                "Red Hat Enterprise Linux",
+                "Red Hat OpenShift",
+                "IBM Business Automation Workflow",
+                "RESF Rocky Linux",
+                "SUSE Linux",
+                "SUSE openSUSE",
+                "Ubuntu Linux",
+                "Oracle Linux"
+            ],
+            "published": "2026-12-18T11:00:52.779Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "Red Hat Enterprise Linux (dpdk, raptor2, dnspython): Mehrere Schwachstellen",
+            "uuid": "9ad05baa-34bf-4356-b3fa-3f4faa7343e6"
+        },
+        {
+            "basescore": 77,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2026-34881",
+                "CVE-2026-42997"
+            ],
+            "name": "WID-SEC-2026-2365",
+            "noPatch": false,
+            "productNames": [
+                "Red Hat Enterprise Linux",
+                "Red Hat OpenShift"
+            ],
+            "published": "2026-12-18T11:00:52.519Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "Red Hat OpenShift (OpenStack Services): Mehrere Schwachstellen ermöglichen Offenlegung von Informationen",
+            "uuid": "e0b89b36-ea8a-499c-bbd6-39f1cdb76a50"
+        },
+        {
+            "basescore": 73,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2026-56857",
+                "CVE-2026-56866",
+                "CVE-2026-78659",
+                "CVE-2026-78660",
+                "CVE-2026-78663",
+                "CVE-2026-78667",
+                "CVE-2026-78669",
+                "CVE-2026-94439",
+                "CVE-2026-94440",
+                "CVE-2026-94444",
+                "CVE-2026-94447",
+                "CVE-2026-94448",
+                "CVE-2026-97030",
+                "CVE-2026-97031",
+                "CVE-2026-97032"
+            ],
+            "name": "WID-SEC-2026-3841",
+            "noPatch": false,
+            "productNames": [
+                "Red Hat OpenShift GitOps",
+                "Amazon Linux 2",
+                "Red Hat Enterprise Linux",
+                "Fedora Linux",
+                "Red Hat OpenStack",
+                "Red Hat OpenShift",
+                "Microsoft Azure Linux",
+                "IBM Business Automation Workflow",
+                "RESF Rocky Linux",
+                "SUSE Linux",
+                "SUSE openSUSE",
+                "Oracle Linux",
+                "Zabbix Zabbix",
+                "Golang Go",
+                "IBM App Connect Enterprise",
+                "Splunk Splunk Enterprise"
+            ],
+            "published": "2026-12-18T11:00:52.303Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "Golang Go: Mehrere Schwachstellen",
+            "uuid": "ba66df9e-70a3-406e-b59a-441ae3bb3b6e"
+        },
+        {
+            "basescore": 65,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2026-35469"
+            ],
+            "name": "WID-SEC-2026-1950",
+            "noPatch": false,
+            "productNames": [
+                "Red Hat Enterprise Linux",
+                "Fedora Linux",
+                "SUSE Linux",
+                "Red Hat OpenShift"
+            ],
+            "published": "2026-12-18T11:00:51.967Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "Red Hat OpenShift Container Platform (kubelet, cri-o, kube-apiserver): Schwachstelle ermöglicht Denial of Service",
+            "uuid": "bcf29be0-a2ac-4a06-9798-dae16b76e541"
+        },
+        {
+            "basescore": 88,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-109832",
+                "CVE-2026-96541",
+                "CVE-2026-102554",
+                "CVE-2026-69184",
+                "CVE-2026-69186",
+                "CVE-2026-116591",
+                "CVE-2026-119777",
+                "CVE-2026-125704",
+                "CVE-2026-119528",
+                "CVE-2026-108094",
+                "CVE-2026-125712",
+                "CVE-2026-120641",
+                "CVE-2026-120642",
+                "CVE-2026-120650",
+                "CVE-2026-6554",
+                "CVE-2026-91150",
+                "CVE-2026-91151"
+            ],
+            "name": "WID-SEC-2026-4542",
+            "noPatch": false,
+            "productNames": [
+                "Amazon Linux 2",
+                "Red Hat Enterprise Linux",
+                "IBM FileNet Content Manager",
+                "Red Hat OpenShift",
+                "Red Hat JBoss A-MQ",
+                "IBM Business Automation Workflow",
+                "RESF Rocky Linux",
+                "SUSE Linux",
+                "Ubuntu Linux",
+                "Oracle Linux",
+                "IBM DB2",
+                "Red Hat Quay",
+                "Ubiquiti UniFi"
+            ],
+            "published": "2026-12-18T11:00:51.541Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "Red Hat Enterprise Linux: Mehrere Schwachstellen",
+            "uuid": "c80371f4-9cdb-4349-924f-cd5bf19d4c8e"
+        },
+        {
+            "basescore": 75,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2025-47906",
+                "CVE-2025-47907"
+            ],
+            "name": "WID-SEC-2025-1740",
+            "noPatch": false,
+            "productNames": [
+                "Amazon Linux 2",
+                "Red Hat Enterprise Linux",
+                "Fedora Linux",
+                "SUSE Linux",
+                "Oracle Linux",
+                "SUSE openSUSE",
+                "RESF Rocky Linux",
+                "IBM App Connect Enterprise",
+                "IBM MQ",
+                "Red Hat OpenShift",
+                "Golang Go",
+                "Splunk Splunk Enterprise",
+                "Dell NetWorker",
+                "F5 BIG-IP",
+                "Dell integrated Dell Remote Access Controller",
+                "F5 F5OS"
+            ],
+            "published": "2026-12-18T11:00:49.830Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "Golang Go: Mehrere Schwachstellen ermöglichen Manipulation von Dateien",
+            "uuid": "4a55e859-ff98-4ee2-b792-aadc046af797"
+        },
+        {
+            "basescore": 75,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2026-25680",
+                "CVE-2026-25681",
+                "CVE-2026-27136",
+                "CVE-2026-39821",
+                "CVE-2026-42502",
+                "CVE-2026-42506",
+                "CVE-2026-33809",
+                "CVE-2026-42500",
+                "CVE-2026-39827",
+                "CVE-2026-39828",
+                "CVE-2026-39829",
+                "CVE-2026-39830",
+                "CVE-2026-39831",
+                "CVE-2026-39832",
+                "CVE-2026-39833",
+                "CVE-2026-39834",
+                "CVE-2026-39835",
+                "CVE-2026-42508",
+                "CVE-2026-46595",
+                "CVE-2026-46597",
+                "CVE-2026-46598"
+            ],
+            "name": "WID-SEC-2026-1653",
+            "noPatch": false,
+            "productNames": [
+                "Amazon Linux 2",
+                "Red Hat Enterprise Linux",
+                "Fedora Linux",
+                "Ubuntu Linux",
+                "SUSE Linux",
+                "Oracle Linux",
+                "Red Hat OpenShift",
+                "RESF Rocky Linux",
+                "IBM MQ",
+                "Red Hat OpenStack",
+                "IBM Business Automation Workflow",
+                "Golang Go",
+                "SUSE openSUSE",
+                "Dell Secure Connect Gateway",
+                "IBM Security Verify Access",
+                "IBM Concert",
+                "Splunk Splunk Enterprise"
+            ],
+            "published": "2026-12-18T11:00:49.250Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "Golang Go-Module (Net, Image, Crypto: Mehrere Schwachstellen",
+            "uuid": "1386dc59-e377-4f73-900d-7a226f85af56"
+        },
+        {
+            "basescore": 98,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-120375",
+                "CVE-2026-125632",
+                "CVE-2026-125636",
+                "CVE-2026-135112",
+                "CVE-2026-135113",
+                "CVE-2026-135115",
+                "CVE-2026-142144",
+                "CVE-2026-142145",
+                "CVE-2026-142146",
+                "CVE-2026-142147",
+                "CVE-2026-142149",
+                "CVE-2026-151236",
+                "CVE-2026-154252",
+                "CVE-2026-154253",
+                "CVE-2026-154254"
+            ],
+            "name": "WID-SEC-2026-5387",
+            "noPatch": false,
+            "productNames": [
+                "Debian Linux",
+                "Ubuntu Linux",
+                "Open Source Samba"
+            ],
+            "published": "2026-12-18T11:00:47.420Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Samba: Mehrere Schwachstellen",
+            "uuid": "1bb82ee7-d866-4924-86a7-89798583db19"
+        },
+        {
+            "basescore": 81,
+            "classification": "hoch",
+            "cves": [],
+            "name": "WID-SEC-2026-5386",
+            "noPatch": false,
+            "productNames": [
+                "Open Source Mailcow"
+            ],
+            "published": "2026-12-18T11:00:47.007Z",
+            "status": "NEU",
+            "temporalscore": 0,
+            "title": "Mailcow: Mehrere Schwachstellen",
+            "uuid": "7b442261-6a00-44f6-b977-070db0964d98"
+        },
+        {
+            "basescore": 88,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-125939",
+                "CVE-2026-125940",
+                "CVE-2026-125941",
+                "CVE-2026-125943",
+                "CVE-2026-125944",
+                "CVE-2026-125945",
+                "CVE-2026-125946",
+                "CVE-2026-125947"
+            ],
+            "name": "WID-SEC-2026-5128",
+            "noPatch": false,
+            "productNames": [
+                "Red Hat Enterprise Linux",
+                "Fedora Linux",
+                "RESF Rocky Linux",
+                "Open Source Valkey"
+            ],
+            "published": "2026-12-18T10:15:49.123Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "Valkey: Mehrere Schwachstellen",
+            "uuid": "6f8eca0b-d4db-4924-9856-1a7fb28d5c36"
+        },
+        {
+            "basescore": 82,
+            "classification": "hoch",
+            "cves": [],
+            "name": "WID-SEC-2026-5032",
+            "noPatch": false,
+            "productNames": [
+                "Red Hat Enterprise Linux",
+                "Open Source helm"
+            ],
+            "published": "2026-12-18T10:15:48.962Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "helm: Mehrere Schwachstellen",
+            "uuid": "a7b15a5e-7fd2-403b-bd46-07d7e25d80eb"
+        },
+        {
+            "basescore": 100,
+            "classification": "hoch",
+            "cves": [
+                "CVE-2026-97631"
+            ],
+            "name": "WID-SEC-2026-4136",
+            "noPatch": false,
+            "productNames": [
+                "Amazon Linux 2",
+                "Red Hat Enterprise Linux",
+                "Citrix Systems XenServer",
+                "NetApp FAS",
+                "NetApp AFF",
+                "Dell PowerEdge",
+                "Lenovo Computer",
+                "HPE ProLiant",
+                "RESF Rocky Linux",
+                "Oracle Linux",
+                "Lenovo BIOS",
+                "TianoCore EDK2"
+            ],
+            "published": "2026-12-18T10:15:48.769Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "TianoCore EDK2 PXE Treiber: Schwachstelle ermöglicht Ausführen von beliebigem Programmcode und DoS",
+            "uuid": "f41131e6-d603-46d2-9d6f-cd9a70720aba"
+        },
+        {
+            "basescore": 59,
+            "classification": "mittel",
+            "cves": [
+                "CVE-2022-38712"
+            ],
+            "name": "WID-SEC-2022-1754",
+            "noPatch": false,
+            "productNames": [
+                "IBM WebSphere Application Server",
+                "IBM Rational ClearCase",
+                "HCL Commerce",
+                "IBM Integration Bus",
+                "IBM Security Identity Manager"
+            ],
+            "published": "2026-12-11T10:46:50.573Z",
+            "status": "UPDATE",
+            "temporalscore": 0,
+            "title": "IBM WebSphere Application Server: Schwachstelle ermöglicht Darstellen falscher Informationen",
+            "uuid": "f7474bce-8d77-4a78-848e-9010160d30cd"
+        }
+    ],
+    "page": {
+        "size": 1000,
+        "number": 0,
+        "totalElements": 16960,
+        "totalPages": 17
+    }
+}

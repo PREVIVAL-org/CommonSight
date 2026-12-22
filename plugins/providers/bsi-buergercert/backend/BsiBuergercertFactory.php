@@ -37,7 +37,8 @@ final class BsiBuergercertFactory implements SourcePluginFactory
             name: 'BSI · Bürger-CERT',
             attribution: new Attribution('IT security: BSI Bürger-CERT (Warn- und Informationsdienst)', 'https://wid.cert-bund.de/', new License('BSI terms of use: non-commercial use serving IT security, source named', 'https://www.bsi.bund.de/DE/Service/Nutzungsbedingungen/Nutzungsbedingungen_node.html')),
             layer: 'itsecurity',
-            scopes: [Scope::DE],
+            // Every country: what a product advisory says holds in all of them (Q-IT-18).
+            scopes: Scope::countries(),
             schedule: new SourceSchedule(self::INTERVAL_SEC),
             expectations: SourceExpectations::events(),
             order: 20,
@@ -56,6 +57,6 @@ final class BsiBuergercertFactory implements SourcePluginFactory
 
     private static function feed(): AdvisoryFeed
     {
-        return new AdvisoryFeed('bsi-buergercert', 'BSI Bürger-CERT', 'https://wid.cert-bund.de/content/public/buergercert/rss', withSummary: true, idIsReference: true);
+        return new AdvisoryFeed('bsi-buergercert', 'BSI Bürger-CERT', 'https://wid.cert-bund.de/content/public/buergercert/rss', Scope::DE, withSummary: true, idIsReference: true);
     }
 }

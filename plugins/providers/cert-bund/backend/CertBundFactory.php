@@ -34,7 +34,8 @@ final class CertBundFactory implements SourcePluginFactory
             name: 'BSI · CERT-Bund',
             attribution: new Attribution('IT security: CERT-Bund (BSI Warn- und Informationsdienst)', 'https://wid.cert-bund.de/portal/wid/securityadvisory', new License('BSI terms of use: non-commercial use serving IT security, source named', 'https://www.bsi.bund.de/DE/Service/Nutzungsbedingungen/Nutzungsbedingungen_node.html')),
             layer: 'itsecurity',
-            scopes: [Scope::DE],
+            // Every country: what a product advisory says holds in all of them (Q-IT-18).
+            scopes: Scope::countries(),
             schedule: new SourceSchedule(self::INTERVAL_SEC),
             expectations: SourceExpectations::events(),
             order: 30,

@@ -1,0 +1,13 @@
+{
+    "recordedAt": "2026-12-20T10:48:02Z",
+    "requests": [
+        {
+            "signature": "GET https://wid.cert-bund.de/content/public/securityAdvisory?size=1000&sort=published%2Cdesc&page=0",
+            "status": 200,
+            "headers": {
+                "contentType": "application/json"
+            },
+            "file": "001.json"
+        }
+    ]
+}

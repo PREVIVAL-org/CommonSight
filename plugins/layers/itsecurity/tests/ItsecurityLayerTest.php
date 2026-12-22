@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Q-IT-*: the layer itsecurity on its four sources, with the test cases of doc/testcases/Q-IT.testcases.md; the
+ * Q-IT-*: the layer itsecurity on its five sources, each fetched for every country (Q-IT-18), with the test cases of doc/testcases/Q-IT.testcases.md; the
  * snapshots of the recordings become the examples of the frontend tests (contract/fixtures).
  */
 final class ItsecurityLayerTest extends TestCase
@@ -232,25 +232,38 @@ final class ItsecurityLayerTest extends TestCase
         self::assertSame([self::CSW1_LINK], self::ids($snapshot));
     }
 
-    #[Group('Q-IT-08.AC02.TC01')]
-    public function testBacsPageWithoutAReadableEntryFailsAndTheLastStateStays(): void
+    #[Group('Q-IT-08.AC05.TC01')]
+    public function testBacsPageWithoutAReadableEntryLeavesSwitzerlandPartialWithItsLastEntries(): void
     {
         $http = new FakeHttpClient();
+        self::quiet($http);
         $http->respond(self::BACS_PAGE, self::bacsPage(self::ba1()));
         $chain = new RefreshChain($http, new CollectingLogger(), new FakeClock(UtcInstant::fromIso('2026-12-01T10:00:00Z')));
         $good = $this->lane($chain, '2026-12-01T10:00:00Z');
         self::assertSame(RunOutcome::Updated, $good['CH-itsecurity'] ?? null);
+        self::assertSame([FeedStatus::Ok, 1], [$chain->states->read(LayerId::from('itsecurity'), Scope::CH)?->status, $chain->states->read(LayerId::from('itsecurity'), Scope::CH)?->itemCount]);
 
         // The frame of the page as before, the entries in a markup the source does not know.
         $http->respond(self::BACS_PAGE, self::bacsPage('<article class="teaser"><h4>' . self::BA1_TITLE . '</h4></article>'));
         $broken = $this->lane($chain, '2026-12-01T10:30:00Z');
 
-        self::assertSame(RunOutcome::Failed, $broken['CH-itsecurity'] ?? null);
+        self::assertNotSame(RunOutcome::Failed, $broken['CH-itsecurity'] ?? null, 'the other sources were read');
         $state = $chain->states->read(LayerId::from('itsecurity'), Scope::CH);
-        self::assertSame(1, $state?->itemCount, 'the last good state stays');
-        $files = array_filter($chain->snapshots->files, static fn(string $file): bool => str_starts_with($file, 'CH/itsecurity.'), ARRAY_FILTER_USE_KEY);
-        self::assertCount(1, $files);
-        self::assertStringContainsString('https://www.bacs.admin.ch/de/warnung-java-2-de', (string) reset($files));
+        self::assertSame([FeedStatus::Partial, 1], [$state?->status, $state?->itemCount], 'the last good entries of the BACS stay');
+        self::assertNotNull($state?->file);
+        self::assertStringContainsString('https://www.bacs.admin.ch/de/warnung-java-2-de', (string) $chain->snapshots->read((string) $state?->file));
+    }
+
+    #[Group('Q-IT-08.AC06.TC01')]
+    public function testAustriaIsPartialWithTheOtherAuthoritiesWhenCertAtFails(): void
+    {
+        $harness = self::quietHarness();
+        $harness->http->respond(self::CERT_AT_FEED, FailureKind::ServerError);
+        $harness->http->respond(self::BUERGERCERT_FEED, self::rss(self::bc2()));
+        $snapshot = $harness->snapshot(LayerId::from('itsecurity'), Scope::AT, self::NOW);
+
+        self::assertSame(FeedStatus::Partial, $snapshot->status);
+        self::assertSame(['WID-TW-2026-0412'], self::ids($snapshot));
     }
 
     #[Group('Q-IT-08.AC03.TC01')]
@@ -355,7 +368,7 @@ final class ItsecurityLayerTest extends TestCase
         $this->lane($chain, self::NOW);
 
         $asked = array_count_values(array_map(static fn($request): string => $request->url, $http->requests));
-        self::assertSame([2, 1], [$asked[self::CSW_FEED] ?? 0, $asked[self::CSW1_LINK] ?? 0], 'the feed in both runs, the page once');
+        self::assertSame([6, 1], [$asked[self::CSW_FEED] ?? 0, $asked[self::CSW1_LINK] ?? 0], 'the feed in both runs for each of the three countries, the page once');
     }
 
     #[Group('Q-IT-11.AC01.TC01')]
@@ -523,19 +536,19 @@ final class ItsecurityLayerTest extends TestCase
         self::assertSame(4, self::advisory($snapshot, 1)->level?->rank);
     }
 
-    #[Group('Q-IT-09.AC01.TC01')]
+    #[Group('Q-IT-09.AC02.TC01')]
     public function testASourceFetchedTwentyNineMinutesAgoIsNotAsked(): void
     {
         self::assertSame(0, $this->requestsToCertAtAtTen('2026-12-20T09:31:00Z'));
     }
 
-    #[Group('Q-IT-09.AC01.TC02')]
-    public function testASourceFetchedThirtyMinutesAgoIsAskedOnce(): void
+    #[Group('Q-IT-09.AC02.TC02')]
+    public function testASourceFetchedThirtyMinutesAgoIsAskedOncePerCountry(): void
     {
-        self::assertSame(1, $this->requestsToCertAtAtTen('2026-12-20T09:30:00Z'));
+        self::assertSame(3, $this->requestsToCertAtAtTen('2026-12-20T09:30:00Z'));
     }
 
-    /** The requests the fetcher sends to CERT.at at 10:00:00Z when the source was fetched before at the given time. */
+    /** The requests the fetcher sends to CERT.at at 10:00:00Z when the source was fetched before, for every country, at the given time. */
     private function requestsToCertAtAtTen(string $fetchedAt): int
     {
         $http = new FakeHttpClient();
@@ -543,7 +556,7 @@ final class ItsecurityLayerTest extends TestCase
         $chain = new RefreshChain($http, new CollectingLogger(), new FakeClock(UtcInstant::fromIso($fetchedAt)));
         $this->lane($chain, $fetchedAt);
         $before = count($http->requests);
-        self::assertSame(1, $before, 'the first run asks once');
+        self::assertSame(3, $before, 'the first run asks once for each country');
 
         $this->lane($chain, self::NOW);
 
@@ -745,6 +758,139 @@ final class ItsecurityLayerTest extends TestCase
         self::assertSame([2, 1], [self::overview($snapshot)['count'], self::overview($snapshot)['recent']]);
     }
 
+    /** @return iterable<string, array{Scope}> */
+    public static function countriesAbroad(): iterable
+    {
+        yield 'AT' => [Scope::AT];
+        yield 'CH' => [Scope::CH];
+    }
+
+    #[Group('Q-IT-18.AC01.TC01')]
+    #[Group('Q-IT-18.AC01.TC02')]
+    #[Group('Q-IT-18.AC01.TC03')]
+    #[DataProvider('scopes')]
+    public function testAProductAdvisoryOfTheBsiIsDeliveredInEveryCountry(Scope $scope): void
+    {
+        $harness = self::quietHarness();
+        $harness->http->respond(self::BUERGERCERT_FEED, self::rss(self::bc2()));
+        $snapshot = $harness->snapshot(LayerId::from('itsecurity'), $scope, self::NOW);
+
+        self::assertSame(FeedStatus::Ok, $snapshot->status);
+        self::assertCount(1, $snapshot->items);
+        $item = self::advisory($snapshot, 0);
+        self::assertSame(
+            ['WID-TW-2026-0412', 'WID-TW-2026-0412', 'Google Chrome: Mehrere Schwachstellen', self::BC2_LINK, 'BSI Bürger-CERT', 'browser'],
+            [$item->common->id, $item->reference, $item->common->title, $item->common->url, $item->common->source, $item->category?->value],
+        );
+        self::assertNotNull($item->summary);
+        self::assertArrayNotHasKey('abroad', $item->jsonSerialize(), 'the snapshot does not say where an advisory comes from besides its source');
+    }
+
+    #[Group('Q-IT-18.AC02.TC01')]
+    #[Group('Q-IT-18.AC02.TC02')]
+    #[Group('Q-IT-18.AC02.TC03')]
+    #[DataProvider('scopes')]
+    public function testAProductAdvisoryOfCertAtIsDeliveredInEveryCountry(Scope $scope): void
+    {
+        $harness = self::quietHarness();
+        $harness->http->respond(self::CERT_AT_FEED, self::rss(self::ca1()));
+        $snapshot = $harness->snapshot(LayerId::from('itsecurity'), $scope, self::NOW);
+
+        self::assertSame([self::CA1_LINK], self::ids($snapshot));
+        self::assertSame(['CERT.at', 'browser', null], [self::advisory($snapshot, 0)->common->source, self::advisory($snapshot, 0)->category?->value, self::advisory($snapshot, 0)->summary]);
+    }
+
+    #[Group('Q-IT-18.AC02.TC04')]
+    #[Group('Q-IT-18.AC02.TC05')]
+    #[DataProvider('countriesAbroad')]
+    public function testACriticalCertBundAdvisoryOnAProductKeepsItsLevelAbroad(Scope $scope): void
+    {
+        $harness = self::quietHarness();
+        $harness->http->respond(self::CERT_BUND . '0', self::certBundPage(self::cb1(), self::filler('2026-12-12T08:00:00.000Z')));
+        $harness->http->respond(self::CB1_DOCUMENT, self::csaf(self::CB1_SUMMARY));
+        $snapshot = $harness->snapshot(LayerId::from('itsecurity'), $scope, self::NOW);
+
+        self::assertSame(['WID-SEC-2026-5413'], self::ids($snapshot));
+        $item = self::advisory($snapshot, 0);
+        self::assertSame(['CERT-Bund', 'mobile', 4, self::CB1_SUMMARY], [$item->common->source, $item->category?->value, $item->level?->rank, $item->summary]);
+    }
+
+    /** @return iterable<string, array{string, string, Scope}> title, its category, the country asked */
+    public static function bacsEntriesOnAccountsAndPayment(): iterable
+    {
+        yield 'Q-IT-18.AC03.TC01 accounts, at home' => ['Kryptowallet-Phishing: Briefe mit QR-Code im Umlauf', 'accounts', Scope::CH];
+        yield 'Q-IT-18.AC03.TC02 accounts, in DE' => ['Kryptowallet-Phishing: Briefe mit QR-Code im Umlauf', 'accounts', Scope::DE];
+        yield 'Q-IT-18.AC03.TC03 accounts, in AT' => ['Kryptowallet-Phishing: Briefe mit QR-Code im Umlauf', 'accounts', Scope::AT];
+        yield 'Q-IT-18.AC03.TC04 payment, at home' => ['Betrugsversuche im E-Banking nehmen zu', 'payment', Scope::CH];
+        yield 'Q-IT-18.AC03.TC05 payment, in DE' => ['Betrugsversuche im E-Banking nehmen zu', 'payment', Scope::DE];
+        yield 'Q-IT-18.AC03.TC06 payment, in AT' => ['Betrugsversuche im E-Banking nehmen zu', 'payment', Scope::AT];
+    }
+
+    #[Group('Q-IT-18.AC03.TC01')]
+    #[Group('Q-IT-18.AC03.TC02')]
+    #[Group('Q-IT-18.AC03.TC03')]
+    #[Group('Q-IT-18.AC03.TC04')]
+    #[Group('Q-IT-18.AC03.TC05')]
+    #[Group('Q-IT-18.AC03.TC06')]
+    #[DataProvider('bacsEntriesOnAccountsAndPayment')]
+    public function testAdvisoriesOnAccountsAndPaymentAreDeliveredInEveryCountryToo(string $title, string $category, Scope $scope): void
+    {
+        $harness = self::quietHarness();
+        $harness->http->respond(self::BACS_PAGE, self::bacsPage(self::bacsCard('18. Dezember 2026', $title, '/de/meldung', 'Kurztext.')));
+        $snapshot = $harness->snapshot(LayerId::from('itsecurity'), $scope, self::NOW);
+
+        self::assertSame([$category], self::categories($snapshot));
+        self::assertSame('BACS', self::advisory($snapshot, 0)->common->source);
+        self::assertSame(FeedStatus::Ok, $snapshot->status);
+    }
+
+    #[Group('Q-IT-18.AC03.TC07')]
+    #[Group('Q-IT-18.AC03.TC08')]
+    #[Group('Q-IT-18.AC03.TC09')]
+    #[DataProvider('scopes')]
+    public function testAGermanAdvisoryOnAccountsIsDeliveredInEveryCountry(Scope $scope): void
+    {
+        $harness = self::quietHarness();
+        $harness->http->respond(self::BUERGERCERT_FEED, self::rss(self::bcTitled('Phishing-Welle im Namen der Sparkassen')));
+        $snapshot = $harness->snapshot(LayerId::from('itsecurity'), $scope, self::NOW);
+
+        self::assertSame(['accounts'], self::categories($snapshot));
+    }
+
+    #[Group('Q-IT-18.AC04.TC01')]
+    public function testNewestFirstAcrossTheAuthoritiesOfAllCountries(): void
+    {
+        $harness = self::quietHarness();
+        $harness->http->respond(self::CSW_FEED, self::rss(self::csw1()));
+        $harness->http->respond(self::BUERGERCERT_FEED, self::rss(self::bc1()));
+        $harness->http->respond(self::CERT_AT_FEED, self::rss(self::ca1()));
+        $harness->http->respond(self::BACS_PAGE, self::bacsPage(self::bacsCard('15. Dezember 2026', 'Schwachstelle in QNAP-Geräten: Updates einspielen', '/de/qnap', 'Kurztext.')));
+        $snapshot = $harness->snapshot(LayerId::from('itsecurity'), Scope::AT, self::NOW);
+
+        self::assertSame(['WID-TW-2026-0413', 'https://www.bacs.admin.ch/de/qnap', self::CSW1_LINK, self::CA1_LINK], self::ids($snapshot));
+    }
+
+    #[Group('Q-IT-14.AC04.TC01')]
+    #[Group('Q-IT-14.AC04.TC02')]
+    #[Group('Q-IT-14.AC04.TC03')]
+    #[DataProvider('scopes')]
+    public function testTheOverviewCountsOnlyTheAdvisoriesOfTheOwnAuthorities(Scope $scope): void
+    {
+        $harness = self::quietHarness();
+        $harness->http->respond(self::BUERGERCERT_FEED, self::rss(self::bc2()));
+        $harness->http->respond(self::CERT_AT_FEED, self::rss(self::ca1()));
+        $snapshot = $harness->snapshot(LayerId::from('itsecurity'), $scope, self::NOW);
+
+        self::assertSame(['WID-TW-2026-0412', self::CA1_LINK], self::ids($snapshot), 'every country delivers both');
+        $expected = match ($scope) {
+            Scope::DE => [1, 1, '2026-12-14T11:05:00Z'],
+            Scope::AT => [1, 1, '2026-12-10T22:01:17Z'],
+            default => [0, 0, null],
+        };
+        $overview = self::overview($snapshot);
+        self::assertSame($expected, [$overview['count'], $overview['categories']['browser'], $overview['newest']]);
+    }
+
     /** @return array<string, mixed> stats.overview of the snapshot */
     private static function overview(Snapshot $snapshot): array
     {
@@ -826,7 +972,8 @@ final class ItsecurityLayerTest extends TestCase
         $this->lane($chain, self::NOW);
 
         $asked = array_count_values(array_map(static fn($request): string => $request->url, $http->requests));
-        self::assertSame([2, $documentRequests], [$asked[self::CERT_BUND . '0'] ?? 0, $asked[self::CB1_DOCUMENT] ?? 0]);
+        // The list in both runs for each of the three countries; the countries share the documents that were read.
+        self::assertSame([6, $documentRequests], [$asked[self::CERT_BUND . '0'] ?? 0, $asked[self::CB1_DOCUMENT] ?? 0]);
     }
 
     #[Group('Q-IT-16.AC05.TC01')]
@@ -869,7 +1016,7 @@ final class ItsecurityLayerTest extends TestCase
         return array_map(static fn($item): ?string => $item instanceof AdvisoryItem ? $item->category?->value : null, $snapshot->items);
     }
 
-    /** Germany with its three sources answering as given; CERT-Bund with an empty page unless a case sets it. */
+    /** Germany with the sources of its own authorities answering as given; CERT-Bund with an empty page unless a case sets it, CERT.at and BACS with nothing shown. */
     private function germany(string|FailureKind $warnings, string|FailureKind $buergerCert, string $now = self::NOW, ?string $certBund = null): Snapshot
     {
         $harness = $this->germanyHarness($warnings, $buergerCert);
@@ -882,15 +1029,34 @@ final class ItsecurityLayerTest extends TestCase
 
     private function germanyHarness(string|FailureKind $warnings, string|FailureKind $buergerCert): LayerHarness
     {
-        $harness = new LayerHarness();
+        $harness = self::quietHarness();
         $harness->http->respond(self::CSW_FEED, $warnings);
         $harness->http->respond(self::BUERGERCERT_FEED, $buergerCert);
-        // The interface answers every page; one a case does not name is empty.
-        foreach ([0, 1, 2] as $number) {
-            $harness->http->respond(self::CERT_BUND . $number, self::certBundPage());
-        }
 
         return $harness;
+    }
+
+    /** A harness in which every source answers with nothing the layer shows; a case sets the answers it is about. */
+    private static function quietHarness(): LayerHarness
+    {
+        $harness = new LayerHarness();
+        self::quiet($harness->http);
+
+        return $harness;
+    }
+
+    /** Every source of the layer answers, in every country, with nothing the layer shows (Q-IT-18). */
+    private static function quiet(FakeHttpClient $http): void
+    {
+        $http->respond(self::CSW_FEED, self::rss());
+        $http->respond(self::BUERGERCERT_FEED, self::rss());
+        $http->respond(self::CERT_AT_FEED, self::rss());
+        // A page without a readable entry would be a failed fetch (Q-IT-08); this entry is too old to be shown.
+        $http->respond(self::BACS_PAGE, self::bacsPage(self::bacsCard('3. Januar 2022', 'Alte Meldung', '/de/alte-meldung', 'Kurztext.')));
+        // The interface answers every page; one a case does not name is empty.
+        foreach ([0, 1, 2] as $number) {
+            $http->respond(self::CERT_BUND . $number, self::certBundPage());
+        }
     }
 
     /**
@@ -905,9 +1071,9 @@ final class ItsecurityLayerTest extends TestCase
         return array_values(array_filter($urls, static fn(string $url): bool => str_starts_with($url, $urlPrefix)));
     }
 
-    private function austria(string $feed, string $now = self::NOW): Snapshot
+    private function austria(string|FailureKind $feed, string $now = self::NOW): Snapshot
     {
-        $harness = new LayerHarness();
+        $harness = self::quietHarness();
         $harness->http->respond(self::CERT_AT_FEED, $feed);
 
         return $harness->snapshot(LayerId::from('itsecurity'), Scope::AT, $now);
@@ -915,7 +1081,7 @@ final class ItsecurityLayerTest extends TestCase
 
     private function switzerland(string $page, string $now): Snapshot
     {
-        $harness = new LayerHarness();
+        $harness = self::quietHarness();
         $harness->http->respond(self::BACS_PAGE, $page);
 
         return $harness->snapshot(LayerId::from('itsecurity'), Scope::CH, $now);

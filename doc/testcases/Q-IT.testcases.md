@@ -337,3 +337,49 @@ Now is `2026-12-20T10:00:00Z`. Overviews as in the test cases for change 5: "ove
 - E-08 "a future topic gets its level by a rule of its own on this scale": a rule for whoever writes the next requirement, not something a test of today's answer can show.
 - E-08 "whoever shows the answer reads the level from it": the box of previval.org lives in the forum, outside the repository; covered by the manual case Q-IT-17.AC01.TC02.
 - Q-IT-17 "there is no 5": covered by E-08.AC01.TC03 and TC04 (the description of the answer refuses 5 for the block).
+
+# Test cases for change 9 to 3.11: the advisories of all authorities in every country
+
+| Field | Value |
+|---|---|
+| Status | Draft |
+| Derived from | "Change 9 to 3.11: the advisories of all authorities in every country", approved 2026-12-22 (`doc/REQUIREMENTS.md`) |
+| Accepted by | - |
+
+Now is `2026-12-20T10:00:00Z`. The layer `itsecurity` with its five sources, each fetched for DE, AT and CH; a source a case does not name delivers nothing that is shown (the feeds and the CERT-Bund list empty, the BACS page with one entry of 3 January 2022). BC1, BC2, CSW1 as in version 1 with the titles of change 3 (CSW1 "Version 1.0: Google Chrome - Neue Schwachstelle wird aktiv ausgenutzt"); **CA2**: CA1 with the title "Kritische Sicherheitslücke in Google Chrome - aktiv ausgenutzt - Updates verfügbar"; **CB1** as in change 7 ("Apple iOS: Mehrere Schwachstellen", `kritisch`, `2026-12-18T12:20:47.231Z`, with its document). The cases retired by this change: Q-IT-08.AC02.TC01, Q-IT-09.AC01.TC01, Q-IT-09.AC01.TC02, Q-IT-15.AC01.TC02.
+
+| ID | Criterion | Method | Initial state | Input / action | Expected result |
+|---|---|---|---|---|---|
+| Q-IT-18.AC01.TC01 | AC01 | automated, backend: at home | Bürger-CERT feed with BC2 | fetch DE | status `ok`; one item: id and `reference` `WID-TW-2026-0412`, title and link of BC2, a `summary`, source "BSI Bürger-CERT", category `browser` |
+| Q-IT-18.AC01.TC02 | AC01 | automated, backend: abroad | the same | fetch AT | the same |
+| Q-IT-18.AC01.TC03 | AC01 | automated, backend: abroad | the same | fetch CH | the same |
+| Q-IT-18.AC02.TC01 | AC02 | automated, backend: CERT.at abroad | CERT.at feed with CA2 | fetch DE | one item: id = link of CA2, source "CERT.at", category `browser`, no `summary` |
+| Q-IT-18.AC02.TC02 | AC02 | automated, backend: CERT.at at home | the same | fetch AT | the same |
+| Q-IT-18.AC02.TC03 | AC02 | automated, backend: CERT.at abroad | the same | fetch CH | the same |
+| Q-IT-18.AC02.TC04 | AC02 | automated, backend: CERT-Bund abroad | CERT-Bund list with CB1 and its document | fetch AT | one item: `WID-SEC-2026-5413`, source "CERT-Bund", category `mobile`, `level` `rank` 4, `summary` = the short text of the document |
+| Q-IT-18.AC02.TC05 | AC02 | automated, backend: CERT-Bund abroad | the same | fetch CH | the same |
+| Q-IT-18.AC03.TC01 | AC03 | automated, backend: accounts, at home | BACS page with "Kryptowallet-Phishing: Briefe mit QR-Code im Umlauf" of "18. Dezember 2026" | fetch CH | one item, category `accounts`, source "BACS"; status `ok` |
+| Q-IT-18.AC03.TC02 | AC03 | automated, backend: accounts, abroad | the same | fetch DE | the same, source "BACS" |
+| Q-IT-18.AC03.TC03 | AC03 | automated, backend: accounts, abroad | the same | fetch AT | the same, source "BACS" |
+| Q-IT-18.AC03.TC04 | AC03 | automated, backend: payment, at home | BACS page with "Betrugsversuche im E-Banking nehmen zu" of "18. Dezember 2026" | fetch CH | one item, category `payment`, source "BACS"; status `ok` |
+| Q-IT-18.AC03.TC05 | AC03 | automated, backend: payment, abroad | the same | fetch DE | the same, source "BACS" |
+| Q-IT-18.AC03.TC06 | AC03 | automated, backend: payment, abroad | the same | fetch AT | the same, source "BACS" |
+| Q-IT-18.AC03.TC07 | AC03 | automated, backend: German issuer, at home | Bürger-CERT feed with BC1 titled "Phishing-Welle im Namen der Sparkassen" | fetch DE | one item, category `accounts` |
+| Q-IT-18.AC03.TC08 | AC03 | automated, backend: German issuer, abroad | the same | fetch AT | the same |
+| Q-IT-18.AC03.TC09 | AC03 | automated, backend: German issuer, abroad | the same | fetch CH | the same |
+| Q-IT-18.AC04.TC01 | AC04 | automated, backend: order across the authorities | BSI warnings with CSW1 (11 December), Bürger-CERT with BC1 (18 December), CERT.at with CA2 (10 December), BACS page with "Schwachstelle in QNAP-Geräten: Updates einspielen", link `/de/qnap`, of "15. Dezember 2026" | fetch AT | four items in the order `WID-TW-2026-0413`, `https://www.bacs.admin.ch/de/qnap`, the link of CSW1, the link of CA2 |
+| Q-IT-18.AC01.TC04 | AC01 | manual: live sources | development environment, all sources fetched | open "IT-Security" for DE, AT and CH | DE, AT and CH show the same entries, those on phishing or banking included; the status line names the three authorities, the one of the country first |
+| Q-IT-08.AC05.TC01 | AC05 | automated, backend: structure changed | now `2026-12-01T10:00:00Z`; all sources answer; the BACS page with "Warnung: E-Vignette Phishing E-Mails", link `/de/warnung-java-2-de`, of "18. November 2026"; the lane has run: CH `ok` with one item | deliver the BACS page (HTTP 200) with its frame but without a readable entry, run the lane at `10:30:00Z` | the run of CH is not failed; CH has the status `partial` and one item, the BACS entry |
+| Q-IT-08.AC06.TC01 | AC06 | automated, backend: own authority fails | the CERT.at feed answers with HTTP 500; Bürger-CERT feed with BC2 | fetch AT | status `partial`; one item: `WID-TW-2026-0412` |
+| Q-IT-09.AC02.TC01 | AC02 | automated, backend: before the interval | the CERT.at source was fetched for the three countries at `09:31:00Z` | run the fetcher at `10:00:00Z` | no request to CERT.at |
+| Q-IT-09.AC02.TC02 | AC02 | automated, backend: at the interval | the CERT.at source was fetched for the three countries at `09:30:00Z` | run the fetcher at `10:00:00Z` | exactly three requests to CERT.at |
+| Q-IT-14.AC04.TC01 | AC04 | automated, backend: country of one issuer | Bürger-CERT feed with BC2 (`2026-12-14T11:05:00Z`), CERT.at feed with CA2 (`2026-12-10T22:01:17Z`) | fetch DE | two items, BC2 and CA2; `stats.overview`: `count` 1, `browser` 1, `newest` `2026-12-14T11:05:00Z` |
+| Q-IT-14.AC04.TC02 | AC04 | automated, backend: country of the other issuer | the same | fetch AT | the same two items; `count` 1, `browser` 1, `newest` `2026-12-10T22:01:17Z` |
+| Q-IT-14.AC04.TC03 | AC04 | automated, backend: country of neither | the same | fetch CH | the same two items; `count` 0, `browser` 0, `newest` `null` |
+| Q-IT-15.AC01.TC03 | Q-IT-15.AC01 | manual: live (replaces Q-IT-15.AC01.TC02) | development environment, all three countries fetched | open `http://localhost:8090/api/situation.php` and "IT-Security" for DE, AT and CH | the `count` of the block `itsecurity` equals the number of different entries over the three views together: an entry shown in all three countries counts once |
+
+## Not covered, and why
+
+- Q-IT-18 "window, order and duplicates, category and filter hold for every source in every country": the cases of versions 1 to 8 run with all five sources answering in the country they fetch; a second copy of each for the other countries would show nothing new, because the layer treats an advisory from abroad like one of its own country.
+- Q-IT-09 (changed), "pages and documents are not requested again per country": covered by the cases of the review finding of change 1 (the page of a warning once over two runs) and Q-IT-16.AC04, whose expected numbers of list requests are now three per run.
+- U-37 (changed), names in the status line: checked by eye with Q-IT-18.AC01.TC04; the names are data of the layer (`data/names.json`).

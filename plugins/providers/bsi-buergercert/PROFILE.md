@@ -13,4 +13,4 @@
 | Volume | the feed holds the last 100 entries; the layer keeps those of the last 30 days (about 40) |
 | Quirks | the number in `id` is the id and the `reference` of the advisory, the description its `summary` as plain text (Q-IT-04). The feed of the CERT-Bund advisories for administrators (over 100 entries a day) is a different one and not used |
 | Code | only `BsiBuergercertFactory`; feed reader (`CommonSight\Sdk\News\NewsFeedParser`) and mapper (`CommonSight\Sdk\Advisory`) are parts of the SDK |
-| History | added on 2026-12-20 (REQUIREMENTS 3.11) |
+| History | added on 2026-12-20 (REQUIREMENTS 3.11); delivers to DE, AT and CH since 2026-12-22 (change 9, Q-IT-18) |

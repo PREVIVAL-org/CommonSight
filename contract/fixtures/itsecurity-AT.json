@@ -3,10 +3,10 @@
     "layer": "itsecurity",
     "scope": "AT",
     "status": "ok",
-    "source": "CERT.at",
+    "source": "CERT.at · BSI · BACS",
     "sourceUrl": "https://www.cert.at/de/warnungen/",
     "generatedAt": "2026-12-20T12:00:00Z",
-    "updatedAt": null,
+    "updatedAt": "2026-12-18T12:40:46Z",
     "note": {
         "key": "layer.itsecurity.note"
     },
@@ -30,5 +30,420 @@
             "newest": null
         }
     },
-    "items": []
+    "items": [
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0413",
+            "title": "DrayTek Vigor: Mehrere Schwachstellen",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=ebc4a292-5318-41ee-b336-31c5a5bb0e68",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-18T12:40:46Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "Ein Angreifer mit gültigen Zugangsdaten kann über das Netzwerk mehrere Schwachstellen in DrayTek Vigor ausnutzen, um schädliche Befehle auf dem Router auszuführen oder weitere Angriffe durchzuführen, deren Auswirkungen noch nicht näher bekannt sind.",
+            "reference": "WID-TW-2026-0413",
+            "category": "network"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0412",
+            "title": "Google Chrome: Mehrere Schwachstellen",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=566a1606-6fa0-42d7-b446-bf8952c7de3b",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-18T11:50:49Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "Ein Angreifer kann mehrere Schwachstellen in Google Chrome ausnutzen, um schädlichen Programmcode auszuführen, Sicherheitsmaßnahmen zu umgehen, Informationen auszulesen oder zu verändern und den Browser zum Absturz zu bringen oder dessen Funktion zu beeinträchtigen.",
+            "reference": "WID-TW-2026-0412",
+            "category": "browser"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0410",
+            "title": "GIMP: Schwachstelle ermöglicht Denial of Service",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=64b65ece-7a06-495b-bd80-c1b63cc1896d",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-17T12:30:48Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "Ein Angreifer kann eine Schwachstelle in GIMP ausnutzen, um durch eine manipulierte Bilddatei einen Programmabsturz zu verursachen. Dazu muss ein Benutzer die Datei öffnen.",
+            "reference": "WID-TW-2026-0410",
+            "category": "apps"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0409",
+            "title": "AVM FRITZ!OS: Schwachstelle ermöglicht Manipulation von Dateien",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=633079fa-c6f0-429d-9f55-788ce98217a4",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-17T12:30:48Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "Ein entfernter Angreifer mit Administratorrechten kann eine Schwachstelle in AVM FRITZ!OS ausnutzen, um Sicherheitseinschränkungen zu umgehen und Einstellungen zu verändern.",
+            "reference": "WID-TW-2026-0409",
+            "category": "network"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0408",
+            "title": "Google Chrome: Mehrere Schwachstellen",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=76512add-eab8-4a03-bfbd-1827e7c7fb1a",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-16T10:35:46Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "Ein Angreifer kann mehrere Schwachstellen in Google Chrome ausnutzen, um möglicherweise Schadcode auszuführen, Sicherheitsvorkehrungen zu umgehen, vertrauliche Informationen auszulesen oder zusätzliche Zugriffsrechte zu erlangen.",
+            "reference": "WID-TW-2026-0408",
+            "category": "browser"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0407",
+            "title": "Mozilla Firefox: Schwachstelle ermöglicht nicht spezifizierten Angriff",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=f0426149-efd0-4b07-9053-e92a12819bc5",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-16T10:20:48Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "Ein entfernter, anonymer Angreifer kann eine Schwachstelle in Mozilla Firefox ausnutzen, um einen noch nicht näher beschriebenen Angriff durchzuführen.",
+            "reference": "WID-TW-2026-0407",
+            "category": "browser"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0406",
+            "title": "Apple iOS, iPadOS, macOS und Safari: Mehrere Schwachstellen",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=6d3e8140-1603-4c96-8428-333041c5aad0",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-15T10:20:48Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "Ein Angreifer kann mehrere Schwachstellen in Apple iOS, iPadOS, macOS und Safari ausnutzen, um weitreichende Zugriffsrechte zu erlangen, Schadcode auszuführen, Sicherheitsmaßnahmen zu umgehen, Daten auszulesen oder zu verändern oder Geräte und Anwendungen zum Absturz zu bringen.",
+            "reference": "WID-TW-2026-0406",
+            "category": "mobile"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0405",
+            "title": "Microsoft AutoUpdate (MAU): Schwachstelle ermöglicht Privilegieneskalation",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=a7004e9e-6589-44a2-b1b4-08fc82de0984",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-14T12:00:48Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "Ein lokaler Angreifer kann eine Schwachstelle in Microsoft AutoUpdate (MAU) ausnutzen, um seine Privilegien zu erhöhen. Die Schwachstelle wird durch ein „Relative Path Traversal“ verursacht. Ein erfolgreicher Angreifer kann dadurch ROOT-Rechte erlangen. Für eine erfolgreiche Ausnutzung muss der Angreifer eine Race Condition gewinnen.",
+            "reference": "WID-TW-2026-0405",
+            "category": "apps"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0404",
+            "title": "Microsoft Windows und Windows Server: Schwachstelle ermöglicht Privilegieneskalation",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=1b320a01-a1fa-4a6a-b768-5f2a32989d23",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-14T12:00:48Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "Ein lokaler Angreifer kann eine Schwachstelle in verschiedenen Versionen von Microsoft Windows und Microsoft Windows Server ausnutzen, um seine Privilegien zu erhöhen.",
+            "reference": "WID-TW-2026-0404",
+            "category": "computer"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0401",
+            "title": "Google Chrome / Microsoft Edge: Mehrere Schwachstellen",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=8396c55d-07be-4ec4-a8c9-efd868d54c17",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-11T10:46:26Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "In verschiedenen Komponenten von Google Chrome / Microsoft Edge bestehen mehrere Schwachstellen. Ein Angreifer kann diese Schwachstellen ausnutzen, um möglicherweise Schadcode auszuführen, Berechtigungen zu erweitern, Sicherheitsmaßnahmen zu umgehen, vertrauliche Informationen offenzulegen, Daten zu modifizieren, den Benutzer zu täuschen oder einen Programmabsturz zu verursachen. Für die erfolgreiche Ausnutzung einiger dieser Schwachstellen sind möglicherweise bestimmte Berechtigungen, spezifische Bedingungen oder Benutzerinteraktionen erforderlich. Beispielsweise muss eine schädliche Webseite, App oder Datei geöffnet werden.",
+            "reference": "WID-TW-2026-0401",
+            "category": "browser"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0403",
+            "title": "Microsoft Windows (Server) und Internet Information Services: Mehrere Schwachstellen",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=11e9b217-72f6-4006-ade9-ae827984c853",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-11T10:46:26Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "In verschiedenen Versionen von Windows und den Microsoft Internet Information Services (IIS) bestehen mehrere Schwachstellen. Ein Angreifer kann diese Schwachstellen ausnutzen, um Administratorrechte zu erlangen und um Sicherheitsbeschränkungen zu umgehen.",
+            "reference": "WID-TW-2026-0403",
+            "category": "computer"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0402",
+            "title": "Lenovo Computer (MediaTek WLAN): Mehrere Schwachstellen",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=628d5dd4-fe0d-4392-ac4c-6d44b65a0c98",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-09T11:46:25Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "Ein Angreifer kann mehrere Sicherheitslücken in Lenovo Computern mit MediaTek-WLAN ausnutzen, um Abstürze zu verursachen, Schadcode auszuführen oder höhere Berechtigungen zu erhalten.",
+            "reference": "WID-TW-2026-0402",
+            "category": "computer"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0400",
+            "title": "Adobe Creative Cloud Applikationen: Mehrere Schwachstellen",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=24e1aabf-6512-4524-b402-17b440280482",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-09T11:31:25Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "In Adobe Creative Cloud Applikationen InCopy, InDesign, Illustrator und Dreamweaver existieren mehrere Schwachstellen. Ein Angreifer kann diese Schwachstellen ausnutzen, um einen Systemabsturz zu verursachen, Schadcode auszuführen, Sicherheitsmaßnahmen zu umgehen sowie vertrauliche Daten offenzulegen oder zu manipulieren. Für die erfolgreiche Ausnutzung einiger dieser Schwachstellen ist Benutzerinteraktion erforderlich, z. B. das Öffnen einer schädlichen Datei.",
+            "reference": "WID-TW-2026-0400",
+            "category": "apps"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0399",
+            "title": "Adobe Acrobat, Acrobat Reader und Acrobat 2024: Mehrere Schwachstellen",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=6952b475-6629-4636-bef1-2d414262b76c",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-09T11:11:26Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "In Adobe Acrobat, Acrobat Reader und Acrobat 2024 bestehen mehrere Schwachstellen. Ein Angreifer kann diese Schwachstellen ausnutzen, um beliebigen Code auszuführen, Berechtigungen zu erweitern, vertrauliche Informationen offenzulegen, Sicherheitsmaßnahmen zu umgehen oder die Anwendung zum Absturz zu bringen. Einige dieser Schwachstellen erfordern bestimmte Berechtigungen, lokalen Zugriff oder Benutzerinteraktion, z. B. das Öffnen einer schädlichen Datei, um erfolgreich ausgenutzt werden zu können.",
+            "reference": "WID-TW-2026-0399",
+            "category": "apps"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0398",
+            "title": "AMD Video BIOS: Mehrere Schwachstellen",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=3794c3fb-0008-4e78-bc27-41d1a60ed3e7",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-09T10:26:25Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "In AMD-Video-BIOS bestehen mehrere Schwachstellen. Ein Angreifer kann mehrere Schwachstellen im AMD-Video-BIOS ausnutzen, um Sicherheitsmaßnahmen zu umgehen, vertrauliche Informationen offenzulegen, Daten zu manipulieren, Brute-Force-Angriffe durchzuführen, Schadcode auszuführen oder einen Systemabsturz zu verursachen. Dafür ist lokaler oder physischer Zugriff mit geringen oder hohen Berechtigungen erforderlich, in einigen Fällen ist zudem eine Benutzerinteraktion erforderlich.",
+            "reference": "WID-TW-2026-0398",
+            "category": "computer"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0397",
+            "title": "Mozilla Firefox, Mozilla Firefox ESR und Mozilla Thunderbird: Mehrere Schwachstellen",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=28a8f7b0-7209-4762-9c5c-1c7dac9e2e45",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-09T09:41:28Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "Ein Angreifer kann mehrere Schwachstellen in Mozilla Firefox und Mozilla Firefox ESR ausnutzen, um Sicherheitsmaßnahmen zu umgehen, zusätzliche Rechte zu erhalten, den Browser zum Absturz zu bringen, Informationen auszulesen oder zu manipulieren oder weitere, nicht näher beschriebene Angriffe durchzuführen.",
+            "reference": "WID-TW-2026-0397",
+            "category": "browser"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0396",
+            "title": "Microsoft Patchday Dezember 2026",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=1cf7852d-3f6f-480a-8991-379356857167",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-09T09:41:28Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "Microsoft hat im Dezember zahlreiche Schwachstellen in verschiedenen Produkten behoben.",
+            "reference": "WID-TW-2026-0396",
+            "category": "computer"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0395",
+            "title": "Samsung Android: Mehrere Schwachstellen",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=f925abf9-676b-43d3-80a3-82cef8e3cc9f",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-08T11:11:25Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "Ein Angreifer kann mehrere Schwachstellen in Samsung Android ausnutzen, um Schadprogramme auszuführen, Sicherheitsmaßnahmen zu umgehen, vertrauliche Informationen auszulesen, Daten zu verändern oder unerlaubt Systemfunktionen zu starten.",
+            "reference": "WID-TW-2026-0395",
+            "category": "mobile"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0394",
+            "title": "7-Zip: Mehrere Schwachstellen",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=73f8561e-ac47-4b2f-9cdb-3eb5445bdb2a",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-08T11:11:25Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "In 7-Zip existieren mehrere Schwachstellen. Ein Angreifer kann diese Schwachstellen ausnutzen, um vertrauliche Informationen offenzulegen, einen Systemabsturz zu verursachen oder Schadcode auszuführen. Für eine erfolgreiche Ausnutzung muss ein Opfer eine schädliche Datei verarbeiten.",
+            "reference": "WID-TW-2026-0394",
+            "category": "apps"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0393",
+            "title": "NVIDIA GPU Display Driver: Schwachstelle ermöglicht Privilegieneskalation",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=b717cb77-9a32-470c-93f7-dc21cdedc218",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-08T10:31:27Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "Ein lokaler Angreifer kann eine Schwachstelle in Nvidia GPU Display Driver ausnutzen, um Sicherheitsmaßnahmen zu umgehen, zusätzliche Zugriffsrechte zu erhalten, das System zum Absturz zu bringen, beliebige Programmbefehle auszuführen, Dateien zu verändern oder Informationen auszulesen.",
+            "reference": "WID-TW-2026-0393",
+            "category": "computer"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0392",
+            "title": "Android Patchday Dezember 2026: Mehrere Schwachstellen",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=7cb4ff7d-c1c4-4dab-9a8b-3d391f6ed89a",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-08T10:31:26Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "In Google Android bestehen mehrere Schwachstellen. Ein Angreifer kann diese Schwachstellen ausnutzen, um Privilegien zu erweitern, vertrauliche Informationen offenzulegen, und das Telefon zum Absturz zu bringen oder andere, nicht näher spezifizierte Auswirkungen zu verursachen. Für die erfolgreiche Ausnutzung einiger dieser Schwachstellen sind möglicherweise bestimmte Berechtigungen, eine Benutzerinteraktion oder bestimmte Bedingungen erforderlich.",
+            "reference": "WID-TW-2026-0392",
+            "category": "mobile"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0390",
+            "title": "VLC: Mehrere Schwachstellen ermöglichen Denial of Service",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=1052e8b7-0763-40cc-bb0c-2d33f75e5e5d",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-04T11:16:53Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "Ein entfernter Angreifer kann mehrere Schwachstellen in VLC ausnutzen, um das Programm zum Absturz zu bringen.",
+            "reference": "WID-TW-2026-0390",
+            "category": "apps"
+        },
+        {
+            "kind": "advisory",
+            "id": "WID-TW-2026-0389",
+            "title": "Android Patchday Dezember 2026: Mehrere Schwachstellen",
+            "url": "https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=e54ee11b-3be5-45de-9a6c-9fc1175d65b6",
+            "source": "BSI Bürger-CERT",
+            "time": "2026-12-02T10:43:08Z",
+            "regionIds": [],
+            "regionMatch": "none",
+            "lang": "de",
+            "near": {
+                "countries": [],
+                "regionIds": []
+            },
+            "summary": "Ein Angreifer kann mehrere Schwachstellen in Google Android ausnutzen, um seine Privilegien zu erhöhen, um Informationen offenzulegen, um einen Denial of Service Angriff durchzuführen und um beliebigen Programmcode auszuführen. Die Schwachstellen entstehen unter anderem durch einen Lesezugriff außerhalb des zulässigen Bereichs, einen verwirrten Stellvertreter, einen Ausfall des Schutzmechanismus, einen Schreibzugriff außerhalb des zulässigen Bereichs, einen Pufferüberlauf, eine Pfadtraversierung, eine fehlerhafte Autorisierung, eine Verwendung nach dem Freigeben von Speicher, eine Race Condition, eine unzureichende Eingabevalidierung, einen Integer-Überlauf und eine unzureichende Berechtigungsverwaltung.",
+            "reference": "WID-TW-2026-0389",
+            "category": "mobile"
+        }
+    ]
 }

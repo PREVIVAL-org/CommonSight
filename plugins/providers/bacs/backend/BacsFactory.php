@@ -39,7 +39,8 @@ final class BacsFactory implements SourcePluginFactory
             name: 'BACS · Aktuelle Vorfälle',
             attribution: new Attribution('IT security: Bundesamt für Cybersicherheit BACS', 'https://www.bacs.admin.ch/de/aktuelle-vorfaelle', new License('Legal notice of the federal authorities: reproduction only with prior written consent', 'https://www.admin.ch/de/rechtliches')),
             layer: 'itsecurity',
-            scopes: [Scope::CH],
+            // Every country: what a product advisory says holds in all of them (Q-IT-18).
+            scopes: Scope::countries(),
             schedule: new SourceSchedule(self::INTERVAL_SEC),
             expectations: SourceExpectations::events(),
             order: 10,
@@ -57,6 +58,6 @@ final class BacsFactory implements SourcePluginFactory
 
     private static function page(): AdvisoryFeed
     {
-        return new AdvisoryFeed('bacs', 'BACS', 'https://www.bacs.admin.ch/de/aktuelle-vorfaelle');
+        return new AdvisoryFeed('bacs', 'BACS', 'https://www.bacs.admin.ch/de/aktuelle-vorfaelle', Scope::CH);
     }
 }

@@ -13,4 +13,4 @@
 | Volume | the page shows the last 12 entries; the layer keeps those of the last 30 days, often none |
 | Quirks | no data interface: a redesign of the site breaks the source. A card without date, headline or link is rejected; a page without a single readable entry is a failed fetch, so the last good state stays (Q-IT-08). The address of an entry is its id |
 | Code | `BacsFactory`, `BacsParser`; mapper of the SDK (`CommonSight\Sdk\Advisory\AdvisoryMapper`) |
-| History | added on 2026-12-20 (REQUIREMENTS 3.11); the recording is shortened by hand to the cards with date, headline and link; short texts, pictures and the rest of the page are removed, because the repository is public and the terms cover no more |
+| History | added on 2026-12-20 (REQUIREMENTS 3.11); the recording is shortened by hand to the cards with date, headline and link; short texts, pictures and the rest of the page are removed, because the repository is public and the terms cover no more; delivers to DE, AT and CH since 2026-12-22 (change 9, Q-IT-18) |

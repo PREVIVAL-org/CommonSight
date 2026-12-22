@@ -44,7 +44,8 @@ final class BsiWarningsFactory implements SourcePluginFactory
             name: 'BSI · Cyber-Sicherheitswarnungen',
             attribution: new Attribution('IT security: Bundesamt für Sicherheit in der Informationstechnik (BSI)', 'https://www.bsi.bund.de/', new License('BSI terms of use: non-commercial use serving IT security, source named', 'https://www.bsi.bund.de/DE/Service/Nutzungsbedingungen/Nutzungsbedingungen_node.html')),
             layer: 'itsecurity',
-            scopes: [Scope::DE],
+            // Every country: what a product advisory says holds in all of them (Q-IT-18).
+            scopes: Scope::countries(),
             schedule: new SourceSchedule(self::INTERVAL_SEC),
             expectations: SourceExpectations::events(),
             order: 10,
@@ -68,6 +69,6 @@ final class BsiWarningsFactory implements SourcePluginFactory
 
     private static function feed(): AdvisoryFeed
     {
-        return new AdvisoryFeed('bsi-warnings', 'BSI', 'https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml');
+        return new AdvisoryFeed('bsi-warnings', 'BSI', 'https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_CSW.xml', Scope::DE);
     }
 }

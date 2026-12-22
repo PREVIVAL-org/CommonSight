@@ -17,6 +17,11 @@ final readonly class AdvisoryItem implements Item
         public ?AdvisoryLevel $level = null,
         /** what of a private person it concerns; set by the layer, which delivers no advisory without one (Q-IT-13) */
         public ?AdvisoryCategory $category = null,
+        /**
+         * issued by the authority of another country than the one it is delivered for (Q-IT-18); the layer counts an
+         * advisory only in the country of its issuer (Q-IT-14), the snapshot does not carry it
+         */
+        public bool $abroad = false,
     ) {
         if ($summary === '' || $reference === '') {
             throw new \InvalidArgumentException('Advisory with an empty summary or reference: ' . $common->id);
@@ -30,12 +35,12 @@ final readonly class AdvisoryItem implements Item
 
     public function withCommon(ItemCommon $common): static
     {
-        return new self($common, $this->summary, $this->reference, $this->level, $this->category);
+        return new self($common, $this->summary, $this->reference, $this->level, $this->category, $this->abroad);
     }
 
     public function withCategory(AdvisoryCategory $category): self
     {
-        return new self($this->common, $this->summary, $this->reference, $this->level, $category);
+        return new self($this->common, $this->summary, $this->reference, $this->level, $category, $this->abroad);
     }
 
     /** @return array<string, mixed> */

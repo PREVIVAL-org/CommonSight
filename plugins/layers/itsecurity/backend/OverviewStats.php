@@ -8,7 +8,7 @@ use CommonSight\Model\Item\AdvisoryCategory;
 use CommonSight\Model\Stats\LayerStats;
 use CommonSight\Model\Value\UtcInstant;
 
-/** The advisories of a country in figures, for the situation answer (Q-IT-14). */
+/** The advisories of the authorities of a country in figures, for the situation answer (Q-IT-14). */
 final readonly class OverviewStats implements LayerStats
 {
     /** @param array<string, int> $categories number of advisories by category */

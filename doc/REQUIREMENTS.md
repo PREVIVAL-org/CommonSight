@@ -1,6 +1,6 @@
 # Requirements: CommonSight
 
-As of: 2026-12-20 (IT security: layer `itsecurity`, view "IT-Security", Q-IT-01 to Q-IT-09, U-37, U-38, R-07, changes to U-02, U-20, U-62, U-80; and its changes 1 to 5 of the same day: level, CERT-Bund, categories for private persons, block `itsecurity` of the situation answer, Q-IT-10 to Q-IT-15; the views renamed on the product owner's instruction, so that the tabs do not wrap on a phone: "Warnungen & Ereignisse" is now "Warnungen", "IT-Sicherheit" is now "IT-Security", the same word in German and English); before: 2026-12-16 (integrations, forum thread for a warning: X-01 to X-08, X-WT-01 to X-WT-08; wind direction and gusts of the weather places: Q-WE-06; wind line in the tooltip: Q-WE-07, changes to D-16, K-07); before: 2026-12-13 (language model for the topics of the news: F-21 to F-23, Q-NE-08 to Q-NE-11, changes to Q-NE-04, Q-NE-07)
+As of: 2026-12-22 (IT security, change 9: the advisories of all authorities in every country, Q-IT-18, changes to Q-IT-08, Q-IT-09, Q-IT-14); before: 2026-12-20 (IT security: layer `itsecurity`, view "IT-Security", Q-IT-01 to Q-IT-09, U-37, U-38, R-07, changes to U-02, U-20, U-62, U-80; and its changes 1 to 5 of the same day: level, CERT-Bund, categories for private persons, block `itsecurity` of the situation answer, Q-IT-10 to Q-IT-15; the views renamed on the product owner's instruction, so that the tabs do not wrap on a phone: "Warnungen & Ereignisse" is now "Warnungen", "IT-Sicherheit" is now "IT-Security", the same word in German and English); before: 2026-12-16 (integrations, forum thread for a warning: X-01 to X-08, X-WT-01 to X-WT-08; wind direction and gusts of the weather places: Q-WE-06; wind line in the tooltip: Q-WE-07, changes to D-16, K-07); before: 2026-12-13 (language model for the topics of the news: F-21 to F-23, Q-NE-08 to Q-NE-11, changes to Q-NE-04, Q-NE-07)
 This document describes the **functional scope** of CommonSight.
 
 ---
@@ -65,7 +65,9 @@ Guiding principles (**MUST**):
 | `nature` | "Naturgefahren (Erdbeben)" (natural hazards (earthquakes)) | USGS | USGS | USGS |
 | `traffic` | "Verkehr" (traffic) | Autobahn GmbH | ÖAMTC (GeoRSS) | **no data**, status "Zugang benötigt" (access required) |
 | `news` | "Nachrichten" (news) | tagesschau, ORF, SRF (country-independent, order per country) | <- | <- |
-| `itsecurity` | "IT-Security" (IT security; 2026-12-20, not on the map, Q-IT-01) | BSI (Cyber-Sicherheitswarnungen, Bürger-CERT) | CERT.at | BACS |
+| `itsecurity` | "IT-Security" (IT security; 2026-12-20, not on the map, Q-IT-01) | BSI (Cyber-Sicherheitswarnungen, Bürger-CERT, CERT-Bund) | CERT.at | BACS |
+
+Of `itsecurity` every country also shows what the authorities of the other two publish (change 9 to 3.11, Q-IT-18, 2026-12-22).
 
 ---
 
@@ -638,6 +640,38 @@ The forum box shows IT security as a fourth tile beside the countries, with a PR
 Changed by this: Q-IT-15 gets the field `level`; its other fields and criteria stay. The note of change 5 "the forum box does not show the block yet" no longer holds: the box of previval.org shows it since 2026-12-20.
 
 *Assumed without asking: all delivered advisories decide the level, not only those of the last 7 days (as proposed in the review and confirmed); the answer keeps `schema` 1, because a field is added and nothing changes; `highest` stays; the forum box of previval.org is switched to `itsecurity.level` after the deploy and shows "Nicht verfügbar" for `null`; `box/situation.js` of the repository is not changed. To expect: the level is 4 most of the time, because only the critical CERT-Bund advisories carry a level (note of change 5).*
+
+#### Change 9 to 3.11: the advisories of all authorities in every country
+
+> **Status: Approved by the product owner on 2026-12-22.** Written the same day after the product owner's report ("selecting Austria or Switzerland for IT sec does not display data"), instruction ("A problem with an office suite belongs to all countries in the world") and decision of the same day ("On all countries: all informations"): every country shows all advisories of all five sources. A first draft that kept phishing, fraud and banking in the country of their issuer was withdrawn the same day.
+
+So far a country showed only what its own authority published. CERT.at and the BACS publish one or two entries a month, mostly on software that companies run, so AT and CH were empty most of the time (on 2026-12-22: CERT.at three warnings in 30 days, all on Microsoft IIS and F5 BIG-IP; BACS nothing newer than 18 November), although the vulnerabilities the BSI reports on browsers, phones and office programs are the same there.
+
+| ID | Requirement | Prio |
+|---|---|---|
+| Q-IT-18 | **Advisories of all authorities in every country:** each of the five sources (Q-IT-03 to Q-IT-06, Q-IT-11) is fetched for DE, AT and CH, and every country delivers the advisories of all of them, whatever their category: the three lists are the same. The item is the same in every country; `source` names the issuer. Window, order and duplicates (Q-IT-07, Q-IT-11), category and filter for private persons (Q-IT-12, Q-IT-13) hold for every source in every country | MUST |
+| Q-IT-03 to Q-IT-06, Q-IT-11 | *(changed)* "DE", "AT" and "CH" in these requirements name the country of the issuer, no longer the only country that shows its advisories (Q-IT-18) | MUST |
+| Q-IT-08 | *(changed)* Every country has five sources. If one fails or cannot be read (also the BACS page without a readable entry), the country is `partial` with the items of the others and the last good items of the failed one (F-05); the fetch of a country is failed only when all its sources fail | MUST |
+| Q-IT-09 | *(changed)* Every source is fetched every 30 minutes for each of the three countries; the numbers of requests of Q-IT-09 hold per country. The pages of the BSI warnings (Q-IT-10) and the CSAF documents (Q-IT-16) that were read are kept for all countries and not requested again per country | SHOULD |
+| Q-IT-14 | *(changed)* `stats.overview` of a country counts only the delivered advisories of its own authorities. So the sums of Q-IT-15 and the level of Q-IT-17 count every advisory once, in the country of its issuer, and stay what they were | MUST |
+| U-37 | *(changed)* The status line of the view names the authorities of all three countries, the one of the selected country first: DE "BSI · CERT.at · BACS", AT "CERT.at · BSI · BACS", CH "BACS · BSI · CERT.at", linking to the one of the selected country | SHOULD |
+
+**Acceptance criteria of change 9** (now is `2026-12-20T10:00:00Z`; every source not named delivers nothing that is shown)
+
+- **Q-IT-18.AC01** Given the Bürger-CERT warning `WID-TW-2026-0412` "Google Chrome: Mehrere Schwachstellen" of 14 December, then DE, AT and CH each deliver it, with the same id, `reference`, title, link and `summary`, source "BSI Bürger-CERT" and category `browser`, and each has the status `ok`.
+- **Q-IT-18.AC02** Given an advisory of another authority, then every country delivers it as its own country does: the CERT.at warning "Kritische Sicherheitslücke in Google Chrome - aktiv ausgenutzt - Updates verfügbar" in DE, AT and CH with source "CERT.at" and without `summary`; the critical CERT-Bund advisory `WID-SEC-2026-5413` "Apple iOS: Mehrere Schwachstellen" of 18 December in AT and CH with source "CERT-Bund", category `mobile`, `level` `rank` 4 and its short text.
+- **Q-IT-18.AC03** Given an advisory with the category `accounts` or `payment`, then every country delivers it like any other: the BACS entries "Kryptowallet-Phishing: Briefe mit QR-Code im Umlauf" and "Betrugsversuche im E-Banking nehmen zu" of 18 December are delivered by CH, DE and AT with source "BACS"; the Bürger-CERT warning "Phishing-Welle im Namen der Sparkassen" by DE, AT and CH.
+- **Q-IT-18.AC04** Given the Bürger-CERT warning `WID-TW-2026-0413` of 18 December, a BACS entry "Schwachstelle in QNAP-Geräten: Updates einspielen" of 15 December, the BSI warning of 11 December and the CERT.at warning of 10 December, then AT delivers them in this order.
+- **Q-IT-08.AC02** *(retired by change 9, replaced by Q-IT-08.AC05)*
+- **Q-IT-08.AC05** Given CH delivered a BACS entry and all sources answered, when the BACS page is then delivered without a single readable entry while the other sources answer, then CH has the status `partial` and still delivers that entry.
+- **Q-IT-08.AC06** Given the CERT.at feed answers with an error and the Bürger-CERT feed delivers `WID-TW-2026-0412`, then AT has the status `partial` and delivers `WID-TW-2026-0412`.
+- **Q-IT-09.AC01** *(retired by change 9, replaced by Q-IT-09.AC02)*
+- **Q-IT-09.AC02** Given a source was fetched for the three countries 29 minutes ago, when the fetcher runs, then it sends no request to it; given 30 minutes ago, then it sends exactly one for each country, three in all.
+- **Q-IT-14.AC04** Given the Bürger-CERT warning of Q-IT-18.AC01 and the CERT.at warning of Q-IT-18.AC02 (10 December), so that every country delivers both, then `stats.overview` of DE has `count` 1, `browser` 1 and `newest` the time of the Bürger-CERT warning, that of AT `count` 1, `browser` 1 and `newest` the time of the CERT.at warning, and that of CH `count` 0 and `newest` `null`.
+
+Changed by this: Q-IT-08.AC01, AC03 and AC04, Q-IT-13.AC02 and Q-IT-14.AC02 hold with "the other sources deliver nothing that is shown"; the manual case Q-IT-15.AC01.TC02 (the `count` of the block equals the entries of the three views together) no longer holds and is replaced. The frontend is not changed: the view shows what the snapshot of the selected country delivers (U-37.AC02), and the empty state of U-37.AC05 stays for a country without any advisory.
+
+*Decided with the product owner on 2026-12-22: all advisories in all countries. Assumed without asking: the country selection stays in the view although the three lists are the same (U-37); the same vulnerability reported by two authorities appears twice, as two advisories with their own links (no merging across issuers); the item does not say which country its issuer belongs to, `source` is enough; an operator who switches CERT.at or BACS off (R-07) removes it from all three countries, and the terms of R-07 are the same for every country, so the README table stays; the status line names all three authorities also when one is switched off; three times the requests to each source (6 instead of 2 an hour for the feeds), as `usgs` and the Open-Meteo sources already do; the layer notice ("der nationalen Stellen für IT-Sicherheit") stays. To expect: almost everything shown comes from the BSI.*
 
 ## 4. Assessment logic (classification of measured values)
 

@@ -37,7 +37,8 @@ final class CertAtFactory implements SourcePluginFactory
             name: 'CERT.at · Warnungen',
             attribution: new Attribution('IT security: CERT.at', 'https://www.cert.at/de/warnungen/', new License('no terms for reuse published (all rights reserved)', 'https://www.cert.at/de/ueber-uns/impressum')),
             layer: 'itsecurity',
-            scopes: [Scope::AT],
+            // Every country: what a product advisory says holds in all of them (Q-IT-18).
+            scopes: Scope::countries(),
             schedule: new SourceSchedule(self::INTERVAL_SEC),
             expectations: SourceExpectations::events(),
             order: 10,
@@ -56,6 +57,6 @@ final class CertAtFactory implements SourcePluginFactory
 
     private static function feed(): AdvisoryFeed
     {
-        return new AdvisoryFeed('cert-at', 'CERT.at', 'https://www.cert.at/cert-at.de.warnings.rss_2.0.xml');
+        return new AdvisoryFeed('cert-at', 'CERT.at', 'https://www.cert.at/cert-at.de.warnings.rss_2.0.xml', Scope::AT);
     }
 }

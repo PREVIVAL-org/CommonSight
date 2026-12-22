@@ -24,6 +24,8 @@
     "name": "BACS · Aktuelle Vorfälle",
     "layer": "itsecurity",
     "scopes": [
+      "DE",
+      "AT",
       "CH"
     ],
     "order": 10,
@@ -41,7 +43,9 @@
     "name": "BSI · Cyber-Sicherheitswarnungen",
     "layer": "itsecurity",
     "scopes": [
-      "DE"
+      "DE",
+      "AT",
+      "CH"
     ],
     "order": 10,
     "attribution": {
@@ -58,7 +62,9 @@
     "name": "CERT.at · Warnungen",
     "layer": "itsecurity",
     "scopes": [
-      "AT"
+      "DE",
+      "AT",
+      "CH"
     ],
     "order": 10,
     "attribution": {
@@ -75,7 +81,9 @@
     "name": "BSI · Bürger-CERT",
     "layer": "itsecurity",
     "scopes": [
-      "DE"
+      "DE",
+      "AT",
+      "CH"
     ],
     "order": 20,
     "attribution": {
@@ -92,7 +100,9 @@
     "name": "BSI · CERT-Bund",
     "layer": "itsecurity",
     "scopes": [
-      "DE"
+      "DE",
+      "AT",
+      "CH"
     ],
     "order": 30,
     "attribution": {

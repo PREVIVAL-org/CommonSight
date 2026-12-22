@@ -86,7 +86,7 @@ The news panel shows only headline, link and time of each article.
 
 ### IT security
 
-The view "IT-Security" (layer `itsecurity`) is written for private persons: it shows only advisories whose headline names something they use (smartphone, computer, browser, apps, router, smart home, banking, accounts), found by a keyword list, with headline, link, time, that category and the level of the issuer where it gives one; the short text only for the two BSI sources that give one (Bürger-CERT, CERT-Bund). Terms checked on 2026-12-20. **CERT.at and BACS:** ask the provider for its consent before going live, or switch the source off in `config.php` (`'cert-at' => ['enabled' => false]`, `'bacs' => ['enabled' => false]`).
+The view "IT-Security" (layer `itsecurity`) is written for private persons: it shows only advisories whose headline names something they use (smartphone, computer, browser, apps, router, smart home, banking, accounts), found by a keyword list, with headline, link, time, that category and the level of the issuer where it gives one; the short text only for the two BSI sources that give one (Bürger-CERT, CERT-Bund). All five sources deliver to all three countries, so every country shows the same list. Terms checked on 2026-12-20. **CERT.at and BACS:** ask the provider for its consent before going live, or switch the source off in `config.php` (`'cert-at' => ['enabled' => false]`, `'bacs' => ['enabled' => false]`).
 
 | Source (plugin) | Data | Licence and terms | Use allowed? |
 | --- | --- | --- | --- |

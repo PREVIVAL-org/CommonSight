@@ -378,7 +378,10 @@ final class ThreadPostingTest extends TestCase
             array_map(static fn(array $p): ?string => $p['label'] ?? null, $call['paragraphs']),
         );
         foreach ($call['paragraphs'] as $paragraph) {
-            self::assertStringStartsWith($paragraph['label'] ?? '', $paragraph['text']);
+            // The last paragraph has no label, and there is nothing to start with.
+            if (isset($paragraph['label'])) {
+                self::assertStringStartsWith($paragraph['label'], $paragraph['text']);
+            }
         }
         // X-WT-07.AC03.TC01
         self::assertSame('IT-SECURITY Google Chrome: Mehrere Schwachstellen', $preview->title);

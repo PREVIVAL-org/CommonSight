@@ -13,4 +13,4 @@
 | Volume | the feed holds the last 50 entries; the layer keeps those of the last 30 days, often none |
 | Quirks | the feed "Aktuelles" (`cert-at.de.current.rss_2.0.xml`) and the daily reports are not used; the description is read by the feed reader but dropped by the mapper |
 | Code | only `CertAtFactory`; feed reader (`CommonSight\Sdk\News\NewsFeedParser`) and mapper (`CommonSight\Sdk\Advisory`) are parts of the SDK |
-| History | added on 2026-12-20 (REQUIREMENTS 3.11); the recording is shortened by hand: the texts of the warnings (`description`) are emptied, headlines, links and dates kept, because the repository is public and the terms cover no more |
+| History | added on 2026-12-20 (REQUIREMENTS 3.11); the recording is shortened by hand: the texts of the warnings (`description`) are emptied, headlines, links and dates kept, because the repository is public and the terms cover no more; delivers to DE, AT and CH since 2026-12-22 (change 9, Q-IT-18) |

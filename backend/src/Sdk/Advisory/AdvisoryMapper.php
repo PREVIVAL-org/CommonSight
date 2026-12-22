@@ -15,7 +15,8 @@ use CommonSight\Sdk\Text\SafeUrl;
 
 /**
  * Maps a feed entry to an advisory (Q-IT-02): the id of the entry as the issuer gives it (guid or number), otherwise
- * its link; with its level where the source found one (LeveledEntry). An entry without a headline or without an
+ * its link; with its level where the source found one (LeveledEntry), and marked as from abroad when it is fetched
+ * for another country than the one of its issuer (Q-IT-18). An entry without a headline or without an
  * http(s) link cannot be shown and is left out (Q-IT-08).
  */
 final class AdvisoryMapper implements ItemMapper
@@ -50,6 +51,7 @@ final class AdvisoryMapper implements ItemMapper
             $this->feed->withSummary && $record->description !== '' ? $record->description : null,
             $this->feed->idIsReference && $record->id !== '' ? $record->id : null,
             $level,
+            abroad: $context->scope !== $this->feed->country,
         );
     }
 }

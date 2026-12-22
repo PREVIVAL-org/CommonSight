@@ -1,0 +1,15 @@
+{
+    "recordedAt": "2026-12-20T10:22:42Z",
+    "requests": [
+        {
+            "signature": "GET https://www.cert.at/cert-at.de.warnings.rss_2.0.xml",
+            "status": 200,
+            "headers": {
+                "etag": "\"6b256ae1-4f90a\"",
+                "lastModified": "Fri, 18 Dec 2026 17:18:25 GMT",
+                "contentType": "text/xml"
+            },
+            "file": "001.xml"
+        }
+    ]
+}
