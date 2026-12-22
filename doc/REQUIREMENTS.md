@@ -1,6 +1,6 @@
 # Requirements: CommonSight
 
-As of: 2026-12-22 (IT security, change 9: the advisories of all authorities in every country, Q-IT-18, changes to Q-IT-08, Q-IT-09, Q-IT-14); before: 2026-12-20 (IT security: layer `itsecurity`, view "IT-Security", Q-IT-01 to Q-IT-09, U-37, U-38, R-07, changes to U-02, U-20, U-62, U-80; and its changes 1 to 5 of the same day: level, CERT-Bund, categories for private persons, block `itsecurity` of the situation answer, Q-IT-10 to Q-IT-15; the views renamed on the product owner's instruction, so that the tabs do not wrap on a phone: "Warnungen & Ereignisse" is now "Warnungen", "IT-Sicherheit" is now "IT-Security", the same word in German and English); before: 2026-12-16 (integrations, forum thread for a warning: X-01 to X-08, X-WT-01 to X-WT-08; wind direction and gusts of the weather places: Q-WE-06; wind line in the tooltip: Q-WE-07, changes to D-16, K-07); before: 2026-12-13 (language model for the topics of the news: F-21 to F-23, Q-NE-08 to Q-NE-11, changes to Q-NE-04, Q-NE-07)
+As of: 2026-12-22 (forum threads, change 3 to 13, tag in the title and one thread per IT security entry, X-WT-05, X-WT-11, X-WT-16; IT security, change 10, general and country related advisories, Q-IT-19; selector of the level in "Warnungen" and "IT-Security", U-39, extension of U-62; IT security, change 9: the advisories of all authorities in every country, Q-IT-18, changes to Q-IT-08, Q-IT-09, Q-IT-14); before: 2026-12-20 (IT security: layer `itsecurity`, view "IT-Security", Q-IT-01 to Q-IT-09, U-37, U-38, R-07, changes to U-02, U-20, U-62, U-80; and its changes 1 to 5 of the same day: level, CERT-Bund, categories for private persons, block `itsecurity` of the situation answer, Q-IT-10 to Q-IT-15; the views renamed on the product owner's instruction, so that the tabs do not wrap on a phone: "Warnungen & Ereignisse" is now "Warnungen", "IT-Sicherheit" is now "IT-Security", the same word in German and English); before: 2026-12-16 (integrations, forum thread for a warning: X-01 to X-08, X-WT-01 to X-WT-08; wind direction and gusts of the weather places: Q-WE-06; wind line in the tooltip: Q-WE-07, changes to D-16, K-07); before: 2026-12-13 (language model for the topics of the news: F-21 to F-23, Q-NE-08 to Q-NE-11, changes to Q-NE-04, Q-NE-07)
 This document describes the **functional scope** of CommonSight.
 
 ---
@@ -673,6 +673,23 @@ Changed by this: Q-IT-08.AC01, AC03 and AC04, Q-IT-13.AC02 and Q-IT-14.AC02 hold
 
 *Decided with the product owner on 2026-12-22: all advisories in all countries. Assumed without asking: the country selection stays in the view although the three lists are the same (U-37); the same vulnerability reported by two authorities appears twice, as two advisories with their own links (no merging across issuers); the item does not say which country its issuer belongs to, `source` is enough; an operator who switches CERT.at or BACS off (R-07) removes it from all three countries, and the terms of R-07 are the same for every country, so the README table stays; the status line names all three authorities also when one is switched off; three times the requests to each source (6 instead of 2 an hour for the feeds), as `usgs` and the Open-Meteo sources already do; the layer notice ("der nationalen Stellen für IT-Sicherheit") stays. To expect: almost everything shown comes from the BSI.*
 
+#### Change 10 to 3.11: general and country related advisories
+
+> **Status: Approved by the product owner on 2026-12-22.** Written the same day after the product owner's instructions ("Classification: General information + country related information"; for the forum: "[IT-SECURITY] on global sec issues, [CH IT-SECURITY] on country related").
+
+Every country shows all advisories (Q-IT-18). They are of two sorts: a vulnerability of a product is the same everywhere; phishing in the name of an authority or fraud around a bank concerns the country it happens in. The advisory says which it is, so that whoever shows it (today the forum thread, X-WT-11) can name the country.
+
+| ID | Requirement | Prio |
+|---|---|---|
+| Q-IT-19 | **Country an advisory concerns:** the kind `advisory` gets the optional field `affectedCountry` (`DE`, `AT`, `CH`). The layer sets it to the country of the issuer for an advisory with the category `payment` or `accounts` (Q-IT-12): it is country related. An advisory of any other category (`mobile`, `browser`, `computer`, `network`, `smarthome`, `apps`) is general and has no `affectedCountry`. The field is the same in whichever country the advisory is delivered | MUST |
+
+**Acceptance criteria of change 10** (now is `2026-12-20T10:00:00Z`)
+
+- **Q-IT-19.AC01** Given the BACS entries "Kryptowallet-Phishing: Briefe mit QR-Code im Umlauf" (`accounts`) and "Betrugsversuche im E-Banking nehmen zu" (`payment`) of 18 December, then CH, DE and AT each deliver them with `affectedCountry` `CH`; given the Bürger-CERT warning "Phishing-Welle im Namen der Sparkassen" (`accounts`), then DE, AT and CH each deliver it with `affectedCountry` `DE`.
+- **Q-IT-19.AC02** Given the Bürger-CERT warning "Google Chrome: Mehrere Schwachstellen" (`browser`), then DE, AT and CH each deliver it without `affectedCountry`.
+
+*Assumed without asking: the category decides, no second keyword list: `payment` and `accounts` are country related, the six product categories general (a data leak of a world-wide service is then counted to the country of the authority that reports it); the country is that of the issuer, the title is not searched for a country; the name `affectedCountry`; the view "IT-Security" does not show the field yet.*
+
 ## 4. Assessment logic (classification of measured values)
 
 Principle: these are **display categories, not an official cross-country warning scale**. The logic is a pure function without side effects and gets unit tests.
@@ -832,6 +849,31 @@ Technology: MapLibre GL with PMTiles, map style from the theming variables.
 | U-34 | Incremental loading: first 60 items, "Weitere Einträge anzeigen (N)" (show more items (N)) | MUST |
 | U-35 | Empty states with cause: "Datenzugang noch nicht eingerichtet", "Quelle derzeit nicht verfügbar", "Keine passenden Einträge", "Keine Einträge im abgefragten Umfang", "Daten werden abgerufen ..." (data access not set up yet, source currently not available, no matching items, no items in the queried scope, fetching data ...); below that the layer notice and "Originalquelle öffnen" (open original source) | MUST |
 | U-36 | The layer notice is below the list | MUST |
+
+#### Change 1 to 7.5: selector of the level ("Warnstufe")
+
+> **Status: Approved by the product owner on 2026-12-22.** Written the same day after the product owner's request ("Criticality selector in warnings and IT sec overviews") and decisions of the same day: a lowest level is chosen, entries without a level are hidden while a level is chosen, the choice is part of the address.
+
+| ID | Requirement | Prio |
+|---|---|---|
+| U-39 | **Selector "Warnstufe":** the list of a layer whose entries carry a level (today `warnings` in "Warnungen" and `itsecurity` in "IT-Security") has, after the text filter, a select field "Warnstufe" with "Alle" (default), "ab Mäßig", "ab Schwer" and "nur Extrem". A level chosen shows the entries of that level and higher on the scale Gering, Mäßig, Schwer, Extrem: for a warning its severity, for an advisory the rank of its level in the same wording (U-38). An entry without a level (a warning of unknown severity, an advisory whose issuer gives none) is shown only with "Alle". The selector and the text filter (U-30) both count, also in the section "Grenzgebiet"; a choice that leaves no entry of a layer that has some shows "Keine passenden Einträge" (U-35). The map, the map notice and the status line are not filtered | MUST |
+| U-62 | *(extended)* **Level in the address:** the chosen level is part of the address as `level` with `moderate`, `severe` or `extreme` (`?country=DE&view=events&level=severe`), whatever the case; "Alle" has no `level`, and any other value counts as "Alle". A link with `level` opens the list with that level chosen; the address follows the selector. Another view or another layer of the list resets the level to "Alle"; another country or region keeps it. Where the list has no selector (the overview, "Messwerte", a layer without levels) `level` has no effect and is not kept | MUST |
+
+**Acceptance criteria of U-39** (warnings W-Gering, W-Mäßig, W-Schwer, W-Extrem and W-Unbekannt, one per severity; advisories A1 to A4 with the ranks 1 to 4 and A0 without a level)
+
+- **U-39.AC01** Given "Warnungen" with the layer `warnings`, or "IT-Security", then the controls show the select field "Warnstufe" with the choices "Alle", "ab Mäßig", "ab Schwer", "nur Extrem" in this order, and "Alle" is chosen.
+- **U-39.AC02** Given "Messwerte", or "Warnungen" with the layer `nature` or `traffic`, then there is no field "Warnstufe".
+- **U-39.AC03** Given the five warnings, then "Alle" shows all five, "ab Mäßig" shows W-Mäßig, W-Schwer and W-Extrem, "ab Schwer" shows W-Schwer and W-Extrem, and "nur Extrem" shows W-Extrem.
+- **U-39.AC04** Given the five advisories, then "Alle" shows all five, "ab Mäßig" shows A2, A3 and A4, "ab Schwer" shows A3 and A4, and "nur Extrem" shows A4.
+- **U-39.AC05** Given advisories on Google Chrome with rank 4 and with rank 1 and one on Mozilla Firefox with rank 3, when "ab Schwer" is chosen and "chrome" typed into the text filter, then only the one on Chrome with rank 4 is shown.
+- **U-39.AC06** Given advisories A0 and A2 only, when "nur Extrem" is chosen, then the list shows "Keine passenden Einträge" and no entry.
+- **U-39.AC07** Given entries beyond the border near the selection, when a level is chosen, then the section "Grenzgebiet" shows of them the same levels as the list above.
+- **U-39.AC08** Given the address `?country=AT&view=events&level=severe`, then "Warnungen" opens with "ab Schwer" chosen and shows W-Schwer and W-Extrem; `level=moderate` and `level=EXTREME` choose "ab Mäßig" and "nur Extrem"; `level=minor`, `level=5` or no `level` choose "Alle". The same holds for "IT-Security".
+- **U-39.AC09** Given "Warnungen" at `?country=AT&view=events`, when the visitor chooses "ab Schwer", then the address is `?country=AT&view=events&level=severe`; with the text filter "Wien" it is `?country=AT&view=events&q=Wien&level=severe`; when the visitor chooses "Alle" again, then it has no `level`.
+- **U-39.AC10** Given "Warnungen" with "ab Schwer" chosen, when the visitor switches to "IT-Security" or to the layer `nature`, then "Alle" is chosen and the address has no `level`; when the visitor instead chooses another region or country, then "ab Schwer" stays chosen and in the address.
+- **U-39.AC11** Given the address `?country=AT&level=severe` (overview) or `?country=AT&view=measurements&level=severe`, then the page starts without a level and the address loses `level`.
+
+*Decided with the product owner on 2026-12-22: a lowest level instead of single levels; entries without a level hidden while a level is chosen; the choice in the address, not saved in the browser. Assumed without asking: the label "Warnstufe" and the wording of the choices; no choice "ab Gering" (it would only hide the entries without a level); the selector stands after the text filter; the level stays when country or region change and is reset with the view or the layer, like the text filter (U-62.AC03); choosing a level starts the incremental loading again (U-34); the map, the map notice and the counts of the status line stay unfiltered; which layers have the selector is said by the layer package (`levelFilter` of its user interface part). To expect: in "IT-Security" a chosen level leaves few entries, because only the BSI warnings and the critical CERT-Bund advisories carry a level (4 of 44 on 2026-12-22).*
 
 ### 7.6 Boxes per kind of item
 
@@ -1155,6 +1197,36 @@ Status: **Approved** by the product owner on 2026-12-20. Written after the feedb
 Retired by this change, because the statement they checked no longer holds: X-WT-05.AC01, AC02; X-WT-06.AC01; X-WT-07.AC01; X-WT-11.AC01, AC02; X-WT-12.AC01 to AC04. Their test cases and tests are marked retired and replaced.
 
 *Decided with the product owner (review of 2026-12-20, "as proposed"): the direct link works through the filter in the address, not through a parameter that opens one entry; the source link stays the one the source delivers, because most sources (DWD, GeoSphere Austria, Alertswiss, MeteoAlarm) only deliver the address of their overview; the link text is "Im Lagezentrum ansehen"; "Warninhalt" and "Maßnahmenempfehlung" follow how the source labels its texts, so a source that mixes them is posted mixed; the form for IT security follows that of the warnings. Assumed without asking: existing threads stay as they are; the filter in the address works for every list view and every visitor, not only for links from the forum; a filter can show several entries, or none once the entry is gone; the labels are bold in the forum only, the preview is plain text; 200 and 100 characters as limits.*
+
+### 13.5 Change 3 to 13: tag in the title of a thread, one thread per IT security entry
+
+Status: **Approved** by the product owner on 2026-12-22. Written the same day after the product owner's instructions ("Add country code to thread title. Also uppercase "Warnstufe" => "DE WARNSTUFE Gering ...."; then: "Make it this way: [DE WARNSTUFE] and [IT-SECURITY] on global sec issues, [CH IT-SECURITY] on country related"), given when the review of change 9 to 3.11 showed that the same IT security entry, now shown in all three countries (Q-IT-18), could get a thread from each of them.
+
+| ID | Requirement | Prio |
+|---|---|---|
+| X-WT-05 | *(changed)* **Title:** "[<country> WARNSTUFE] <level> <hazard>: <area>", e.g. "[CH WARNSTUFE] Gelb Schneefall: Bregaglia": in brackets the code of the country of the warning (`DE`, `AT`, `CH`; for a warning of the border zone the code of its own country, e.g. `IT`) and "WARNSTUFE" in capitals. Level, hazard, the replacement of an unknown hazard and the cut to 255 characters as before. The label "Warnstufe:" of the first post is unchanged | MUST |
+| X-WT-11 | *(changed)* **Title of an IT security thread:** "[IT-SECURITY] " and the title of the entry as delivered for a general entry; "[<country> IT-SECURITY] " for a country related one, with the country it concerns (`affectedCountry`, Q-IT-19), e.g. "[CH IT-SECURITY] Phishing im Namen der Eidgenössischen Steuerverwaltung (ESTV)". The country the entry is shown for when the thread is created plays no part. Cut to 255 characters with "…" | MUST |
+| X-WT-16 | **One thread per IT security entry:** the key of an IT security entry (X-WT-04, X-WT-10) is the same for all three countries: `DE`, the layer and the item id, whatever country the entry is shown for. A thread created from the view of one country is `done` with its link in the views of the others. Warnings keep the key with their scope | MUST |
+| X-WT-07 | *(changed)* The preview shows these titles | MUST |
+
+**Acceptance criteria of change 3** (W, W1 and E1 as in change 2)
+
+- **X-WT-05.AC06** *(replaces AC03)* Given W (CH), then the title is "[CH WARNSTUFE] Gelb Schneefall: Bregaglia"; given the AT warning W1 with the hazard "Murgang", then "[AT WARNSTUFE] Orange Murgang: Wien, Niederösterreich".
+- **X-WT-05.AC07** *(replaces AC04)* Given a CH warning without colour level, severity `Severe`, hazard "Hochwasser", area "Wallis", then the title is "[CH WARNSTUFE] Schwer Hochwasser: Wallis" and the first line of the post is "Warnstufe: Schwer".
+- **X-WT-05.AC08** *(replaces AC05)* Given W with an area of 300 characters, then the title has 255 characters, starts with "[CH WARNSTUFE] Gelb Schneefall: " and ends with "…".
+- **X-WT-05.AC09** Given a warning of the border zone with the country `IT`, level yellow, hazard snow and area "Vinschgau", then the title is "[IT WARNSTUFE] Gelb Schnee: Vinschgau".
+- **X-WT-11.AC05** *(replaces AC03)* Given the entry "DrayTek Vigor: Mehrere Schwachstellen" without `affectedCountry`, then the title of the thread is "[IT-SECURITY] DrayTek Vigor: Mehrere Schwachstellen".
+- **X-WT-11.AC06** *(replaces AC04)* Given such an entry with a title of 300 characters, then the title of the thread has 255 characters, starts with "[IT-SECURITY] " and ends with "…"; a title of 241 characters stays whole.
+- **X-WT-11.AC07** Given the entry "Google Chrome: Mehrere Schwachstellen" without `affectedCountry`, shown for DE, for AT or for CH, then the title is "[IT-SECURITY] Google Chrome: Mehrere Schwachstellen" each time.
+- **X-WT-11.AC08** Given the entry "Phishing im Namen der Eidgenössischen Steuerverwaltung (ESTV)" with `affectedCountry` `CH`, shown for CH, for DE or for AT, then the title is "[CH IT-SECURITY] Phishing im Namen der Eidgenössischen Steuerverwaltung (ESTV)" each time.
+- **X-WT-16.AC01** Given the entry `bsi-buergercert:2026-0815` shown for DE, for AT or for CH, when its thread is created or its state asked, then the key is `DE|itsecurity|bsi-buergercert:2026-0815` each time.
+- **X-WT-16.AC02** Given the CH warning W, then its key is `CH|warnings|meteoalarm:ch1` as before.
+- **X-WT-07.AC04** *(replaces AC02)* Given the dialog for W, then its preview shows the title of X-WT-05.AC06 and the lines of X-WT-06.AC04 as plain text, the last two as "Originalquelle: MeteoAlarm" and "Im Lagezentrum ansehen".
+- **X-WT-07.AC05** *(replaces AC03)* Given the dialog for the entry of X-WT-12.AC05, then its preview shows the title "[IT-SECURITY] Google Chrome: Mehrere Schwachstellen" and the lines of X-WT-12.AC05.
+
+Retired by this change, because the statement they checked no longer holds: X-WT-05.AC03 to AC05; X-WT-07.AC02, AC03; X-WT-11.AC03, AC04. Their test cases are marked retired and their tests replaced.
+
+*Assumed without asking: one thread for an IT security entry over all countries (X-WT-16), because its title no longer says which country it was created from and three threads with the same title would be the result; the key names `DE` and no new form, so that the threads created for DE entries since 2026-12-20 stay linked; only the word in the title is in capitals, the label "Warnstufe:" in the post stays; the link "Im Lagezentrum ansehen" of an IT security thread opens the country the thread was created from; threads that exist keep their titles; an entry of a snapshot from before Q-IT-19 has no `affectedCountry` and counts as general until its layer is fetched again.*
 
 ## Appendix A: Master data per country
 

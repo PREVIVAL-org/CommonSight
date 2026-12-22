@@ -35,11 +35,11 @@ Common initial state unless stated: the integration `woltlab-thread` as in `X-WT
 
 | ID | Criterion | Method | Initial state | Input / action | Expected result |
 |---|---|---|---|---|---|
-| X-WT-05.AC03.TC01 | AC03 | automated, backend: normal case | W | write the thread | title "Warnstufe Gelb Schneefall: Bregaglia" |
-| X-WT-05.AC03.TC02 | AC03 | automated, backend: hazard named by the source | W1 with hazard `hazard.source`, text "Murgang" | write the thread | title "Warnstufe Orange Murgang: Wien, Niederösterreich" |
-| X-WT-05.AC03.TC03 | AC03 | automated, backend: hazard the plugin does not know | W1 with hazard `source.other.hazard.x` and title "Gewitterwarnung · Orange" | write the thread | title "Warnstufe Orange Gewitterwarnung · Orange: Wien, Niederösterreich" |
-| X-WT-05.AC04.TC01 | AC04 | automated, backend: no colour level | warning without level, severity `Severe`, hazard "Hochwasser", area "Wallis" | write the thread | title "Warnstufe Schwer Hochwasser: Wallis"; first line "Warnstufe: Schwer" |
-| X-WT-05.AC05.TC01 | AC05 | automated, backend: boundary | W with an area of 300 characters "Ä" | write the thread | title of 255 characters, starting with "Warnstufe Gelb Schneefall: " and ending with "…" |
+| X-WT-05.AC03.TC01 | AC03 | *(retired 2026-12-22 by change 13.5, see below)* automated, backend: normal case | W | write the thread | title "Warnstufe Gelb Schneefall: Bregaglia" |
+| X-WT-05.AC03.TC02 | AC03 | *(retired 2026-12-22 by change 13.5, see below)* automated, backend: hazard named by the source | W1 with hazard `hazard.source`, text "Murgang" | write the thread | title "Warnstufe Orange Murgang: Wien, Niederösterreich" |
+| X-WT-05.AC03.TC03 | AC03 | *(retired 2026-12-22 by change 13.5, see below)* automated, backend: hazard the plugin does not know | W1 with hazard `source.other.hazard.x` and title "Gewitterwarnung · Orange" | write the thread | title "Warnstufe Orange Gewitterwarnung · Orange: Wien, Niederösterreich" |
+| X-WT-05.AC04.TC01 | AC04 | *(retired 2026-12-22 by change 13.5, see below)* automated, backend: no colour level | warning without level, severity `Severe`, hazard "Hochwasser", area "Wallis" | write the thread | title "Warnstufe Schwer Hochwasser: Wallis"; first line "Warnstufe: Schwer" |
+| X-WT-05.AC05.TC01 | AC05 | *(retired 2026-12-22 by change 13.5, see below)* automated, backend: boundary | W with an area of 300 characters "Ä" | write the thread | title of 255 characters, starting with "Warnstufe Gelb Schneefall: " and ending with "…" |
 | X-WT-06.AC04.TC01 | AC04 | automated, backend: normal case | W | write the thread | lines, in this order: "Warnstufe: Gelb", "Warnung vor: Schneefall", "Warnregion: Bregaglia", "Gültig ab: 19.12., 18:00", "Gültig bis: 20.12., 12:00", "Warninhalt:" + line break + "Warnung gilt oberhalb von 1200 m ü.M.", "Maßnahmenempfehlung:" + line break + "Das Auto auf Wintertauglichkeit prüfen (Winterreifen).", "Originalquelle: MeteoAlarm" (link `https://meteoalarm.org/de/live/region/CH` on "MeteoAlarm"), "Im Lagezentrum ansehen" (link `https://lagezentrum.example/?country=CH&view=events&q=Bregaglia`) |
 | X-WT-06.AC04.TC02 | AC04 | automated, backend: other country and season | W1 (onset `2026-09-28T10:00:00Z`, expires `2026-09-29T06:00:00Z`) | write the thread | "Gültig ab: 28.09., 12:00", "Gültig bis: 29.09., 08:00", "Originalquelle: GeoSphere Austria" |
 | X-WT-06.AC04.TC03 | AC04 | automated, backend: warning without link | W without link | write the thread | line "Originalquelle: MeteoAlarm" as plain text, without link |
@@ -54,9 +54,9 @@ Common initial state unless stated: the integration `woltlab-thread` as in `X-WT
 
 | ID | Criterion | Method | Initial state | Input / action | Expected result |
 |---|---|---|---|---|---|
-| X-WT-11.AC03.TC01 | AC03 | automated, backend: normal case | E1 with the title "DrayTek Vigor: Mehrere Schwachstellen" | write the thread | title "IT-SECURITY DrayTek Vigor: Mehrere Schwachstellen" |
-| X-WT-11.AC04.TC01 | AC04 | automated, backend: boundary 300 | E1 with a title of 300 characters "Ä" | write the thread | title of 255 characters: "IT-SECURITY ", 242 "Ä" and "…" |
-| X-WT-11.AC04.TC02 | AC04 | automated, backend: boundary 243 | E1 with a title of 243 characters "Ä" | write the thread | title of 255 characters: "IT-SECURITY " and 243 "Ä", no "…" |
+| X-WT-11.AC03.TC01 | AC03 | *(retired 2026-12-22 by change 13.5, see below)* automated, backend: normal case | E1 with the title "DrayTek Vigor: Mehrere Schwachstellen" | write the thread | title "IT-SECURITY DrayTek Vigor: Mehrere Schwachstellen" |
+| X-WT-11.AC04.TC01 | AC04 | *(retired 2026-12-22 by change 13.5, see below)* automated, backend: boundary 300 | E1 with a title of 300 characters "Ä" | write the thread | title of 255 characters: "IT-SECURITY ", 242 "Ä" and "…" |
+| X-WT-11.AC04.TC02 | AC04 | *(retired 2026-12-22 by change 13.5, see below)* automated, backend: boundary 243 | E1 with a title of 243 characters "Ä" | write the thread | title of 255 characters: "IT-SECURITY " and 243 "Ä", no "…" |
 | X-WT-12.AC05.TC01 | AC05 | automated, backend: normal case | E1 | write the thread | lines, in this order: "Warnstufe: Schwer", "Betrifft: Browser", "Veröffentlicht: 18.12., 09:15", "Beschreibung:" + line break + "Google hat mehrere Schwachstellen in Chrome behoben.", "Originalquelle: BSI / Bürger-CERT" (link `https://wid.cert-bund.de/portal/wid/kurzinformationen?id=1` on the source), "Im Lagezentrum ansehen" (link `https://lagezentrum.example/?country=DE&view=itsecurity&q=WID-TW-2026-0412`) |
 | X-WT-12.AC05.TC02 | AC05 | automated, backend: each level and category | E1 with rank 1 and category `mobile`; rank 2 and `payment`; rank 4 and `accounts` | write the thread | "Warnstufe: Gering" and "Betrifft: Smartphone & Tablet"; "Warnstufe: Mäßig" and "Betrifft: Online-Banking & Bezahlen"; "Warnstufe: Extrem" and "Betrifft: Konten & Online-Dienste" |
 | X-WT-12.AC05.TC03 | AC05 | automated, backend: other country | E1 in scope CH, published `2026-07-01T22:30:00Z` | write the thread | "Veröffentlicht: 02.07., 00:30"; the last link starts with `https://lagezentrum.example/?country=CH&view=itsecurity&q=` |
@@ -87,8 +87,8 @@ Common initial state unless stated: the integration `woltlab-thread` as in `X-WT
 | X-WT-15.AC03.TC01 | AC03 | manual: label that is not the beginning | package 1.0.4 | signed `curl` call with op `create`, one paragraph with text "Warnstufe: Gelb" and label "Gelb" | the post shows "Warnstufe: Gelb" without bold |
 | X-WT-15.AC03.TC02 | AC03 | manual: markup in the label | package 1.0.4 | signed call, one paragraph with text and label `<i>x</i>:` | the post shows `<i>x</i>:` as written |
 | X-WT-15.AC04.TC01 | AC04 | manual: call without labels | package 1.0.4 | signed call with op `create` and paragraphs without labels (the call of package 1.0.3) | the post is created as before, without bold |
-| X-WT-07.AC02.TC01 | AC02 | automated, backend: preview of a warning | the fake answers `done` | load the preview of `thread` for W, then carry out | preview title "Warnstufe Gelb Schneefall: Bregaglia"; its lines equal the texts of the paragraphs sent to the forum, the last two "Originalquelle: MeteoAlarm" and "Im Lagezentrum ansehen"; the preview called the forum not at all |
-| X-WT-07.AC03.TC01 | AC03 | automated, backend: preview of an entry | the fake answers `done` | load the preview of `advisory-thread` for E1, then carry out | preview title "IT-SECURITY Google Chrome: Mehrere Schwachstellen"; its lines equal the texts of the paragraphs sent to the forum |
+| X-WT-07.AC02.TC01 | AC02 | *(retired 2026-12-22 by change 13.5, see below)* automated, backend: preview of a warning | the fake answers `done` | load the preview of `thread` for W, then carry out | preview title "Warnstufe Gelb Schneefall: Bregaglia"; its lines equal the texts of the paragraphs sent to the forum, the last two "Originalquelle: MeteoAlarm" and "Im Lagezentrum ansehen"; the preview called the forum not at all |
+| X-WT-07.AC03.TC01 | AC03 | *(retired 2026-12-22 by change 13.5, see below)* automated, backend: preview of an entry | the fake answers `done` | load the preview of `advisory-thread` for E1, then carry out | preview title "IT-SECURITY Google Chrome: Mehrere Schwachstellen"; its lines equal the texts of the paragraphs sent to the forum |
 
 ## Retired by this change
 
@@ -99,3 +99,43 @@ Marked retired in their catalogues, their tests removed or replaced: `X-WT.testc
 - X-WT-15.AC01, AC03, AC04 are manual only: the forum package runs inside the forum (WoltLab classes) and has no automated tests in this repository.
 - X-WT-06.AC01.TC03 (markup of a source is shown as written) stays as it is in `X-WT.testcases.md`: this change does not touch it.
 - U-62 "embedded in a page of another site the address is only used when that page switches it on": unchanged rule, covered by its existing tests; `q` goes through the same switch.
+
+# Test cases for change 3 to 13: tag in the title of a thread, one thread per IT security entry
+
+| Field | Value |
+|---|---|
+| Status | Accepted |
+| Derived from | "13.5 Change 3 to 13: tag in the title of a thread, one thread per IT security entry", approved 2026-12-22 (`doc/REQUIREMENTS.md`) |
+| Accepted by | thomas, 2026-12-22 |
+
+W, W1 and E1 as above (W is a warning of CH, W1 of AT; E1 is a general entry, without `affectedCountry`). **E3**: E1 with the title "Phishing im Namen der Eidgenössischen Steuerverwaltung (ESTV)", category `accounts` and `affectedCountry` `CH`. **Method automated, backend:** `plugins/integrations/woltlab-thread/tests/ThreadPostingTest.php`.
+
+| ID | Criterion | Method | Initial state | Input / action | Expected result |
+|---|---|---|---|---|---|
+| X-WT-05.AC06.TC01 | AC06 | automated, backend: normal case | W | write the thread | title "[CH WARNSTUFE] Gelb Schneefall: Bregaglia" |
+| X-WT-05.AC06.TC02 | AC06 | automated, backend: hazard named by the source | W1 with hazard `hazard.source`, text "Murgang" | write the thread | title "[AT WARNSTUFE] Orange Murgang: Wien, Niederösterreich" |
+| X-WT-05.AC06.TC03 | AC06 | automated, backend: hazard the plugin does not know | W1 with hazard `source.other.hazard.x` and title "Gewitterwarnung · Orange" | write the thread | title "[AT WARNSTUFE] Orange Gewitterwarnung · Orange: Wien, Niederösterreich" |
+| X-WT-05.AC07.TC01 | AC07 | automated, backend: no colour level | W without level, severity `Severe`, hazard "Hochwasser", area "Wallis" | write the thread | title "[CH WARNSTUFE] Schwer Hochwasser: Wallis"; first line "Warnstufe: Schwer" |
+| X-WT-05.AC08.TC01 | AC08 | automated, backend: boundary | W with an area of 300 characters "Ä" | write the thread | title of 255 characters, starting with "[CH WARNSTUFE] Gelb Schneefall: " and ending with "…" |
+| X-WT-05.AC09.TC01 | AC09 | automated, backend: border zone | warning of the scope `border` with `country` `IT`, level yellow, hazard `hazard.snow`, area "Vinschgau" | write the thread | title "[IT WARNSTUFE] Gelb Schnee: Vinschgau" |
+| X-WT-11.AC05.TC01 | AC05 | automated, backend: normal case | E1 with the title "DrayTek Vigor: Mehrere Schwachstellen" | write the thread | title "[IT-SECURITY] DrayTek Vigor: Mehrere Schwachstellen" |
+| X-WT-11.AC06.TC01 | AC06 | automated, backend: boundary 300 | E1 with a title of 300 characters "Ä" | write the thread | title of 255 characters: "[IT-SECURITY] ", 240 "Ä" and "…" |
+| X-WT-11.AC06.TC02 | AC06 | automated, backend: boundary 241 | E1 with a title of 241 characters "Ä" | write the thread | title of 255 characters: "[IT-SECURITY] " and 241 "Ä", no "…" |
+| X-WT-11.AC07.TC01 | AC07 | automated, backend: general, shown for DE | E1 | write the thread | title "[IT-SECURITY] Google Chrome: Mehrere Schwachstellen" |
+| X-WT-11.AC07.TC02 | AC07 | automated, backend: general, shown for AT | E1 in the scope AT | write the thread | the same |
+| X-WT-11.AC07.TC03 | AC07 | automated, backend: general, shown for CH | E1 in the scope CH | write the thread | the same |
+| X-WT-11.AC08.TC01 | AC08 | automated, backend: country related, shown at home | E3 in the scope CH | write the thread | title "[CH IT-SECURITY] Phishing im Namen der Eidgenössischen Steuerverwaltung (ESTV)" |
+| X-WT-11.AC08.TC02 | AC08 | automated, backend: country related, shown for DE | E3 in the scope DE | write the thread | the same |
+| X-WT-11.AC08.TC03 | AC08 | automated, backend: country related, shown for AT | E3 in the scope AT | write the thread | the same |
+| X-WT-16.AC01.TC01 | AC01 | automated, backend: key from DE | E1; the fake answers `done` | carry out `advisory-thread` for E1 | the call has the key `DE|itsecurity|bsi-buergercert:2026-0815` |
+| X-WT-16.AC01.TC02 | AC01 | automated, backend: key from AT | E1 in the scope AT | the same | the same key |
+| X-WT-16.AC01.TC03 | AC01 | automated, backend: key from CH | E1 in the scope CH | the same | the same key |
+| X-WT-16.AC02.TC01 | AC02 | automated, backend: a warning keeps its country | W; the fake answers `done` | carry out `thread` for W | the call has the key `CH|warnings|meteoalarm:ch1` |
+| X-WT-07.AC04.TC01 | AC04 | automated, backend: preview of a warning | the fake answers `done` | load the preview of `thread` for W, then carry out | preview title "[CH WARNSTUFE] Gelb Schneefall: Bregaglia", equal to the title of the call; its lines as in X-WT-07.AC02.TC01 |
+| X-WT-07.AC05.TC01 | AC05 | automated, backend: preview of an entry | the fake answers `done` | load the preview of `advisory-thread` for E1, then carry out | preview title "[IT-SECURITY] Google Chrome: Mehrere Schwachstellen", equal to the title of the call |
+| X-WT-16.AC01.TC04 | AC01 | manual: forum | production after the deploy, a board for IT security threads | create a thread for an entry from the view of DE, then open "IT-Security" for AT | the card of that entry in AT shows "Zum Thema im Forum" to the same thread, no button to create one |
+
+## Not covered, and why
+
+- A warning with neither a country scope nor a country of its own (a country-independent layer) gets the tag "[WARNSTUFE]"; no action exists for such a layer today.
+- X-WT-16 "the state asked": the state and the creation use the same key; the cases check the call that creates.

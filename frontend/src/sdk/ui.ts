@@ -125,6 +125,8 @@ export interface LayerUiPart {
   emptyText?: Msg;
   /** the detail sheet lists the further official information of the country (links.json) */
   officialLinks?: boolean;
+  /** the items carry a level (severity of a warning, level of an advisory): the list offers the selector "Warnstufe" (U-39) */
+  levelFilter?: boolean;
   tile?: LayerTile;
   panel?: LayerPanel;
   notice?: LayerNotice;

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace CommonSight\Model\Item;
 
+use CommonSight\Model\Value\Scope;
+
 /** Advisory of an authority, e.g. on IT security (Q-IT-02): headline and link, with the source's short text, number and level where it has them; no location. A delivered advisory has a category. */
 final readonly class AdvisoryItem implements Item
 {
@@ -18,10 +20,12 @@ final readonly class AdvisoryItem implements Item
         /** what of a private person it concerns; set by the layer, which delivers no advisory without one (Q-IT-13) */
         public ?AdvisoryCategory $category = null,
         /**
-         * issued by the authority of another country than the one it is delivered for (Q-IT-18); the layer counts an
-         * advisory only in the country of its issuer (Q-IT-14), the snapshot does not carry it
+         * the country of the issuer (Q-IT-18); the layer counts an advisory only there (Q-IT-14) and names it as the
+         * country a country related advisory concerns (Q-IT-19). The snapshot does not carry it
          */
-        public bool $abroad = false,
+        public ?Scope $issuedIn = null,
+        /** the country the advisory concerns where it is not general; set by the layer (Q-IT-19) */
+        public ?Scope $affectedCountry = null,
     ) {
         if ($summary === '' || $reference === '') {
             throw new \InvalidArgumentException('Advisory with an empty summary or reference: ' . $common->id);
@@ -35,12 +39,17 @@ final readonly class AdvisoryItem implements Item
 
     public function withCommon(ItemCommon $common): static
     {
-        return new self($common, $this->summary, $this->reference, $this->level, $this->category, $this->abroad);
+        return new self($common, $this->summary, $this->reference, $this->level, $this->category, $this->issuedIn, $this->affectedCountry);
     }
 
     public function withCategory(AdvisoryCategory $category): self
     {
-        return new self($this->common, $this->summary, $this->reference, $this->level, $category, $this->abroad);
+        return new self($this->common, $this->summary, $this->reference, $this->level, $category, $this->issuedIn, $this->affectedCountry);
+    }
+
+    public function withAffectedCountry(Scope $country): self
+    {
+        return new self($this->common, $this->summary, $this->reference, $this->level, $this->category, $this->issuedIn, $country);
     }
 
     /** @return array<string, mixed> */
@@ -58,6 +67,9 @@ final readonly class AdvisoryItem implements Item
         }
         if ($this->level !== null) {
             $data['level'] = $this->level->jsonSerialize();
+        }
+        if ($this->affectedCountry !== null) {
+            $data['affectedCountry'] = $this->affectedCountry->value;
         }
 
         return $data;

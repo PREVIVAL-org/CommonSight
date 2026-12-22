@@ -33,7 +33,7 @@ final class CertBundPlugin implements SourcePlugin
 {
     public const SOURCE_ID = 'cert-bund';
     public const SOURCE_NAME = 'CERT-Bund';
-    /** The country of the issuer; in the other countries its advisories come from abroad (Q-IT-18). */
+    /** The country of the issuer, which every advisory carries (Q-IT-18). */
     private const COUNTRY = Scope::DE;
     private const LIST = 'https://wid.cert-bund.de/content/public/securityAdvisory?size=1000&sort=published%2Cdesc&page=';
     private const ADVISORY = 'https://wid.cert-bund.de/portal/wid/securityadvisory?name=';
@@ -78,8 +78,7 @@ final class CertBundPlugin implements SourcePlugin
 
         // The short text from the document of each advisory, newest first while the requests of a run last (Q-IT-16).
         [$advisories, $diagnostics] = $this->details->enrich($this->summary, array_values($shown), $run->now);
-        $abroad = $run->scope !== self::COUNTRY;
-        $items = array_map(fn(Advisory $advisory): AdvisoryItem => $this->item($advisory, $abroad), array_values(array_filter($advisories, static fn(object $a): bool => $a instanceof Advisory)));
+        $items = array_map($this->item(...), array_values(array_filter($advisories, static fn(object $a): bool => $a instanceof Advisory)));
 
         return SourceOutcome::success($items, $statistics, null, $deficits)->withDiagnostics($diagnostics);
     }
@@ -116,7 +115,7 @@ final class CertBundPlugin implements SourcePlugin
         return $shown;
     }
 
-    private function item(Advisory $advisory, bool $abroad): AdvisoryItem
+    private function item(Advisory $advisory): AdvisoryItem
     {
         return new AdvisoryItem(
             new ItemCommon(
@@ -130,7 +129,7 @@ final class CertBundPlugin implements SourcePlugin
             $advisory->summary,
             $advisory->name,
             new AdvisoryLevel(AdvisoryLevel::HIGHEST, $advisory->classification),
-            abroad: $abroad,
+            issuedIn: self::COUNTRY,
         );
     }
 }

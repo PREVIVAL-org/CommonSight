@@ -84,6 +84,11 @@ export const LIST_VIEWS: readonly ListViewId[] = ALL_LIST_VIEWS.filter((view) =>
   LAYER_IDS.some((layer) => layerMeta(layer).view === view),
 );
 
+/** Whether the list of the layer offers the selector "Warnstufe": its items carry a level (U-39). */
+export function hasLevelFilter(layer: LayerId): boolean {
+  return layerUiParts[layer]?.levelFilter === true;
+}
+
 /** Saved active layers: only layers of the layer list that have a list view (not the one in the side panel). */
 export function isPersistableLayer(layer: LayerId): boolean {
   return LAYER_LIST_IDS.includes(layer) && layerMeta(layer).view !== null;

@@ -14,6 +14,7 @@ import type {
   StatusResponse,
 } from '../contract/types';
 import type { CountryChoice } from '../domain/country-choice';
+import type { MinLevel } from '../domain/level-filter';
 import type { SnapshotKey } from '../domain/snapshot-key';
 import type { ListLayers, NewsTopic, SheetState, ViewId } from '../domain/selection';
 import type { UiTextKey } from '../i18n/ui-texts.de';
@@ -27,6 +28,8 @@ export interface SelectionState {
   activeLayers: LayerId[];
   listLayers: ListLayers;
   query: string;
+  /** The lowest level the list shows (U-39); 'all' wherever the layer of the list has no levels. */
+  minLevel: MinLevel;
   listLimit: number;
   /** Entries shown in the section "Grenzgebiet" of the list, paged on its own. */
   borderLimit: number;

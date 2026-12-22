@@ -6,6 +6,8 @@ import type { ListViewId } from '../contract/master-data';
 import { LAYER_IDS, layerMeta, layerRegistry } from '../contract/master-data';
 import type { LayerId } from '../contract/types';
 import type { CountryChoice } from '../domain/country-choice';
+import { hasLevelFilter } from '../domain/layer-slots';
+import type { MinLevel } from '../domain/level-filter';
 import type { PersistedSettings } from '../domain/persisted-state';
 import type { Route } from '../domain/route';
 import type { ThemeMode } from '../theme/theme-mode';
@@ -53,19 +55,28 @@ function startPlace(config: StartConfig): Pick<SelectionState, 'country' | 'regi
   return { country, regionId: settings.country === country ? (settings.regionId ?? null) : null };
 }
 
+/** A link may carry the lowest level of its list (U-39); it counts where the layer of that list has levels. */
+function startLevel(config: StartConfig, listLayers: SelectionState['listLayers']): MinLevel {
+  const route = config.route ?? null;
+  if (route === null || route.view === 'overview') return 'all';
+  return hasLevelFilter(listLayers[route.view]) ? route.minLevel : 'all';
+}
+
 function initialSelection(config: StartConfig): SelectionState {
   const { settings } = config;
+  const listLayers = {
+    measurements: firstLayerOf('measurements'),
+    events: firstLayerOf('events'),
+    itsecurity: firstLayerOf('itsecurity'),
+  };
   return {
     ...startPlace(config),
     view: config.route?.view ?? 'overview',
     activeLayers: settings.activeLayers ?? DEFAULT_ACTIVE,
-    listLayers: {
-      measurements: firstLayerOf('measurements'),
-      events: firstLayerOf('events'),
-      itsecurity: firstLayerOf('itsecurity'),
-    },
+    listLayers,
     // A link may carry the filter of its list (U-62).
     query: config.route?.query ?? '',
+    minLevel: startLevel(config, listLayers),
     listLimit: LIST_PAGE_SIZE,
     borderLimit: LIST_PAGE_SIZE,
     tableMode: false,

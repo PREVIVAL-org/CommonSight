@@ -35,6 +35,7 @@ function summary(input: NoticeInput): NoticeValue {
 
 export const ui: LayerUiPart = {
   officialLinks: true,
+  levelFilter: true,
   notice: {
     priority: 10,
     open: { key: 'layer.warnings.notice.open' },

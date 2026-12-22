@@ -342,9 +342,9 @@ Now is `2026-12-20T10:00:00Z`. Overviews as in the test cases for change 5: "ove
 
 | Field | Value |
 |---|---|
-| Status | Draft |
+| Status | Accepted |
 | Derived from | "Change 9 to 3.11: the advisories of all authorities in every country", approved 2026-12-22 (`doc/REQUIREMENTS.md`) |
-| Accepted by | - |
+| Accepted by | thomas, 2026-12-22 |
 
 Now is `2026-12-20T10:00:00Z`. The layer `itsecurity` with its five sources, each fetched for DE, AT and CH; a source a case does not name delivers nothing that is shown (the feeds and the CERT-Bund list empty, the BACS page with one entry of 3 January 2022). BC1, BC2, CSW1 as in version 1 with the titles of change 3 (CSW1 "Version 1.0: Google Chrome - Neue Schwachstelle wird aktiv ausgenutzt"); **CA2**: CA1 with the title "Kritische Sicherheitslücke in Google Chrome - aktiv ausgenutzt - Updates verfügbar"; **CB1** as in change 7 ("Apple iOS: Mehrere Schwachstellen", `kritisch`, `2026-12-18T12:20:47.231Z`, with its document). The cases retired by this change: Q-IT-08.AC02.TC01, Q-IT-09.AC01.TC01, Q-IT-09.AC01.TC02, Q-IT-15.AC01.TC02.
 
@@ -383,3 +383,32 @@ Now is `2026-12-20T10:00:00Z`. The layer `itsecurity` with its five sources, eac
 - Q-IT-18 "window, order and duplicates, category and filter hold for every source in every country": the cases of versions 1 to 8 run with all five sources answering in the country they fetch; a second copy of each for the other countries would show nothing new, because the layer treats an advisory from abroad like one of its own country.
 - Q-IT-09 (changed), "pages and documents are not requested again per country": covered by the cases of the review finding of change 1 (the page of a warning once over two runs) and Q-IT-16.AC04, whose expected numbers of list requests are now three per run.
 - U-37 (changed), names in the status line: checked by eye with Q-IT-18.AC01.TC04; the names are data of the layer (`data/names.json`).
+
+# Test cases for change 10 to 3.11: general and country related advisories
+
+| Field | Value |
+|---|---|
+| Status | Accepted |
+| Derived from | "Change 10 to 3.11: general and country related advisories", approved 2026-12-22 (`doc/REQUIREMENTS.md`) |
+| Accepted by | thomas, 2026-12-22 |
+
+Initial state and data as in the test cases for change 9.
+
+| ID | Criterion | Method | Initial state | Input / action | Expected result |
+|---|---|---|---|---|---|
+| Q-IT-19.AC01.TC01 | AC01 | automated, backend: accounts, at home | BACS page with "Kryptowallet-Phishing: Briefe mit QR-Code im Umlauf" of "18. Dezember 2026" | fetch CH | one item with `affectedCountry` `CH` |
+| Q-IT-19.AC01.TC02 | AC01 | automated, backend: accounts, shown abroad | the same | fetch DE | the same |
+| Q-IT-19.AC01.TC03 | AC01 | automated, backend: accounts, shown abroad | the same | fetch AT | the same |
+| Q-IT-19.AC01.TC04 | AC01 | automated, backend: payment, at home | BACS page with "Betrugsversuche im E-Banking nehmen zu" of "18. Dezember 2026" | fetch CH | one item with `affectedCountry` `CH` |
+| Q-IT-19.AC01.TC05 | AC01 | automated, backend: payment, shown abroad | the same | fetch DE | the same |
+| Q-IT-19.AC01.TC06 | AC01 | automated, backend: payment, shown abroad | the same | fetch AT | the same |
+| Q-IT-19.AC01.TC07 | AC01 | automated, backend: German issuer, at home | Bürger-CERT feed with BC1 titled "Phishing-Welle im Namen der Sparkassen" | fetch DE | one item with `affectedCountry` `DE` |
+| Q-IT-19.AC01.TC08 | AC01 | automated, backend: German issuer, shown abroad | the same | fetch AT | the same |
+| Q-IT-19.AC01.TC09 | AC01 | automated, backend: German issuer, shown abroad | the same | fetch CH | the same |
+| Q-IT-19.AC02.TC01 | AC02 | automated, backend: general | Bürger-CERT feed with BC2 (`browser`) | fetch DE | one item without `affectedCountry` |
+| Q-IT-19.AC02.TC02 | AC02 | automated, backend: general | the same | fetch AT | the same |
+| Q-IT-19.AC02.TC03 | AC02 | automated, backend: general | the same | fetch CH | the same |
+
+## Not covered, and why
+
+- Q-IT-19: one general category (`browser`) stands for the six; the rule names the two country related categories, and both have cases.

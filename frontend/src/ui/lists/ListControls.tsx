@@ -1,9 +1,12 @@
 /**
- * Layer selection, text filter "Ort oder Stichwort ..." (place or keyword) and cards/table toggle (U-30, U-33).
+ * Layer selection, text filter "Ort oder Stichwort ..." (place or keyword), the lowest level "Warnstufe" where the
+ * layer has levels (U-39) and cards/table toggle (U-30, U-33).
  * A view with a single layer has no selection (U-37).
  */
 import { useId } from 'react';
 import type { LayerId } from '../../contract/types';
+import type { MinLevel } from '../../domain/level-filter';
+import { MIN_LEVELS } from '../../domain/level-filter';
 import type { ListModel, ListViewId } from '../../state/selectors/list-selectors';
 import { useActions, useAppState, useTexts } from '../hooks';
 
@@ -49,6 +52,31 @@ function LayerSelect({ view, model }: { view: ListViewId; model: ListModel }) {
   );
 }
 
+/** The lowest level the list shows; a level chosen leaves out the entries without one (U-39). */
+function LevelSelect() {
+  const t = useTexts();
+  const actions = useActions();
+  const minLevel = useAppState((state) => state.selection.minLevel);
+  const id = useId();
+  return (
+    <label className="field" htmlFor={id}>
+      {t.ui('list.level')}
+      <select
+        id={id}
+        className="select"
+        value={minLevel}
+        onChange={(event) => actions.setMinLevel(event.target.value as MinLevel)}
+      >
+        {MIN_LEVELS.map((level) => (
+          <option key={level} value={level}>
+            {t.ui(`list.level.${level}`)}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
 export function ListControls({ view, model }: { view: ListViewId; model: ListModel }) {
   const t = useTexts();
   const actions = useActions();
@@ -57,7 +85,7 @@ export function ListControls({ view, model }: { view: ListViewId; model: ListMod
   return (
     <div className="panel list-controls">
       {model.options.length > 1 ? <LayerSelect view={view} model={model} /> : null}
-      <label className="field" htmlFor={filterId}>
+      <label className="field field--grow" htmlFor={filterId}>
         {t.ui('list.filter')}
         <input
           id={filterId}
@@ -68,6 +96,7 @@ export function ListControls({ view, model }: { view: ListViewId; model: ListMod
           onChange={(event) => actions.setQuery(event.target.value)}
         />
       </label>
+      {model.levelFilter ? <LevelSelect /> : null}
       {view === 'measurements' ? <ViewModeSwitch /> : null}
     </div>
   );

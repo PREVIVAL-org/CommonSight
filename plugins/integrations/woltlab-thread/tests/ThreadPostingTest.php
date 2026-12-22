@@ -39,44 +39,44 @@ final class ThreadPostingTest extends TestCase
 
     // X-WT-05: title of a warning
 
-    #[Group('X-WT-05.AC03.TC01')]
-    public function testXWT05AC03TC01TheTitleStartsWithWarnstufe(): void
+    #[Group('X-WT-05.AC06.TC01')]
+    public function testXWT05AC06TC01TheTitleStartsWithTheTagOfItsCountry(): void
     {
-        self::assertSame('Warnstufe Gelb Schneefall: Bregaglia', $this->draft($this->w())->title);
+        self::assertSame('[CH WARNSTUFE] Gelb Schneefall: Bregaglia', $this->draft($this->w())->title);
     }
 
-    #[Group('X-WT-05.AC03.TC02')]
-    public function testXWT05AC03TC02AHazardNamedByTheSourceKeepsItsText(): void
+    #[Group('X-WT-05.AC06.TC02')]
+    public function testXWT05AC06TC02AHazardNamedByTheSourceKeepsItsText(): void
     {
         $draft = $this->draft($this->w1(['hazard' => ['key' => 'hazard.source', 'params' => ['text' => 'Murgang']]]));
 
-        self::assertSame('Warnstufe Orange Murgang: Wien, Niederösterreich', $draft->title);
+        self::assertSame('[AT WARNSTUFE] Orange Murgang: Wien, Niederösterreich', $draft->title);
     }
 
-    #[Group('X-WT-05.AC03.TC03')]
-    public function testXWT05AC03TC03AnUnknownHazardIsReplacedByTheTitleOfTheWarning(): void
+    #[Group('X-WT-05.AC06.TC03')]
+    public function testXWT05AC06TC03AnUnknownHazardIsReplacedByTheTitleOfTheWarning(): void
     {
         $draft = $this->draft($this->w1(['hazard' => ['key' => 'source.other.hazard.x']]));
 
-        self::assertSame('Warnstufe Orange Gewitterwarnung · Orange: Wien, Niederösterreich', $draft->title);
+        self::assertSame('[AT WARNSTUFE] Orange Gewitterwarnung · Orange: Wien, Niederösterreich', $draft->title);
     }
 
-    #[Group('X-WT-05.AC04.TC01')]
-    public function testXWT05AC04TC01WithoutColourTheTitleTakesTheSeverity(): void
+    #[Group('X-WT-05.AC07.TC01')]
+    public function testXWT05AC07TC01WithoutColourTheTitleTakesTheSeverity(): void
     {
         $draft = $this->draft($this->w(['awareness' => null, 'severity' => 'Severe', 'hazard' => ['key' => 'source.bbk-mowas.hazard.flood'], 'area' => 'Wallis']));
 
-        self::assertSame('Warnstufe Schwer Hochwasser: Wallis', $draft->title);
+        self::assertSame('[CH WARNSTUFE] Schwer Hochwasser: Wallis', $draft->title);
         self::assertSame('Warnstufe: Schwer', $draft->lines()[0]);
     }
 
-    #[Group('X-WT-05.AC05.TC01')]
-    public function testXWT05AC05TC01ALongTitleIsCutTo255CharactersWithAnEllipsis(): void
+    #[Group('X-WT-05.AC08.TC01')]
+    public function testXWT05AC08TC01ALongTitleIsCutTo255CharactersWithAnEllipsis(): void
     {
         $title = $this->draft($this->w(['area' => str_repeat('Ä', 300)]))->title;
 
         self::assertSame(255, mb_strlen($title));
-        self::assertStringStartsWith('Warnstufe Gelb Schneefall: ÄÄÄ', $title);
+        self::assertStringStartsWith('[CH WARNSTUFE] Gelb Schneefall: ÄÄÄ', $title);
         self::assertStringEndsWith('Ä…', $title);
     }
 
@@ -183,24 +183,82 @@ final class ThreadPostingTest extends TestCase
 
     // X-WT-11: title of an IT security entry
 
-    #[Group('X-WT-11.AC03.TC01')]
-    public function testXWT11AC03TC01TheTitleStartsWithItSecurity(): void
+    #[Group('X-WT-11.AC05.TC01')]
+    public function testXWT11AC05TC01TheTitleStartsWithTheTagItSecurity(): void
     {
         $draft = $this->draft($this->e1(['title' => 'DrayTek Vigor: Mehrere Schwachstellen']));
 
-        self::assertSame('IT-SECURITY DrayTek Vigor: Mehrere Schwachstellen', $draft->title);
+        self::assertSame('[IT-SECURITY] DrayTek Vigor: Mehrere Schwachstellen', $draft->title);
     }
 
-    #[Group('X-WT-11.AC04.TC01')]
-    public function testXWT11AC04TC01ATitleOf300CharactersIsCutTo255WithAnEllipsis(): void
+    #[Group('X-WT-11.AC06.TC01')]
+    public function testXWT11AC06TC01ATitleOf300CharactersIsCutTo255WithAnEllipsis(): void
     {
-        self::assertSame('IT-SECURITY ' . str_repeat('Ä', 242) . '…', $this->draft($this->e1(['title' => str_repeat('Ä', 300)]))->title);
+        self::assertSame('[IT-SECURITY] ' . str_repeat('Ä', 240) . '…', $this->draft($this->e1(['title' => str_repeat('Ä', 300)]))->title);
     }
 
-    #[Group('X-WT-11.AC04.TC02')]
-    public function testXWT11AC04TC02ATitleThatFillsThe255CharactersStays(): void
+    #[Group('X-WT-11.AC06.TC02')]
+    public function testXWT11AC06TC02ATitleThatFillsThe255CharactersStays(): void
     {
-        self::assertSame('IT-SECURITY ' . str_repeat('Ä', 243), $this->draft($this->e1(['title' => str_repeat('Ä', 243)]))->title);
+        self::assertSame('[IT-SECURITY] ' . str_repeat('Ä', 241), $this->draft($this->e1(['title' => str_repeat('Ä', 241)]))->title);
+    }
+
+    #[Group('X-WT-11.AC07.TC01')]
+    #[Group('X-WT-11.AC07.TC02')]
+    #[Group('X-WT-11.AC07.TC03')]
+    public function testXWT11AC07AGeneralEntryNamesNoCountryWhereverItIsShown(): void
+    {
+        self::assertSame(
+            array_fill(0, 3, '[IT-SECURITY] Google Chrome: Mehrere Schwachstellen'),
+            array_map(fn(Scope $scope): string => $this->draft($this->e1([], $scope))->title, [Scope::DE, Scope::AT, Scope::CH]),
+        );
+    }
+
+    #[Group('X-WT-11.AC08.TC01')]
+    #[Group('X-WT-11.AC08.TC02')]
+    #[Group('X-WT-11.AC08.TC03')]
+    public function testXWT11AC08ACountryRelatedEntryNamesTheCountryItConcernsWhereverItIsShown(): void
+    {
+        $phishing = ['title' => 'Phishing im Namen der Eidgenössischen Steuerverwaltung (ESTV)', 'category' => 'accounts', 'affectedCountry' => 'CH'];
+
+        self::assertSame(
+            array_fill(0, 3, '[CH IT-SECURITY] Phishing im Namen der Eidgenössischen Steuerverwaltung (ESTV)'),
+            array_map(fn(Scope $scope): string => $this->draft($this->e1($phishing, $scope))->title, [Scope::CH, Scope::DE, Scope::AT]),
+        );
+    }
+
+    #[Group('X-WT-16.AC01.TC01')]
+    #[Group('X-WT-16.AC01.TC02')]
+    #[Group('X-WT-16.AC01.TC03')]
+    public function testXWT16AC01AnEntryHasOneKeyForAllCountries(): void
+    {
+        $keys = [];
+        foreach ([Scope::DE, Scope::AT, Scope::CH] as $scope) {
+            $http = new FakeHttpClient();
+            $http->respond(self::ENDPOINT, '{"state":"done","link":"https://previval.org/forum/index.php?thread/4712/"}');
+            $this->thread($http)->run('advisory-thread', $this->e1([], $scope));
+            $keys[] = json_decode((string) $http->requests[0]->body?->content, true)['key'];
+        }
+
+        self::assertSame(array_fill(0, 3, 'DE|itsecurity|bsi-buergercert:2026-0815'), $keys);
+    }
+
+    #[Group('X-WT-16.AC02.TC01')]
+    public function testXWT16AC02TC01AWarningKeepsTheKeyOfItsCountry(): void
+    {
+        $http = new FakeHttpClient();
+        $http->respond(self::ENDPOINT, '{"state":"done","link":"https://previval.org/forum/index.php?thread/4711/"}');
+        $this->thread($http)->run('thread', $this->w());
+
+        self::assertSame('CH|warnings|meteoalarm:ch1', json_decode((string) $http->requests[0]->body?->content, true)['key']);
+    }
+
+    #[Group('X-WT-05.AC09.TC01')]
+    public function testXWT05AC09TC01AWarningOfTheBorderZoneNamesItsOwnCountry(): void
+    {
+        $subject = $this->subject('warnings', Scope::Border, ['kind' => 'warning', 'id' => 'appa-bz:1', 'title' => 'Schneefall', 'url' => self::W_LINK, 'regionIds' => [], 'country' => 'IT', 'hazard' => ['key' => 'hazard.snow'], 'severity' => 'Moderate', 'awareness' => 'yellow', 'area' => 'Vinschgau', 'sections' => []]);
+
+        self::assertSame('[IT WARNSTUFE] Gelb Schnee: Vinschgau', $this->draft($subject)->title);
     }
 
     // X-WT-12: first post of an IT security entry
@@ -331,7 +389,7 @@ final class ThreadPostingTest extends TestCase
     // X-WT-15: labels for the forum; X-WT-07: preview
 
     #[Group('X-WT-15.AC02.TC01')]
-    #[Group('X-WT-07.AC02.TC01')]
+    #[Group('X-WT-07.AC04.TC01')]
     public function testXWT15AC02TC01TheCallNamesTheLabelsAndThePreviewShowsTheSameAsPlainText(): void
     {
         $http = new FakeHttpClient();
@@ -353,15 +411,15 @@ final class ThreadPostingTest extends TestCase
             array_column($call['paragraphs'], 'text'),
         );
         self::assertSame(['text' => 'MeteoAlarm', 'href' => self::W_LINK], $call['paragraphs'][7]['link']);
-        // X-WT-07.AC02.TC01: the preview is the same title and the same lines, as plain text.
-        self::assertSame('Warnstufe Gelb Schneefall: Bregaglia', $preview->title);
+        // X-WT-07.AC04.TC01: the preview is the same title and the same lines, as plain text.
+        self::assertSame('[CH WARNSTUFE] Gelb Schneefall: Bregaglia', $preview->title);
         self::assertSame($preview->title, $call['title']);
         self::assertSame($preview->lines, array_map(static fn(array $p): string => $p['text'] . ($p['link']['text'] ?? ''), $call['paragraphs']));
         self::assertSame(['Originalquelle: MeteoAlarm', 'Im Lagezentrum ansehen'], array_slice($preview->lines, -2));
     }
 
     #[Group('X-WT-15.AC02.TC02')]
-    #[Group('X-WT-07.AC03.TC01')]
+    #[Group('X-WT-07.AC05.TC01')]
     public function testXWT15AC02TC02TheCallForAnEntryNamesItsLabels(): void
     {
         $http = new FakeHttpClient();
@@ -383,8 +441,8 @@ final class ThreadPostingTest extends TestCase
                 self::assertStringStartsWith($paragraph['label'], $paragraph['text']);
             }
         }
-        // X-WT-07.AC03.TC01
-        self::assertSame('IT-SECURITY Google Chrome: Mehrere Schwachstellen', $preview->title);
+        // X-WT-07.AC05.TC01
+        self::assertSame('[IT-SECURITY] Google Chrome: Mehrere Schwachstellen', $preview->title);
         self::assertSame($preview->title, $call['title']);
         self::assertSame($preview->lines, array_map(static fn(array $p): string => $p['text'] . ($p['link']['text'] ?? ''), $call['paragraphs']));
     }

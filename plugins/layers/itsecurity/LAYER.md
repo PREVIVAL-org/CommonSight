@@ -10,5 +10,5 @@
 | Settings | none |
 | Display name and link | per scope in `data/names.json` (curated) |
 | Notes | `messages/de.json` (`layer.itsecurity.note`) |
-| Code | `ItsecurityLayerFactory` (description), `ItsecurityLayer` (steps and note per scope; no regions), `OverviewStatsBuilder` (key figures over the advisories of the own authorities) |
-| History | added on 2026-12-20 (REQUIREMENTS 3.11); level and `cert-bund` the same day (change 1); categories for private persons by keywords (change 3), beside the level badge (change 4); key figures `stats.overview` for the block `itsecurity` of `api/situation.php` (change 5); the advisories of all authorities in every country on 2026-12-22 (change 9) |
+| Code | `ItsecurityLayerFactory` (description), `ItsecurityLayer` (steps and note per scope; no regions), `CountryRelated` (an advisory on payment or accounts names the country of its issuer as `affectedCountry`, Q-IT-19), `OverviewStatsBuilder` (key figures over the advisories of the own authorities) |
+| History | added on 2026-12-20 (REQUIREMENTS 3.11); level and `cert-bund` the same day (change 1); categories for private persons by keywords (change 3), beside the level badge (change 4); key figures `stats.overview` for the block `itsecurity` of `api/situation.php` (change 5); the advisories of all authorities in every country on 2026-12-22 (change 9); general and country related advisories the same day (change 10) |

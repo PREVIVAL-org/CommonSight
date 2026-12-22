@@ -8,8 +8,8 @@ use CommonSight\Model\Decoded;
 use CommonSight\Sdk\Integration\ActionSubject;
 
 /**
- * Writes the thread from the item of the snapshot, never from anything the browser sent (X-05.AC06): the title
- * (X-WT-05, X-WT-11) and the first post as labelled fields (X-WT-06, X-WT-12), a field without content left out, the
+ * Writes the thread from the item of the snapshot, never from anything the browser sent (X-05.AC06): the title, led
+ * by a tag in brackets (X-WT-05, X-WT-11), and the first post as labelled fields (X-WT-06, X-WT-12), a field without content left out, the
  * source with the link it delivers, and a link back to the entry in the Lagezentrum (X-WT-14).
  */
 final class ThreadWriter
@@ -17,7 +17,8 @@ final class ThreadWriter
     private const MAX_TITLE = 255;
     /** A filter text in the link to the Lagezentrum is cut after this many characters, at a space (X-WT-14). */
     private const MAX_FILTER = 100;
-    private const ADVISORY_PREFIX = 'IT-SECURITY ';
+    private const WARNING_TAG = 'WARNSTUFE';
+    private const ADVISORY_TAG = 'IT-SECURITY';
     private const PAGE_LINK = 'Im Lagezentrum ansehen';
     private const ZONES = ['DE' => 'Europe/Berlin', 'AT' => 'Europe/Vienna', 'CH' => 'Europe/Zurich'];
 
@@ -28,7 +29,7 @@ final class ThreadWriter
         return $subject->item->get('kind')->string() === 'advisory' ? $this->advisoryDraft($subject) : $this->warningDraft($subject);
     }
 
-    /** The thread of a warning: "Warnstufe <level> <hazard>: <area>" (X-WT-05) and its fields (X-WT-06). */
+    /** The thread of a warning: "[<country> WARNSTUFE] <level> <hazard>: <area>" (X-WT-05) and its fields (X-WT-06). */
     private function warningDraft(ActionSubject $subject): ThreadDraft
     {
         $item = $subject->item;
@@ -52,12 +53,15 @@ final class ThreadWriter
             Paragraph::linked('Originalquelle:', $this->wording->source($item), $item->get('url')->string()),
             new Paragraph('', self::PAGE_LINK, $this->pageLink($subject, $this->region($subject), 'events', $filter)),
         ]));
-        $title = 'Warnstufe ' . trim($level . ' ' . $hazard) . ($area === '' ? '' : ': ' . $area);
+        $title = self::tag($this->country($subject), self::WARNING_TAG) . trim($level . ' ' . $hazard) . ($area === '' ? '' : ': ' . $area);
 
         return new ThreadDraft($this->cut($title), $paragraphs);
     }
 
-    /** The thread of an IT security entry: "IT-SECURITY <title>" (X-WT-11) and its fields (X-WT-12). */
+    /**
+     * The thread of an IT security entry: "[IT-SECURITY] <title>", for an entry that concerns one country
+     * "[<country> IT-SECURITY] <title>" (X-WT-11), and its fields (X-WT-12).
+     */
     private function advisoryDraft(ActionSubject $subject): ThreadDraft
     {
         $item = $subject->item;
@@ -77,7 +81,9 @@ final class ThreadWriter
             new Paragraph('', self::PAGE_LINK, $this->pageLink($subject, null, 'itsecurity', $reference !== '' ? $reference : $title)),
         ]));
 
-        return new ThreadDraft($this->cut(self::ADVISORY_PREFIX . $title), $paragraphs);
+        $country = mb_strtoupper($item->get('affectedCountry')->string() ?? '');
+
+        return new ThreadDraft($this->cut(self::tag($country, self::ADVISORY_TAG) . $title), $paragraphs);
     }
 
     /**
@@ -102,6 +108,20 @@ final class ThreadWriter
         }
 
         return [$content, $advice];
+    }
+
+    /** The tag that leads a title: "[DE WARNSTUFE] ", without a country "[IT-SECURITY] ". */
+    private static function tag(string $country, string $word): string
+    {
+        return '[' . ($country === '' ? '' : $country . ' ') . $word . '] ';
+    }
+
+    /** The country of a warning: the one of its snapshot, for a warning of the border zone its own; '' if unknown. */
+    private function country(ActionSubject $subject): string
+    {
+        $code = $subject->scope->isCountry() ? $subject->scope->value : ($subject->item->get('country')->string() ?? '');
+
+        return mb_strtoupper($code);
     }
 
     private function cut(string $title): string

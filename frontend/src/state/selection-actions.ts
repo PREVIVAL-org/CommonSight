@@ -8,6 +8,7 @@ import { layerMeta } from '../contract/master-data';
 import type { LayerId } from '../contract/types';
 import type { CountryChoice } from '../domain/country-choice';
 import { opensSheetOnActivate, toggleLayer } from '../domain/layer-activation';
+import type { MinLevel } from '../domain/level-filter';
 import { decodePlace } from '../domain/place-choice';
 import type { NewsTopic, ViewId } from '../domain/selection';
 import { LIST_PAGE_SIZE } from './initial-state';
@@ -24,6 +25,8 @@ export interface SelectionActions {
   toggleLayer(layer: LayerId): void;
   setListLayer(view: ListViewId, layer: LayerId): void;
   setQuery(query: string): void;
+  /** The lowest level the list shows (U-39). */
+  setMinLevel(minLevel: MinLevel): void;
   showMore(): void;
   /** More entries in the section "Grenzgebiet", without moving the main list. */
   showMoreBorder(): void;
@@ -80,6 +83,7 @@ function setListLayer(store: AppStore, view: ListViewId, layer: LayerId): void {
   patch(store, 'selection', (current) => ({
     listLayers: { ...current.listLayers, [view]: layer },
     query: '',
+    minLevel: 'all' as const,
     listLimit: LIST_PAGE_SIZE,
     borderLimit: LIST_PAGE_SIZE,
   }));
@@ -92,6 +96,7 @@ function showOnMap(store: AppStore, layer: LayerId, itemId: string): void {
   const activate = layerMeta(layer).onMap && !activeLayers.includes(layer);
   patch(store, 'selection', {
     view: 'overview',
+    minLevel: 'all',
     activeLayers: activate ? [...activeLayers, layer] : activeLayers,
   });
   patch(store, 'ui', { sheet: null });
@@ -111,18 +116,30 @@ function openEntries(store: AppStore, layer: LayerId): void {
   patch(store, 'selection', { view });
 }
 
+/** Another view starts with its list unfiltered: no text filter (U-30), no level (U-39). */
+function setView(store: AppStore, view: ViewId): void {
+  patch(store, 'selection', {
+    view,
+    query: '',
+    minLevel: 'all',
+    listLimit: LIST_PAGE_SIZE,
+    borderLimit: LIST_PAGE_SIZE,
+  });
+}
+
 export function createSelectionActions(store: AppStore): SelectionActions {
   return {
     setCountry: (country) => setCountry(store, country),
     setRegion: (regionId) =>
       patch(store, 'selection', { regionId, listLimit: LIST_PAGE_SIZE, borderLimit: LIST_PAGE_SIZE }),
     choosePlace: (value) => choosePlace(store, value),
-    setView: (view) =>
-      patch(store, 'selection', { view, query: '', listLimit: LIST_PAGE_SIZE, borderLimit: LIST_PAGE_SIZE }),
+    setView: (view) => setView(store, view),
     toggleLayer: (layer) => toggle(store, layer),
     setListLayer: (view, layer) => setListLayer(store, view, layer),
     setQuery: (query) =>
       patch(store, 'selection', { query, listLimit: LIST_PAGE_SIZE, borderLimit: LIST_PAGE_SIZE }),
+    setMinLevel: (minLevel) =>
+      patch(store, 'selection', { minLevel, listLimit: LIST_PAGE_SIZE, borderLimit: LIST_PAGE_SIZE }),
     showMore: () => nextPage(store, 'listLimit'),
     showMoreBorder: () => nextPage(store, 'borderLimit'),
     setTableMode: (tableMode) => patch(store, 'selection', { tableMode }),

@@ -227,6 +227,10 @@
           },
           "required": ["rank", "label"],
           "additionalProperties": false
+        },
+        "affectedCountry": {
+          "description": "the country the advisory concerns where it is not general (Q-IT-19): for the categories payment and accounts the country of the issuer; absent for an advisory on a product, which holds everywhere",
+          "$ref": "common.schema.json#/$defs/country"
         }
       },
       "required": ["kind"],

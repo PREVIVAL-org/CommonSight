@@ -668,7 +668,7 @@
   padding: var(--_space-3) var(--_space-4);
 }
 
-.list-controls .field:nth-child(2) {
+.list-controls .field--grow {
   flex: 1 1 240px;
 }
 

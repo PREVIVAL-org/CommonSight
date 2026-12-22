@@ -768,6 +768,9 @@ final class ItsecurityLayerTest extends TestCase
     #[Group('Q-IT-18.AC01.TC01')]
     #[Group('Q-IT-18.AC01.TC02')]
     #[Group('Q-IT-18.AC01.TC03')]
+    #[Group('Q-IT-19.AC02.TC01')]
+    #[Group('Q-IT-19.AC02.TC02')]
+    #[Group('Q-IT-19.AC02.TC03')]
     #[DataProvider('scopes')]
     public function testAProductAdvisoryOfTheBsiIsDeliveredInEveryCountry(Scope $scope): void
     {
@@ -783,7 +786,7 @@ final class ItsecurityLayerTest extends TestCase
             [$item->common->id, $item->reference, $item->common->title, $item->common->url, $item->common->source, $item->category?->value],
         );
         self::assertNotNull($item->summary);
-        self::assertArrayNotHasKey('abroad', $item->jsonSerialize(), 'the snapshot does not say where an advisory comes from besides its source');
+        self::assertArrayNotHasKey('affectedCountry', $item->jsonSerialize(), 'Q-IT-19: an advisory on a product concerns no single country');
     }
 
     #[Group('Q-IT-18.AC02.TC01')]
@@ -832,6 +835,12 @@ final class ItsecurityLayerTest extends TestCase
     #[Group('Q-IT-18.AC03.TC04')]
     #[Group('Q-IT-18.AC03.TC05')]
     #[Group('Q-IT-18.AC03.TC06')]
+    #[Group('Q-IT-19.AC01.TC01')]
+    #[Group('Q-IT-19.AC01.TC02')]
+    #[Group('Q-IT-19.AC01.TC03')]
+    #[Group('Q-IT-19.AC01.TC04')]
+    #[Group('Q-IT-19.AC01.TC05')]
+    #[Group('Q-IT-19.AC01.TC06')]
     #[DataProvider('bacsEntriesOnAccountsAndPayment')]
     public function testAdvisoriesOnAccountsAndPaymentAreDeliveredInEveryCountryToo(string $title, string $category, Scope $scope): void
     {
@@ -841,12 +850,16 @@ final class ItsecurityLayerTest extends TestCase
 
         self::assertSame([$category], self::categories($snapshot));
         self::assertSame('BACS', self::advisory($snapshot, 0)->common->source);
+        self::assertSame('CH', self::advisory($snapshot, 0)->jsonSerialize()['affectedCountry'] ?? null, 'Q-IT-19: it concerns the country of its issuer, wherever it is shown');
         self::assertSame(FeedStatus::Ok, $snapshot->status);
     }
 
     #[Group('Q-IT-18.AC03.TC07')]
     #[Group('Q-IT-18.AC03.TC08')]
     #[Group('Q-IT-18.AC03.TC09')]
+    #[Group('Q-IT-19.AC01.TC07')]
+    #[Group('Q-IT-19.AC01.TC08')]
+    #[Group('Q-IT-19.AC01.TC09')]
     #[DataProvider('scopes')]
     public function testAGermanAdvisoryOnAccountsIsDeliveredInEveryCountry(Scope $scope): void
     {
@@ -855,6 +868,7 @@ final class ItsecurityLayerTest extends TestCase
         $snapshot = $harness->snapshot(LayerId::from('itsecurity'), $scope, self::NOW);
 
         self::assertSame(['accounts'], self::categories($snapshot));
+        self::assertSame('DE', self::advisory($snapshot, 0)->jsonSerialize()['affectedCountry'] ?? null);
     }
 
     #[Group('Q-IT-18.AC04.TC01')]

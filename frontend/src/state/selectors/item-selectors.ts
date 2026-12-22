@@ -4,6 +4,9 @@
  */
 import { layerMeta } from '../../contract/master-data';
 import type { Item, LayerId, Snapshot } from '../../contract/types';
+import { hasLevelFilter } from '../../domain/layer-slots';
+import type { MinLevel } from '../../domain/level-filter';
+import { filterByLevel } from '../../domain/level-filter';
 import type { RegionScoped } from '../../domain/region-filter';
 import { scopeToRegion } from '../../domain/region-filter';
 import { filterByText } from '../../domain/text-filter';
@@ -27,15 +30,15 @@ export type ViewIndex = ReadonlyMap<string, ItemView>;
 export interface ItemSelectors {
   viewDeps(state: AppState): ViewDeps;
   scoped(state: AppState, layer: LayerId): RegionScoped;
-  /** Items after region and text filter (U-30). */
+  /** Items after region, level and text filter (U-30, U-39). */
   filtered(state: AppState, layer: LayerId): Item[];
   /** View models of all items of a layer, by ID. */
   viewIndex(state: AppState, layer: LayerId): ViewIndex;
   /** Also finds items of the border zone (detail sheet after a click on the map). */
   itemView(state: AppState, layer: LayerId, itemId: string): ItemView | null;
-  /** Items beyond the border near the selection after the text filter (section "Grenzgebiet"): DACH neighbours, border zone. */
+  /** Items beyond the border near the selection after the level and text filter (section "Grenzgebiet"): DACH neighbours, border zone. */
   border(state: AppState, layer: LayerId): Item[];
-  /** Items beyond the border near the selection without text filter, for the map: the same rule as the list. */
+  /** Items beyond the border near the selection without level or text filter, for the map: the same rule as the list. */
   borderAll(state: AppState, layer: LayerId): Item[];
   borderIndex(state: AppState, layer: LayerId): ViewIndex;
 }
@@ -62,19 +65,22 @@ export function createItemSelectors(texts: TextServices): ItemSelectors {
   const scoped = memoizeByKey((layer: LayerId, snapshot: Snapshot | undefined, regionId: string | null) =>
     scopeToRegion(snapshot?.items ?? [], regionId, layerMeta(layer).regionFilter),
   );
-  const filtered = memoizeByKey((_layer: LayerId, items: Item[], query: string) =>
-    filterByText(items, query),
+  const filtered = memoizeByKey((_layer: LayerId, items: Item[], query: string, minLevel: MinLevel) =>
+    filterByText(filterByLevel(items, minLevel), query),
   );
   const index = memoizeByKey(buildIndex);
   const beyond = createBorderSelectors();
-  const borderFiltered = memoizeByKey((_layer: LayerId, items: Item[], query: string) =>
-    filterByText(items, query),
+  const borderFiltered = memoizeByKey((_layer: LayerId, items: Item[], query: string, minLevel: MinLevel) =>
+    filterByText(filterByLevel(items, minLevel), query),
   );
+  // The level counts only for a layer whose items carry one (U-39).
+  const levelOf = (state: AppState, layer: LayerId): MinLevel =>
+    hasLevelFilter(layer) ? state.selection.minLevel : 'all';
   const selectors: ItemSelectors = {
     viewDeps: (state) => deps(evaluationNowMs(state)),
     scoped: (state, layer) => scoped(layer, snapshotOf(state, layer), state.selection.regionId),
     filtered: (state, layer) =>
-      filtered(layer, selectors.scoped(state, layer).matched, state.selection.query),
+      filtered(layer, selectors.scoped(state, layer).matched, state.selection.query, levelOf(state, layer)),
     viewIndex: (state, layer) => index(layer, snapshotOf(state, layer), selectors.viewDeps(state)),
     itemView: (state, layer, itemId) =>
       selectors.viewIndex(state, layer).get(itemId) ??
@@ -83,7 +89,7 @@ export function createItemSelectors(texts: TextServices): ItemSelectors {
     border: (state, layer) =>
       !state.selection.borderZone
         ? NO_ITEMS
-        : borderFiltered(layer, beyond.near(state, layer), state.selection.query),
+        : borderFiltered(layer, beyond.near(state, layer), state.selection.query, levelOf(state, layer)),
     borderAll: (state, layer) => (state.selection.borderZone ? beyond.near(state, layer) : NO_ITEMS),
     borderIndex: (state, layer) => beyond.index(state, layer, selectors.viewDeps(state)),
   };

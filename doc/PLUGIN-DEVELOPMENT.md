@@ -576,6 +576,7 @@ The other parts of `LayerUiPart`:
 | `notice` | the notice above the map with a summary and "Anzeigen" (warnings); gets the availability, so "loading" and "error" are told apart from "none" |
 | `newEntriesToast` | message key with `{count}` when an update brings new entries |
 | `emptyText`, `officialLinks` | text of the detail sheet without entries; links to the official information of the country |
+| `levelFilter` | the items carry a level (severity of a warning, level of an advisory): the list of the layer offers the selector "Warnstufe" (U-39) |
 
 ### 4.7 Tests of a layer
 

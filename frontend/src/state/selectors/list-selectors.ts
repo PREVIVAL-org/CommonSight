@@ -6,6 +6,7 @@ import { layerMeta, layerRegistry } from '../../contract/master-data';
 import type { Item, LayerId } from '../../contract/types';
 import type { EmptyReason } from '../../domain/empty-state';
 import { emptyReason } from '../../domain/empty-state';
+import { hasLevelFilter } from '../../domain/layer-slots';
 import type { ItemView } from '../../domain/views/item-view';
 import type { LayerStatusView } from '../../domain/views/layer-status-view';
 import type { TableRowView } from '../../domain/views/table-row-view';
@@ -27,6 +28,8 @@ export interface LayerOption {
 export interface ListModel {
   layer: LayerId;
   options: LayerOption[];
+  /** The list offers the selector "Warnstufe": the items of its layer carry a level (U-39). */
+  levelFilter: boolean;
   status: LayerStatusView;
   views: ItemView[];
   rows: TableRowView[];
@@ -84,6 +87,7 @@ function buildList(key: string, ...inputs: ListInputs): ListModel {
   return {
     layer,
     options: optionsFor(view, deps),
+    levelFilter: hasLevelFilter(layer),
     status,
     views,
     rows: view === 'measurements' ? views.map(toTableRow) : [],

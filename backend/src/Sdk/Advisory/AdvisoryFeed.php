@@ -14,7 +14,7 @@ final readonly class AdvisoryFeed
         /** shown as the source of each advisory, e.g. 'BSI Bürger-CERT' */
         public string $name,
         public string $url,
-        /** the country of the issuer; in the other countries its advisories come from abroad (Q-IT-18) */
+        /** the country of the issuer, which every advisory of the feed carries (Q-IT-18) */
         public Scope $country,
         /** the description of an entry becomes the short text; false where the terms of the provider do not cover it */
         public bool $withSummary = false,

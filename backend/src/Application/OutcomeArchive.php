@@ -26,8 +26,10 @@ final class OutcomeArchive
      * Shape of the stored data; raise it when it, SourceResult or the item classes in it change: the last good outcome
      * of an older release is read only with the same format. Data that do not fit are skipped, never shown.
      * 2: with the last good outcome and SourceResult::$kept.
+     * 3: AdvisoryItem::$issuedIn and $affectedCountry (Q-IT-18, Q-IT-19); an advisory kept without them could not be
+     * read by the layer.
      */
-    private const FORMAT = 2;
+    private const FORMAT = 3;
 
     public function __construct(private readonly OutcomeStore $store, private readonly string $release) {}
 

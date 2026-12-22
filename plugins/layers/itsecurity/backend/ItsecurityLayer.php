@@ -17,7 +17,8 @@ use CommonSight\Sdk\Layer\RecentItemFilter;
 
 /**
  * The advisories of the last 30 days that concern private persons (Q-IT-12, Q-IT-13), newest first (Q-IT-07); no regions,
- * an advisory has no location (Q-IT-02). Every country gets the advisories of all authorities (Q-IT-18).
+ * an advisory has no location (Q-IT-02). Every country gets the advisories of all authorities (Q-IT-18); one on payment
+ * or accounts names the country of its issuer as the one it concerns (Q-IT-19).
  */
 final class ItsecurityLayer implements LayerPlugin
 {
@@ -30,8 +31,8 @@ final class ItsecurityLayer implements LayerPlugin
     public function definition(Scope $scope, LayerSources $sources): LayerDefinition
     {
         [$name, $url] = $sources->nameAndLink($scope, $this->names);
-        $steps = [new PrivateUseFilter(new CategoryKeywords()), new RecentItemFilter(self::WINDOW_SEC), new ItemDeduplicator(), new NewestFirstSorter()];
+        $steps = [new PrivateUseFilter(new CategoryKeywords()), new CountryRelated(), new RecentItemFilter(self::WINDOW_SEC), new ItemDeduplicator(), new NewestFirstSorter()];
 
-        return new LayerDefinition(LayerId::from('itsecurity'), $scope, $name, $url, new Msg('layer.itsecurity.note'), $steps, new OverviewStatsBuilder());
+        return new LayerDefinition(LayerId::from('itsecurity'), $scope, $name, $url, new Msg('layer.itsecurity.note'), $steps, new OverviewStatsBuilder($scope));
     }
 }

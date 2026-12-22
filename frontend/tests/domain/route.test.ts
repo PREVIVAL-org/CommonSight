@@ -13,6 +13,7 @@ describe('parseRoute', () => {
       regionId: 'AT-9',
       view: 'events',
       query: '',
+      minLevel: 'all',
     });
     expect(parseRoute('?country=ALL')).toMatchObject({ country: 'ALL', regionId: null, view: 'overview' });
     expect(parseRoute('?view=Events')).toMatchObject({ view: 'events' });
@@ -25,6 +26,7 @@ describe('parseRoute', () => {
       regionId: null,
       view: 'overview',
       query: '',
+      minLevel: 'all',
     });
     expect(parseRoute('?region=AT-9')).toMatchObject({ country: null, regionId: null });
   });
@@ -36,6 +38,7 @@ describe('parseRoute', () => {
       regionId: null,
       view: 'overview',
       query: '',
+      minLevel: 'all',
     });
     expect(parseRoute('?country=DE&region=AT-9')).toMatchObject({ country: 'DE', regionId: null });
     expect(parseRoute('?country=ALL&region=AT-9')).toMatchObject({ country: 'ALL', regionId: null });
@@ -45,26 +48,61 @@ describe('parseRoute', () => {
 
 describe('writeRoute', () => {
   it('leaves defaults out and reads its own addresses back', () => {
-    const route = { page: 'map', country: 'AT', regionId: 'AT-9', view: 'events', query: '' } as const;
+    const route = {
+      page: 'map',
+      country: 'AT',
+      regionId: 'AT-9',
+      view: 'events',
+      query: '',
+      minLevel: 'all',
+    } as const;
     expect(writeRoute('', route)).toBe('?country=AT&region=AT-9&view=events');
     expect(parseRoute(writeRoute('', route))).toEqual(route);
-    expect(writeRoute('', { page: 'map', country: 'DE', regionId: null, view: 'overview', query: '' })).toBe(
-      '?country=DE',
-    );
-    expect(writeRoute('', { page: 'map', country: null, regionId: null, view: 'overview', query: '' })).toBe(
-      '',
-    );
+    expect(
+      writeRoute('', {
+        page: 'map',
+        country: 'DE',
+        regionId: null,
+        view: 'overview',
+        query: '',
+        minLevel: 'all',
+      }),
+    ).toBe('?country=DE');
+    expect(
+      writeRoute('', {
+        page: 'map',
+        country: null,
+        regionId: null,
+        view: 'overview',
+        query: '',
+        minLevel: 'all',
+      }),
+    ).toBe('');
   });
 
   it('replaces its own parameters and keeps those of the host page', () => {
-    const route = { page: 'map', country: 'CH', regionId: null, view: 'overview', query: '' } as const;
+    const route = {
+      page: 'map',
+      country: 'CH',
+      regionId: null,
+      view: 'overview',
+      query: '',
+      minLevel: 'all',
+    } as const;
     expect(writeRoute('?thread=42&country=DE&region=DE-BY&view=events', route)).toBe('?thread=42&country=CH');
     // A page number of the host page is not one of the router's pages.
     expect(writeRoute('?page=3&country=DE', route)).toBe('?page=3&country=CH');
   });
 
   it('leaves a query alone that already says the route, with the spelling of the host page', () => {
-    const route = { page: 'map', country: 'CH', regionId: null, view: 'overview', query: '' } as const;
+    const route = {
+      page: 'map',
+      country: 'CH',
+      regionId: null,
+      view: 'overview',
+      query: '',
+      minLevel: 'all',
+    } as const;
     expect(writeRoute('?debug&s=a%20b&country=CH', route)).toBe('?debug&s=a%20b&country=CH');
   });
 });
@@ -78,6 +116,7 @@ describe('filter in the address (U-62)', () => {
       regionId: null,
       view: 'events',
       query: 'Bregaglia',
+      minLevel: 'all',
     });
   });
 
@@ -97,7 +136,7 @@ describe('filter in the address (U-62)', () => {
 
   it('U-62.AC04.TC01: in the overview the filter has no effect and is not kept', () => {
     const route = parseRoute('?country=CH&q=Bregaglia');
-    expect(route).toMatchObject({ view: 'overview', query: '' });
+    expect(route).toMatchObject({ view: 'overview', query: '', minLevel: 'all' });
     expect(writeRoute('?country=CH&q=Bregaglia', route)).toBe('?country=CH');
   });
 });

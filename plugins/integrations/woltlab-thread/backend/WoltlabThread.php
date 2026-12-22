@@ -18,6 +18,9 @@ use CommonSight\Sdk\Integration\Integration;
  */
 final class WoltlabThread implements Integration
 {
+    /** The scope in the key of every IT security entry (X-WT-16). */
+    private const ADVISORY_KEY_SCOPE = 'DE';
+
     public function __construct(
         private ForumClient $forum,
         private ForumSettings $settings,
@@ -112,9 +115,15 @@ final class WoltlabThread implements Integration
         return $cookie === '' ? null : $cookie;
     }
 
-    /** The key of the warning (X-WT-04): scope, layer and item id, stable across updates of the warning. */
+    /**
+     * The key of the warning (X-WT-04): scope, layer and item id, stable across updates of the warning. An IT security
+     * entry is the same in every country (Q-IT-18) and gets one thread for all of them: its key names DE whatever
+     * country it is shown for, as the keys of the entries did before the countries shared them (X-WT-16).
+     */
     private function key(ActionSubject $subject): string
     {
-        return $subject->scope->value . '|' . $subject->layer->value . '|' . ($subject->item->get('id')->string() ?? '');
+        $scope = $subject->item->get('kind')->string() === 'advisory' ? self::ADVISORY_KEY_SCOPE : $subject->scope->value;
+
+        return $scope . '|' . $subject->layer->value . '|' . ($subject->item->get('id')->string() ?? '');
     }
 }

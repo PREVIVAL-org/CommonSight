@@ -5,17 +5,20 @@ declare(strict_types=1);
 namespace CommonSight\Plugin\ItsecurityLayer;
 
 use CommonSight\Model\Item\AdvisoryItem;
+use CommonSight\Model\Value\Scope;
 use CommonSight\Model\Value\UtcInstant;
 use CommonSight\Sdk\Layer\StatsBuilder;
 
 /**
  * Counts the delivered advisories of the authorities of the country itself: all, those of the last 7 days, by category,
- * with the highest level and the latest time (Q-IT-14). Those from abroad are counted in the country of their issuer,
+ * with the highest level and the latest time (Q-IT-14). Those of the authorities of another country are counted there,
  * so that the figures of the countries add up without counting an advisory three times (Q-IT-15, Q-IT-18).
  */
 final class OverviewStatsBuilder implements StatsBuilder
 {
     private const RECENT_SEC = 7 * 86400;
+
+    public function __construct(private readonly Scope $country) {}
 
     public function build(array $items, UtcInstant $now): OverviewStats
     {
@@ -26,7 +29,7 @@ final class OverviewStatsBuilder implements StatsBuilder
         $categories = [];
         $newest = null;
         foreach ($items as $item) {
-            if (!$item instanceof AdvisoryItem || $item->abroad) {
+            if (!$item instanceof AdvisoryItem || ($item->issuedIn !== null && $item->issuedIn !== $this->country)) {
                 continue;
             }
             $count++;

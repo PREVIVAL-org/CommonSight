@@ -145,6 +145,7 @@ describe('initial state', () => {
       regionId: null,
       view: 'events' as const,
       query: '',
+      minLevel: 'all' as const,
     };
     expect(createInitialState({ ...base, route: linked }).selection).toMatchObject({
       country: 'DE',
