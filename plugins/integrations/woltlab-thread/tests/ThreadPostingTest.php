@@ -39,44 +39,53 @@ final class ThreadPostingTest extends TestCase
 
     // X-WT-05: title of a warning
 
-    #[Group('X-WT-05.AC06.TC01')]
-    public function testXWT05AC06TC01TheTitleStartsWithTheTagOfItsCountry(): void
+    #[Group('X-WT-05.AC10.TC01')]
+    public function testXWT05AC10TC01TheTagNamesCountryAndLevel(): void
     {
-        self::assertSame('[CH WARNSTUFE] Gelb Schneefall: Bregaglia', $this->draft($this->w())->title);
+        self::assertSame('[CH WARNSTUFE GELB] Schneefall: Bregaglia', $this->draft($this->w())->title);
     }
 
-    #[Group('X-WT-05.AC06.TC02')]
-    public function testXWT05AC06TC02AHazardNamedByTheSourceKeepsItsText(): void
+    #[Group('X-WT-05.AC10.TC02')]
+    public function testXWT05AC10TC02AHazardNamedByTheSourceKeepsItsText(): void
     {
         $draft = $this->draft($this->w1(['hazard' => ['key' => 'hazard.source', 'params' => ['text' => 'Murgang']]]));
 
-        self::assertSame('[AT WARNSTUFE] Orange Murgang: Wien, Niederösterreich', $draft->title);
+        self::assertSame('[AT WARNSTUFE ORANGE] Murgang: Wien, Niederösterreich', $draft->title);
     }
 
-    #[Group('X-WT-05.AC06.TC03')]
-    public function testXWT05AC06TC03AnUnknownHazardIsReplacedByTheTitleOfTheWarning(): void
+    #[Group('X-WT-05.AC10.TC03')]
+    public function testXWT05AC10TC03AnUnknownHazardIsReplacedByTheTitleOfTheWarning(): void
     {
         $draft = $this->draft($this->w1(['hazard' => ['key' => 'source.other.hazard.x']]));
 
-        self::assertSame('[AT WARNSTUFE] Orange Gewitterwarnung · Orange: Wien, Niederösterreich', $draft->title);
+        self::assertSame('[AT WARNSTUFE ORANGE] Gewitterwarnung · Orange: Wien, Niederösterreich', $draft->title);
     }
 
-    #[Group('X-WT-05.AC07.TC01')]
-    public function testXWT05AC07TC01WithoutColourTheTitleTakesTheSeverity(): void
+    #[Group('X-WT-05.AC11.TC01')]
+    public function testXWT05AC11TC01WithoutColourTheTitleTakesTheSeverity(): void
     {
         $draft = $this->draft($this->w(['awareness' => null, 'severity' => 'Severe', 'hazard' => ['key' => 'source.bbk-mowas.hazard.flood'], 'area' => 'Wallis']));
 
-        self::assertSame('[CH WARNSTUFE] Schwer Hochwasser: Wallis', $draft->title);
+        self::assertSame('[CH WARNSTUFE SCHWER] Hochwasser: Wallis', $draft->title);
         self::assertSame('Warnstufe: Schwer', $draft->lines()[0]);
     }
 
-    #[Group('X-WT-05.AC08.TC01')]
-    public function testXWT05AC08TC01ALongTitleIsCutTo255CharactersWithAnEllipsis(): void
+    #[Group('X-WT-05.AC11.TC02')]
+    public function testXWT05AC11TC02ALevelWithSharpSIsWrittenWithDoubleS(): void
+    {
+        $draft = $this->draft($this->w(['awareness' => null, 'severity' => 'Moderate']));
+
+        self::assertSame('[CH WARNSTUFE MÄSSIG] Schneefall: Bregaglia', $draft->title);
+        self::assertSame('Warnstufe: Mäßig', $draft->lines()[0]);
+    }
+
+    #[Group('X-WT-05.AC12.TC01')]
+    public function testXWT05AC12TC01ALongTitleIsCutTo255CharactersWithAnEllipsis(): void
     {
         $title = $this->draft($this->w(['area' => str_repeat('Ä', 300)]))->title;
 
         self::assertSame(255, mb_strlen($title));
-        self::assertStringStartsWith('[CH WARNSTUFE] Gelb Schneefall: ÄÄÄ', $title);
+        self::assertStringStartsWith('[CH WARNSTUFE GELB] Schneefall: ÄÄÄ', $title);
         self::assertStringEndsWith('Ä…', $title);
     }
 
@@ -253,12 +262,12 @@ final class ThreadPostingTest extends TestCase
         self::assertSame('CH|warnings|meteoalarm:ch1', json_decode((string) $http->requests[0]->body?->content, true)['key']);
     }
 
-    #[Group('X-WT-05.AC09.TC01')]
-    public function testXWT05AC09TC01AWarningOfTheBorderZoneNamesItsOwnCountry(): void
+    #[Group('X-WT-05.AC13.TC01')]
+    public function testXWT05AC13TC01AWarningOfTheBorderZoneNamesItsOwnCountry(): void
     {
         $subject = $this->subject('warnings', Scope::Border, ['kind' => 'warning', 'id' => 'appa-bz:1', 'title' => 'Schneefall', 'url' => self::W_LINK, 'regionIds' => [], 'country' => 'IT', 'hazard' => ['key' => 'hazard.snow'], 'severity' => 'Moderate', 'awareness' => 'yellow', 'area' => 'Vinschgau', 'sections' => []]);
 
-        self::assertSame('[IT WARNSTUFE] Gelb Schnee: Vinschgau', $this->draft($subject)->title);
+        self::assertSame('[IT WARNSTUFE GELB] Schnee: Vinschgau', $this->draft($subject)->title);
     }
 
     // X-WT-12: first post of an IT security entry
@@ -389,7 +398,7 @@ final class ThreadPostingTest extends TestCase
     // X-WT-15: labels for the forum; X-WT-07: preview
 
     #[Group('X-WT-15.AC02.TC01')]
-    #[Group('X-WT-07.AC04.TC01')]
+    #[Group('X-WT-07.AC06.TC01')]
     public function testXWT15AC02TC01TheCallNamesTheLabelsAndThePreviewShowsTheSameAsPlainText(): void
     {
         $http = new FakeHttpClient();
@@ -411,8 +420,8 @@ final class ThreadPostingTest extends TestCase
             array_column($call['paragraphs'], 'text'),
         );
         self::assertSame(['text' => 'MeteoAlarm', 'href' => self::W_LINK], $call['paragraphs'][7]['link']);
-        // X-WT-07.AC04.TC01: the preview is the same title and the same lines, as plain text.
-        self::assertSame('[CH WARNSTUFE] Gelb Schneefall: Bregaglia', $preview->title);
+        // X-WT-07.AC06.TC01: the preview is the same title and the same lines, as plain text.
+        self::assertSame('[CH WARNSTUFE GELB] Schneefall: Bregaglia', $preview->title);
         self::assertSame($preview->title, $call['title']);
         self::assertSame($preview->lines, array_map(static fn(array $p): string => $p['text'] . ($p['link']['text'] ?? ''), $call['paragraphs']));
         self::assertSame(['Originalquelle: MeteoAlarm', 'Im Lagezentrum ansehen'], array_slice($preview->lines, -2));

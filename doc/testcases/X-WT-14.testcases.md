@@ -112,12 +112,12 @@ W, W1 and E1 as above (W is a warning of CH, W1 of AT; E1 is a general entry, wi
 
 | ID | Criterion | Method | Initial state | Input / action | Expected result |
 |---|---|---|---|---|---|
-| X-WT-05.AC06.TC01 | AC06 | automated, backend: normal case | W | write the thread | title "[CH WARNSTUFE] Gelb Schneefall: Bregaglia" |
-| X-WT-05.AC06.TC02 | AC06 | automated, backend: hazard named by the source | W1 with hazard `hazard.source`, text "Murgang" | write the thread | title "[AT WARNSTUFE] Orange Murgang: Wien, Niederösterreich" |
-| X-WT-05.AC06.TC03 | AC06 | automated, backend: hazard the plugin does not know | W1 with hazard `source.other.hazard.x` and title "Gewitterwarnung · Orange" | write the thread | title "[AT WARNSTUFE] Orange Gewitterwarnung · Orange: Wien, Niederösterreich" |
-| X-WT-05.AC07.TC01 | AC07 | automated, backend: no colour level | W without level, severity `Severe`, hazard "Hochwasser", area "Wallis" | write the thread | title "[CH WARNSTUFE] Schwer Hochwasser: Wallis"; first line "Warnstufe: Schwer" |
-| X-WT-05.AC08.TC01 | AC08 | automated, backend: boundary | W with an area of 300 characters "Ä" | write the thread | title of 255 characters, starting with "[CH WARNSTUFE] Gelb Schneefall: " and ending with "…" |
-| X-WT-05.AC09.TC01 | AC09 | automated, backend: border zone | warning of the scope `border` with `country` `IT`, level yellow, hazard `hazard.snow`, area "Vinschgau" | write the thread | title "[IT WARNSTUFE] Gelb Schnee: Vinschgau" |
+| X-WT-05.AC06.TC01 | AC06 | *(retired 2026-12-22 by change 13.6, see below)* automated, backend: normal case | W | write the thread | title "[CH WARNSTUFE] Gelb Schneefall: Bregaglia" |
+| X-WT-05.AC06.TC02 | AC06 | *(retired 2026-12-22 by change 13.6, see below)* automated, backend: hazard named by the source | W1 with hazard `hazard.source`, text "Murgang" | write the thread | title "[AT WARNSTUFE] Orange Murgang: Wien, Niederösterreich" |
+| X-WT-05.AC06.TC03 | AC06 | *(retired 2026-12-22 by change 13.6, see below)* automated, backend: hazard the plugin does not know | W1 with hazard `source.other.hazard.x` and title "Gewitterwarnung · Orange" | write the thread | title "[AT WARNSTUFE] Orange Gewitterwarnung · Orange: Wien, Niederösterreich" |
+| X-WT-05.AC07.TC01 | AC07 | *(retired 2026-12-22 by change 13.6, see below)* automated, backend: no colour level | W without level, severity `Severe`, hazard "Hochwasser", area "Wallis" | write the thread | title "[CH WARNSTUFE] Schwer Hochwasser: Wallis"; first line "Warnstufe: Schwer" |
+| X-WT-05.AC08.TC01 | AC08 | *(retired 2026-12-22 by change 13.6, see below)* automated, backend: boundary | W with an area of 300 characters "Ä" | write the thread | title of 255 characters, starting with "[CH WARNSTUFE] Gelb Schneefall: " and ending with "…" |
+| X-WT-05.AC09.TC01 | AC09 | *(retired 2026-12-22 by change 13.6, see below)* automated, backend: border zone | warning of the scope `border` with `country` `IT`, level yellow, hazard `hazard.snow`, area "Vinschgau" | write the thread | title "[IT WARNSTUFE] Gelb Schnee: Vinschgau" |
 | X-WT-11.AC05.TC01 | AC05 | automated, backend: normal case | E1 with the title "DrayTek Vigor: Mehrere Schwachstellen" | write the thread | title "[IT-SECURITY] DrayTek Vigor: Mehrere Schwachstellen" |
 | X-WT-11.AC06.TC01 | AC06 | automated, backend: boundary 300 | E1 with a title of 300 characters "Ä" | write the thread | title of 255 characters: "[IT-SECURITY] ", 240 "Ä" and "…" |
 | X-WT-11.AC06.TC02 | AC06 | automated, backend: boundary 241 | E1 with a title of 241 characters "Ä" | write the thread | title of 255 characters: "[IT-SECURITY] " and 241 "Ä", no "…" |
@@ -131,7 +131,7 @@ W, W1 and E1 as above (W is a warning of CH, W1 of AT; E1 is a general entry, wi
 | X-WT-16.AC01.TC02 | AC01 | automated, backend: key from AT | E1 in the scope AT | the same | the same key |
 | X-WT-16.AC01.TC03 | AC01 | automated, backend: key from CH | E1 in the scope CH | the same | the same key |
 | X-WT-16.AC02.TC01 | AC02 | automated, backend: a warning keeps its country | W; the fake answers `done` | carry out `thread` for W | the call has the key `CH|warnings|meteoalarm:ch1` |
-| X-WT-07.AC04.TC01 | AC04 | automated, backend: preview of a warning | the fake answers `done` | load the preview of `thread` for W, then carry out | preview title "[CH WARNSTUFE] Gelb Schneefall: Bregaglia", equal to the title of the call; its lines as in X-WT-07.AC02.TC01 |
+| X-WT-07.AC04.TC01 | AC04 | *(retired 2026-12-22 by change 13.6, see below)* automated, backend: preview of a warning | the fake answers `done` | load the preview of `thread` for W, then carry out | preview title "[CH WARNSTUFE] Gelb Schneefall: Bregaglia", equal to the title of the call; its lines as in X-WT-07.AC02.TC01 |
 | X-WT-07.AC05.TC01 | AC05 | automated, backend: preview of an entry | the fake answers `done` | load the preview of `advisory-thread` for E1, then carry out | preview title "[IT-SECURITY] Google Chrome: Mehrere Schwachstellen", equal to the title of the call |
 | X-WT-16.AC01.TC04 | AC01 | manual: forum | production after the deploy, a board for IT security threads | create a thread for an entry from the view of DE, then open "IT-Security" for AT | the card of that entry in AT shows "Zum Thema im Forum" to the same thread, no button to create one |
 
@@ -139,3 +139,28 @@ W, W1 and E1 as above (W is a warning of CH, W1 of AT; E1 is a general entry, wi
 
 - A warning with neither a country scope nor a country of its own (a country-independent layer) gets the tag "[WARNSTUFE]"; no action exists for such a layer today.
 - X-WT-16 "the state asked": the state and the creation use the same key; the cases check the call that creates.
+
+# Test cases for change 4 to 13: the level inside the tag of a warning thread
+
+| Field | Value |
+|---|---|
+| Status | Accepted |
+| Derived from | "13.6 Change 4 to 13: the level inside the tag of a warning thread", approved 2026-12-22 (`doc/REQUIREMENTS.md`) |
+| Accepted by | thomas, 2026-12-22 |
+
+W and W1 as above. **Method automated, backend:** `plugins/integrations/woltlab-thread/tests/ThreadPostingTest.php`.
+
+| ID | Criterion | Method | Initial state | Input / action | Expected result |
+|---|---|---|---|---|---|
+| X-WT-05.AC10.TC01 | AC10 | automated, backend: normal case | W | write the thread | title "[CH WARNSTUFE GELB] Schneefall: Bregaglia" |
+| X-WT-05.AC10.TC02 | AC10 | automated, backend: hazard named by the source | W1 with hazard `hazard.source`, text "Murgang" | write the thread | title "[AT WARNSTUFE ORANGE] Murgang: Wien, Niederösterreich" |
+| X-WT-05.AC10.TC03 | AC10 | automated, backend: hazard the plugin does not know | W1 with hazard `source.other.hazard.x` and title "Gewitterwarnung · Orange" | write the thread | title "[AT WARNSTUFE ORANGE] Gewitterwarnung · Orange: Wien, Niederösterreich" |
+| X-WT-05.AC11.TC01 | AC11 | automated, backend: no colour level | W without level, severity `Severe`, hazard "Hochwasser", area "Wallis" | write the thread | title "[CH WARNSTUFE SCHWER] Hochwasser: Wallis"; first line "Warnstufe: Schwer" |
+| X-WT-05.AC11.TC02 | AC11 | automated, backend: level with "ß" | W without level, severity `Moderate` | write the thread | title "[CH WARNSTUFE MÄSSIG] Schneefall: Bregaglia"; first line "Warnstufe: Mäßig" |
+| X-WT-05.AC12.TC01 | AC12 | automated, backend: boundary | W with an area of 300 characters "Ä" | write the thread | title of 255 characters, starting with "[CH WARNSTUFE GELB] Schneefall: " and ending with "…" |
+| X-WT-05.AC13.TC01 | AC13 | automated, backend: border zone | warning of the scope `border` with `country` `IT`, level yellow, hazard `hazard.snow`, area "Vinschgau" | write the thread | title "[IT WARNSTUFE GELB] Schnee: Vinschgau" |
+| X-WT-07.AC06.TC01 | AC06 | automated, backend: preview of a warning | the fake answers `done` | load the preview of `thread` for W, then carry out | preview title "[CH WARNSTUFE GELB] Schneefall: Bregaglia", equal to the title of the call; its lines as in X-WT-07.AC02.TC01 |
+
+## Not covered, and why
+
+- A warning without hazard: the title is then the tag and the area; every warning of the layer delivers a hazard or a title that replaces it.

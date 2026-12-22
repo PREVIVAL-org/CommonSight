@@ -1,6 +1,6 @@
 # Requirements: CommonSight
 
-As of: 2026-12-22 (forum threads, change 3 to 13, tag in the title and one thread per IT security entry, X-WT-05, X-WT-11, X-WT-16; IT security, change 10, general and country related advisories, Q-IT-19; selector of the level in "Warnungen" and "IT-Security", U-39, extension of U-62; IT security, change 9: the advisories of all authorities in every country, Q-IT-18, changes to Q-IT-08, Q-IT-09, Q-IT-14); before: 2026-12-20 (IT security: layer `itsecurity`, view "IT-Security", Q-IT-01 to Q-IT-09, U-37, U-38, R-07, changes to U-02, U-20, U-62, U-80; and its changes 1 to 5 of the same day: level, CERT-Bund, categories for private persons, block `itsecurity` of the situation answer, Q-IT-10 to Q-IT-15; the views renamed on the product owner's instruction, so that the tabs do not wrap on a phone: "Warnungen & Ereignisse" is now "Warnungen", "IT-Sicherheit" is now "IT-Security", the same word in German and English); before: 2026-12-16 (integrations, forum thread for a warning: X-01 to X-08, X-WT-01 to X-WT-08; wind direction and gusts of the weather places: Q-WE-06; wind line in the tooltip: Q-WE-07, changes to D-16, K-07); before: 2026-12-13 (language model for the topics of the news: F-21 to F-23, Q-NE-08 to Q-NE-11, changes to Q-NE-04, Q-NE-07)
+As of: 2026-12-22 (forum threads, change 4 to 13, the level inside the tag of a warning thread, X-WT-05; forum threads, change 3 to 13, tag in the title and one thread per IT security entry, X-WT-05, X-WT-11, X-WT-16; IT security, change 10, general and country related advisories, Q-IT-19; selector of the level in "Warnungen" and "IT-Security", U-39, extension of U-62; IT security, change 9: the advisories of all authorities in every country, Q-IT-18, changes to Q-IT-08, Q-IT-09, Q-IT-14); before: 2026-12-20 (IT security: layer `itsecurity`, view "IT-Security", Q-IT-01 to Q-IT-09, U-37, U-38, R-07, changes to U-02, U-20, U-62, U-80; and its changes 1 to 5 of the same day: level, CERT-Bund, categories for private persons, block `itsecurity` of the situation answer, Q-IT-10 to Q-IT-15; the views renamed on the product owner's instruction, so that the tabs do not wrap on a phone: "Warnungen & Ereignisse" is now "Warnungen", "IT-Sicherheit" is now "IT-Security", the same word in German and English); before: 2026-12-16 (integrations, forum thread for a warning: X-01 to X-08, X-WT-01 to X-WT-08; wind direction and gusts of the weather places: Q-WE-06; wind line in the tooltip: Q-WE-07, changes to D-16, K-07); before: 2026-12-13 (language model for the topics of the news: F-21 to F-23, Q-NE-08 to Q-NE-11, changes to Q-NE-04, Q-NE-07)
 This document describes the **functional scope** of CommonSight.
 
 ---
@@ -1227,6 +1227,29 @@ Status: **Approved** by the product owner on 2026-12-22. Written the same day af
 Retired by this change, because the statement they checked no longer holds: X-WT-05.AC03 to AC05; X-WT-07.AC02, AC03; X-WT-11.AC03, AC04. Their test cases are marked retired and their tests replaced.
 
 *Assumed without asking: one thread for an IT security entry over all countries (X-WT-16), because its title no longer says which country it was created from and three threads with the same title would be the result; the key names `DE` and no new form, so that the threads created for DE entries since 2026-12-20 stay linked; only the word in the title is in capitals, the label "Warnstufe:" in the post stays; the link "Im Lagezentrum ansehen" of an IT security thread opens the country the thread was created from; threads that exist keep their titles; an entry of a snapshot from before Q-IT-19 has no `affectedCountry` and counts as general until its layer is fetched again.*
+
+### 13.6 Change 4 to 13: the level inside the tag of a warning thread
+
+Status: **Approved** by the product owner on 2026-12-22. Written the same day after the product owner's instruction, given once the titles of change 3 were live ("Criticality uppercse with brackets: [DE WARNSTUFE] Schwer => [DE WARNSTUFE SCHWER]").
+
+| ID | Requirement | Prio |
+|---|---|---|
+| X-WT-05 | *(changed)* **Title:** "[<country> WARNSTUFE <LEVEL>] <hazard>: <area>", e.g. "[CH WARNSTUFE GELB] Schneefall: Bregaglia": the level stands inside the brackets, in capitals ("Mäßig" as "MÄSSIG"). Country, the choice of the level (colour, otherwise severity), hazard, the replacement of an unknown hazard and the cut to 255 characters as before. The first line of the post stays "Warnstufe: <level>" in its usual spelling | MUST |
+| X-WT-07 | *(changed)* The preview shows this title | MUST |
+
+X-WT-11 is unchanged: the title of an IT security thread names no level.
+
+**Acceptance criteria of change 4** (W, W1 as in change 2)
+
+- **X-WT-05.AC10** *(replaces AC06)* Given W (CH), then the title is "[CH WARNSTUFE GELB] Schneefall: Bregaglia"; given the AT warning W1 with the hazard "Murgang", then "[AT WARNSTUFE ORANGE] Murgang: Wien, Niederösterreich".
+- **X-WT-05.AC11** *(replaces AC07)* Given a CH warning without colour level, severity `Severe`, hazard "Hochwasser", area "Wallis", then the title is "[CH WARNSTUFE SCHWER] Hochwasser: Wallis" and the first line of the post is "Warnstufe: Schwer"; given W without colour level and with severity `Moderate`, then the title is "[CH WARNSTUFE MÄSSIG] Schneefall: Bregaglia" and the first line "Warnstufe: Mäßig".
+- **X-WT-05.AC12** *(replaces AC08)* Given W with an area of 300 characters, then the title has 255 characters, starts with "[CH WARNSTUFE GELB] Schneefall: " and ends with "…".
+- **X-WT-05.AC13** *(replaces AC09)* Given a warning of the border zone with the country `IT`, level yellow, hazard snow and area "Vinschgau", then the title is "[IT WARNSTUFE GELB] Schnee: Vinschgau".
+- **X-WT-07.AC06** *(replaces AC04)* Given the dialog for W, then its preview shows the title of X-WT-05.AC10 and the lines of X-WT-06.AC04 as plain text, the last two as "Originalquelle: MeteoAlarm" and "Im Lagezentrum ansehen".
+
+Retired by this change, because the statement they checked no longer holds: X-WT-05.AC06 to AC09; X-WT-07.AC04. Their test cases are marked retired and their tests replaced.
+
+*Assumed without asking: "ß" in capitals is "SS" ("MÄSSIG"), not "ẞ"; only the title changes, the post keeps "Warnstufe: Schwer"; the titles of IT security threads stay as in change 3; threads that exist keep their titles.*
 
 ## Appendix A: Master data per country
 

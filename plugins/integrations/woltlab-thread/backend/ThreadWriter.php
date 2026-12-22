@@ -29,7 +29,7 @@ final class ThreadWriter
         return $subject->item->get('kind')->string() === 'advisory' ? $this->advisoryDraft($subject) : $this->warningDraft($subject);
     }
 
-    /** The thread of a warning: "[<country> WARNSTUFE] <level> <hazard>: <area>" (X-WT-05) and its fields (X-WT-06). */
+    /** The thread of a warning: "[<country> WARNSTUFE <LEVEL>] <hazard>: <area>" (X-WT-05) and its fields (X-WT-06). */
     private function warningDraft(ActionSubject $subject): ThreadDraft
     {
         $item = $subject->item;
@@ -53,7 +53,8 @@ final class ThreadWriter
             Paragraph::linked('Originalquelle:', $this->wording->source($item), $item->get('url')->string()),
             new Paragraph('', self::PAGE_LINK, $this->pageLink($subject, $this->region($subject), 'events', $filter)),
         ]));
-        $title = self::tag($this->country($subject), self::WARNING_TAG) . trim($level . ' ' . $hazard) . ($area === '' ? '' : ': ' . $area);
+        $tag = self::tag($this->country($subject), self::WARNING_TAG . ' ' . mb_strtoupper($level));
+        $title = $tag . implode(': ', array_filter([$hazard, $area], static fn(string $part): bool => $part !== ''));
 
         return new ThreadDraft($this->cut($title), $paragraphs);
     }
@@ -110,7 +111,7 @@ final class ThreadWriter
         return [$content, $advice];
     }
 
-    /** The tag that leads a title: "[DE WARNSTUFE] ", without a country "[IT-SECURITY] ". */
+    /** The tag that leads a title: "[DE WARNSTUFE GELB] ", without a country "[IT-SECURITY] ". */
     private static function tag(string $country, string $word): string
     {
         return '[' . ($country === '' ? '' : $country . ' ') . $word . '] ';
